@@ -15,7 +15,7 @@
     {
       "id": "status",
       "path": "docs/speckit-recovery/08-implementation-validation/STATUS-2026-11-16.md",
-      "sha256": "50760b14b4b4cda55af206420fec4312e2cf3a4f266d03809f33cd1199dc4dfb",
+      "sha256": "ebf608c2df71b32f822e107a5604ac30bba80c9d904de047f7a8178d10c9ddbc",
       "kind": "status_snapshot",
       "claim_scope": "workspace_status",
       "purpose": "Current workspace execution status and non-claims",
@@ -25,7 +25,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "ddca8b159026d1b93af1a60610ee92fe4d5c728c3a67a7a92f4fb4754346ad2f",
+      "sha256": "1f982160f8aaba5561abf3da56c31671584081a66a327892dfaf896f575a5996",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -35,7 +35,7 @@
     {
       "id": "rtm",
       "path": "docs/speckit-recovery/08-implementation-validation/rtm-update-draft.md",
-      "sha256": "9b1a7595974e798ff0a8e79064c418d4962a78c5b86b21758baef2dd4e0dc981",
+      "sha256": "f6fb87c1eecb54fbc59dce7fcb874fc05aeaa11db8c1a123fb43965fbfe55b92",
       "kind": "rtm",
       "claim_scope": "execution_record",
       "purpose": "Requirement-to-evidence trace draft",
@@ -545,7 +545,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "e6ab3898f5b679ddb181c9afdc52ea00953ef16a4ad825fa185c42b0c20569a9",
+      "sha256": "f8691646dbabbb309ebe017c2ff4c4087b3dc1eeed3257dc3fc3734aacb21c27",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -575,7 +575,7 @@
     {
       "id": "governance-draft",
       "path": "GOVERNANCE.md",
-      "sha256": "0b709ccac55bf5985f54c97779a46a4ff7e02dad8ea9411bc4f67fe392719562",
+      "sha256": "0614760bb6a5b6a65726998e336433b59d02489e20da1caab96f27a1d9feb8a8",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft governance structure with owner placeholders",

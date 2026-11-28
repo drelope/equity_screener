@@ -51,7 +51,7 @@
 | External CI | Full workflow and owner-supplied run | Repository `https://github.com/drelope/equity_screener`; full CI `46188464459`; owner-supplied Governance Validation `46188464476`; all checks passed on exact SHA | AC-P0-11 verified; no promotion or AC-wide closure inferred |
 | Branch publication | `gh pr view 11` | PR #11 was open, mergeable, and clean on `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`; it was later merged as `1bbc3ee518a990cbf917b4966218c0710d880aae` | Owner authorized evidence-record commit, CI re-run, and conditional merge; merge completed after passing CI |
 | Post-merge CI | `gh api .../check-runs` on `main` | All checks passed on merge commit `1bbc3ee518a990cbf917b4966218c0710d880aae`; run `46192761808` | Confirms merged `main` state; no promotion or AC-wide closure inferred |
-| DEC-008 approval | `drelope / project owner`, 2026-11-28 | Exact pins plus lock-file SHA-256 approved; `pass_local_parity`; green main CI `46196055241` on `ddf3817433d3241763322849b551274d397be74f` | Reproducibility enforcement recorded; no promotion, release, tag, cutover, or performance claim |
+| DEC-008 approval | `drelope / project owner`, 2026-11-28 | Exact pins plus lock-file SHA-256 approved; `pass_local_parity`; green main CI `46196055241` on `ddf3817433d3241763322849b551274d397be74f`; post-implementation CI `46200096395` and Governance Validation `46200096527` passed on merge commit `ad289fc` | Reproducibility enforcement recorded; no promotion, release, tag, cutover, or performance claim |
 
 ## Owner-supplied inputs (recorded)
 
