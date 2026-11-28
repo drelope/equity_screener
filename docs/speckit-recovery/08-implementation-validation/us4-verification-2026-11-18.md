@@ -4,11 +4,11 @@
 
 **Scope**: T030–T035 (P2)
 
-**Status**: Local lock enforcement and regression gates verified; AC-P0-09 remains externally unproven
+**Status**: Approved DEC-008 lock enforcement and regression gates verified; AC-P0-09 remains externally unproven for cross-platform clean builds
 
 ## T030 — DEC-008 ratification
 
-`decision-unknown-tracker.md` records a proposed/local DEC-008 strategy: exact pins plus lock-file SHA-256, with separate runtime/dev locks. Formal approval is pending; per-package hashes are not used because the lock files contain exact pins but no hash column.
+`decision-unknown-tracker.md` and `reproducibility-lock-policy-draft.md` record DEC-008 approval by `drelope / project owner` on 2026-11-28 for exact pins plus lock-file SHA-256, with separate runtime/dev locks. Per-package hashes are not used because the lock files contain exact pins but no hash column. The approval is reproducibility-only and makes no promotion, release, tag, cutover, or performance claim.
 
 ## T031 — Locked installs
 
@@ -26,7 +26,7 @@ A `p0-regression-gates` CI job runs PIT/determinism guards, artifact-contract/pr
 
 ## T034 — Enforcement reporting
 
-`scripts/check_reproducibility_enforcement.py` now reports `pass_local_enforcement` when the local CI/Docker/manifest/policy checks pass. `--require-enforced` still fails until clean-environment parity evidence is recorded.
+`scripts/check_reproducibility_enforcement.py` reports `pass_local_enforcement` with `enforcement_claim=true` when the local CI/Docker/manifest/policy checks pass for the approved DEC-008 record. `--require-enforced` now verifies the approval record and `pass_local_parity`, and reports `pass_enforced`; it still makes no promotion claim.
 
 ## T035 — Clean-environment parity
 
@@ -34,4 +34,4 @@ A `p0-regression-gates` CI job runs PIT/determinism guards, artifact-contract/pr
 
 ## US4 checkpoint
 
-Local runtime identity and blocking gates are verified. Cross-platform clean-build parity, CI execution, and AC-P0-09 closure remain external evidence requirements.
+Approved local runtime identity, CI/Docker enforcement, and blocking gates are verified. Cross-platform clean-build parity and full AC-P0-09 closure remain external evidence requirements.

@@ -201,10 +201,19 @@ def check_live_draft_state(root: Path) -> list[str]:
         / "docs/speckit-recovery/08-implementation-validation/reproducibility-lock-policy-draft.md"
     )
     text = reproducibility.read_text(encoding="utf-8").replace("**", "").replace("`", "")
-    if "approval pending" not in text:
-        errs.append("reproducibility policy does not mark DEC-008 approval as pending")
-    if "exact pins plus lock-file SHA-256" not in text:
-        errs.append("reproducibility policy lost the proposed lock strategy")
+    required = (
+        "DEC-008 approved",
+        "Approved by drelope / project owner on 2026-11-28",
+        "Approved as proposed",
+        "drelope / project owner",
+        "2026-11-28",
+        "https://github.com/drelope/equity_screener/actions/runs/46196055241",
+        "exact pins plus lock-file SHA-256",
+        "No promotion claim",
+    )
+    for marker in required:
+        if marker not in text:
+            errs.append(f"reproducibility policy DEC-008 approval record missing {marker}")
     return errs
 
 

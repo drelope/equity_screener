@@ -19,3 +19,10 @@ M1 approval record (supersedes commit `86f6a59`; new commit, no history rewrite)
 - Observed CI: all PR #11 checks passed on the approved SHA; the owner-supplied run is the Governance Validation workflow, and the full CI workflow run is recorded separately.
 - PR #11 merge: completed on 2026-11-28 as merge commit `1bbc3ee518a990cbf917b4966218c0710d880aae`; all PR checks passed on evidence-record commit `3319ca7acb52b93f0eac562655070b3dc4ee852e`; post-merge CI run `https://github.com/drelope/equity_screener/actions/runs/46192761808` succeeded on `main`.
 - Status: M1 approval and CI PASS recorded. The owner explicitly authorized the follow-up evidence commit, CI re-run, and conditional merge; the conditional merge was completed after passing CI. Release, tag, migration promotion, cutover, and performance claims remain BLOCKED.
+
+DEC-008 approval record (reproducibility enforcement only)
+- Approver / authority: drelope / project owner
+- Approval date: 2026-11-28
+- Evidence: `docs/speckit-recovery/08-implementation-validation/reproducibility-lock-policy-draft.md`; green main CI run `https://github.com/drelope/equity_screener/actions/runs/46196055241`; merge commit `ddf3817433d3241763322849b551274d397be74f`; lock SHA-256 `1cd66f9cfa28490407821bf4948c5e366e7fd9a64ab897502c92fd4315c6cfcd`.
+- Scope: exact pins plus whole-file lock SHA-256, no per-package hashes, local/CI/Docker enforcement.
+- Boundary: no promotion, release, tag, migration promotion, cutover, or performance claim.

@@ -4,7 +4,7 @@
 |---|---|
 | Date | 2026-11-15 |
 | Purpose | Make every human/external blocked item actionable with owners-to-confirm, decisions requested, evidence to collect, and ready-to-use templates/checklists |
-| Status | **M1 approval recorded; DEC/UNK/EX closure evidence and named decisions remain due under their own dates** |
+| Status | **M1 approval and DEC-008 recorded; other DEC/UNK/EX closure evidence and named decisions remain due under their own dates** |
 | Constraints | Evidence-based preparation only. No legal determinations, no fabricated approvals, no source/test/config changes, no shared-DB writes. |
 
 ## 0. How to use
@@ -52,7 +52,7 @@ Record in `m1-decision-log-template.md` §4 and `decision-unknown-tracker.md`.
 | DEC-005 | ML promotion gate ownership and evidence package (rule score remains default) | Model Owner/Quant Lead | M2 | Written gate, evidence package, production default confirmation | Keep `rule_scoring_v1` (or current rule default) until explicit promotion evidence approved |
 | DEC-006 | Streamlit direct warehouse-read boundary: formalize exception or route via API/service | Architecture/Security Lead | M4/M5 | Allowed reads, credentials/roles, controls, threat/risk note | Document explicit boundary/exception with compensating controls; prefer service boundary if feasible |
 | DEC-007 | `sql/silver_schema.sql` disposition and canonical schema declaration | Data/Engineering Lead | M2 | Runtime references, reconciliation with `sql/schema.sql`/migrations | Declare canonical schema source; archive or document non-runtime artifacts |
-| DEC-008 | Dependency/lock strategy (tooling, hash policy, CI/Docker/local enforcement) | Platform/DevOps Lead | M2/M3 | Chosen lock format/tool, install modes, enforcement points | Adopt explicit lock/hash strategy enforced across local/CI/Docker |
+| DEC-008 | Dependency/lock strategy (tooling, hash policy, CI/Docker/local enforcement) | Platform/DevOps Lead; approved by drelope / project owner | 2026-11-28 | Approved record in `reproducibility-lock-policy-draft.md`; main CI run `46196055241`; merge commit `ddf3817433d3241763322849b551274d397be74f` | Approved as proposed: exact pins plus lock-file SHA-256, no per-package hashes, local/CI/Docker enforcement; no promotion claim |
 
 ## 3. UNK-004 — Reports Center UI/runtime confirmation (human in running UI)
 
@@ -117,7 +117,7 @@ Record in `m1-decision-log-template.md` §4 and `decision-unknown-tracker.md`.
 
 ## 9. Completion criteria for clearing human/external blockers
 - [x] M1 decision log completed with authority/date and no unbounded Critical exceptions.
-- [ ] DEC-001..08 recorded with owners/dates/evidence (or explicit accepted unknown/deferral).
+- [ ] DEC-001..08 recorded with owners/dates/evidence (or explicit accepted unknown/deferral); DEC-008 complete, others remain due.
 - [ ] UNK-004 checklist completed with runtime evidence.
 - [ ] UNK-005 contract decisions recorded and isolated project-path validation evidence attached.
 - [ ] UNK-001/002 canonical basis decisions recorded.
@@ -125,7 +125,7 @@ Record in `m1-decision-log-template.md` §4 and `decision-unknown-tracker.md`.
 - [ ] UNK-003 scheduled/executed after RM-01 readiness.
 
 ## 10. 2026-12-15 intake scope (no promotion claim)
-- DEC-002, DEC-003, DEC-004, DEC-007, DEC-008: collect named approvals, dates, policy/protocol artifacts, and evidence references.
+- DEC-002, DEC-003, DEC-004, DEC-007: collect named approvals, dates, policy/protocol artifacts, and evidence references. DEC-008 is approved with date and evidence; no further intake is required for it.
 - UNK-001, UNK-002, UNK-004, UNK-005: attach canonical basis decisions, runtime UI evidence, and approved batch/key/date contract evidence.
 - EX-001..EX-005 remain time-bounded with compensating controls; they are not closed by M1 approval or PR #11 merge.
 - DEC-001, DEC-006, UNK-003, and UNK-007 remain due on later dates/RM-01 readiness; do not pull them into the 2026-12-15 intake as closed.
