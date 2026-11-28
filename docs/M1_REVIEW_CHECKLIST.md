@@ -77,5 +77,5 @@ This artifact records the owner-supplied M1 review evidence. Release, tag, migra
 - [x] Approval label: M1 approval and CI PASS
 - [x] Referenced commit SHA: `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`
 - [x] Referenced CI run URL: `https://github.com/drelope/equity_screener/actions/runs/46188464459`
-- [x] Decision: approved; PR #11 merge authorized only after CI passes on the evidence-record commit
+- [x] Decision: approved; PR #11 merged as `1bbc3ee518a990cbf917b4966218c0710d880aae` after CI passed on evidence-record commit `3319ca7acb52b93f0eac562655070b3dc4ee852e`
 - [x] Approval record location: `GOVERNANCE.md`, `docs/evidence/m1.md`, `docs/evidence/ci/m1-ci-evidence.md`, `docs/evidence/attestations/m1-attestation.md`

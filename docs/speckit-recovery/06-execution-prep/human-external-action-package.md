@@ -4,7 +4,7 @@
 |---|---|
 | Date | 2026-11-15 |
 | Purpose | Make every human/external blocked item actionable with owners-to-confirm, decisions requested, evidence to collect, and ready-to-use templates/checklists |
-| Status | **Draft; no approvals/decisions recorded** |
+| Status | **M1 approval recorded; DEC/UNK/EX closure evidence and named decisions remain due under their own dates** |
 | Constraints | Evidence-based preparation only. No legal determinations, no fabricated approvals, no source/test/config changes, no shared-DB writes. |
 
 ## 0. How to use
@@ -116,10 +116,16 @@ Record in `m1-decision-log-template.md` §4 and `decision-unknown-tracker.md`.
 > Please complete `docs/speckit-recovery/06-execution-prep/unk004-ui-verification-checklist.md` in a running non-prod/read-only environment and attach screenshots/notes to `decision-unknown-tracker.md`.
 
 ## 9. Completion criteria for clearing human/external blockers
-- [ ] M1 decision log completed with authority/date and no unbounded Critical exceptions.
+- [x] M1 decision log completed with authority/date and no unbounded Critical exceptions.
 - [ ] DEC-001..08 recorded with owners/dates/evidence (or explicit accepted unknown/deferral).
 - [ ] UNK-004 checklist completed with runtime evidence.
 - [ ] UNK-005 contract decisions recorded and isolated project-path validation evidence attached.
 - [ ] UNK-001/002 canonical basis decisions recorded.
 - [ ] UNK-007 inventory completed for relevant environments (or gaps explicitly owned).
 - [ ] UNK-003 scheduled/executed after RM-01 readiness.
+
+## 10. 2026-12-15 intake scope (no promotion claim)
+- DEC-002, DEC-003, DEC-004, DEC-007, DEC-008: collect named approvals, dates, policy/protocol artifacts, and evidence references.
+- UNK-001, UNK-002, UNK-004, UNK-005: attach canonical basis decisions, runtime UI evidence, and approved batch/key/date contract evidence.
+- EX-001..EX-005 remain time-bounded with compensating controls; they are not closed by M1 approval or PR #11 merge.
+- DEC-001, DEC-006, UNK-003, and UNK-007 remain due on later dates/RM-01 readiness; do not pull them into the 2026-12-15 intake as closed.

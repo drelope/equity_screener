@@ -5,7 +5,7 @@
 | Stage | 6 — Execution preparation |
 | Date | 2026-11-15 |
 | Status | **Draft; M1 approval and CI PASS recorded; DEC/UNK closure evidence remains due** |
-| Prepared M1 packet | `m1-ratification-packet-2026-11-18.md`; recommendations only; approval requested from approver/team; no approval recorded |
+| Prepared M1 packet | `m1-ratification-packet-2026-11-18.md`; recommendations basis; owner M1 approval recorded on 2026-11-27; DEC/UNK closure evidence still due under its own dates |
 
 ## 1. External/policy decisions (blocking or gating)
 | ID | Decision needed | Why it matters | Traceability | Proposed owner | Needed by | Status | Notes / evidence to collect |
@@ -52,6 +52,14 @@ M1 recorded the following time-bounded dispositions on 2026-11-18. Closure evide
 | Date | IDs | Outcome | Evidence |
 |---|---|---|---|
 | 2026-11-15 | DEC-001, NFR-SEC-03, TSK-004/005 | Drafted provider-terms and secret inventory templates (metadata-only, no values); completion pending stakeholder/legal/owner input | `provider-terms-inventory-template.md`, `secret-inventory-template.md` |
+
+## 4A. M1 closeout and 2026-12-15 evidence intake
+| Area | Items due 2026-12-15 | Required evidence/output | Current state | Authority required | Promotion claim |
+|---|---|---|---|---|---|
+| DEC | DEC-002, DEC-003, DEC-004, DEC-007, DEC-008 | Named decisions with authority/date, approved protocol/policy artifacts, and evidence references | M1 approved and merged; these decisions remain separate and are not inferred from M1 | Named owners listed in section 1 | None; promotion remains blocked |
+| UNK | UNK-001, UNK-002, UNK-004, UNK-005 | Canonical basis decisions, runtime UI as-of confirmation, approved batch/key/date contract, and isolated validation evidence | Prepared templates and partial evidence exist; closure evidence remains due | Named owners listed in section 2 | None; promotion remains blocked |
+| EX | EX-001..EX-005 | Closure evidence or explicit renewal at 2026-12-31 review | Time-bounded with compensating controls; no exception is closed | Governance/functional owners | None; promotion remains blocked |
+| Out of scope for 2026-12-15 | DEC-001, DEC-006, UNK-003, UNK-007 | Evidence due 2026-12-31 or after RM-01 readiness | Assigned or proposed; not due at this intake | Named owners listed above | None; promotion remains blocked |
 
 ## 5. Immediate validation plan (next executable checks)
 | Priority | Check | Output | Traceability |

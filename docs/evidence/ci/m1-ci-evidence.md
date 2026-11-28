@@ -22,6 +22,14 @@ Workflow Result:
 
 Success — all PR #11 checks passed on the tested SHA.
 
+Post-merge CI evidence was also recorded for the merge result:
+
+- Merge commit: `1bbc3ee518a990cbf917b4966218c0710d880aae`
+- Post-merge CI run URL: `https://github.com/drelope/equity_screener/actions/runs/46192761808`
+- Post-merge CI result: success — all checks passed on `main`
+- Evidence-record commit CI run URL: `https://github.com/drelope/equity_screener/actions/runs/46192178631`
+- Evidence-record commit: `3319ca7acb52b93f0eac562655070b3dc4ee852e`
+
 ## Tested Commit
 
 Branch:
