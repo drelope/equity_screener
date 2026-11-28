@@ -75,7 +75,7 @@
 | UNK-001..007 owners/dates/plans assigned | Met | Assigned in section 5 |
 | Approved to convert P0 M2 drafts to traced execution artifacts | Met | Owner approval `2026-11-27` by drelope; approved SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`; passing CI URLs recorded |
 
-**M1 status:** CI PASS recorded; merge explicitly authorized after CI for the evidence-record commit succeeds; release and tag blocked
+**M1 status:** CI PASS recorded; PR #11 merged as `1bbc3ee518a990cbf917b4966218c0710d880aae` after CI passed on evidence-record commit `3319ca7acb52b93f0eac562655070b3dc4ee852e`; release and tag blocked
 **Approval record:** supersedes `86f6a59` by new commit; no history rewrite
 **approver name:** drelope
 **approval date:** 2026-11-27

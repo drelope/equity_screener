@@ -17,4 +17,5 @@ M1 approval record (supersedes commit `86f6a59`; new commit, no history rewrite)
 - CI run URL (full CI workflow, successful on the approved SHA): https://github.com/drelope/equity_screener/actions/runs/46188464459
 - approved SHA: e6c3bd234afb484fdeb1b66f79060c4f320c5baa
 - Observed CI: all PR #11 checks passed on the approved SHA; the owner-supplied run is the Governance Validation workflow, and the full CI workflow run is recorded separately.
-- Status: M1 approval and CI PASS recorded. The owner explicitly authorized the follow-up evidence commit, CI re-run, and conditional merge; release, tag, migration promotion, cutover, and performance claims remain BLOCKED.
+- PR #11 merge: completed on 2026-11-28 as merge commit `1bbc3ee518a990cbf917b4966218c0710d880aae`; all PR checks passed on evidence-record commit `3319ca7acb52b93f0eac562655070b3dc4ee852e`; post-merge CI run `https://github.com/drelope/equity_screener/actions/runs/46192761808` succeeded on `main`.
+- Status: M1 approval and CI PASS recorded. The owner explicitly authorized the follow-up evidence commit, CI re-run, and conditional merge; the conditional merge was completed after passing CI. Release, tag, migration promotion, cutover, and performance claims remain BLOCKED.

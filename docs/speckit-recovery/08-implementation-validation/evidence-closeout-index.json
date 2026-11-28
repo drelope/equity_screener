@@ -15,7 +15,7 @@
     {
       "id": "status",
       "path": "docs/speckit-recovery/08-implementation-validation/STATUS-2026-11-16.md",
-      "sha256": "8aec102798b6f56019ccd090a4af8d2718a58daecf80abf2e60328296cd0bc90",
+      "sha256": "14ba19511202a7ddef42a74a8b7484a4984f4bcc2e5bfec58463c21f0f0f89ad",
       "kind": "status_snapshot",
       "claim_scope": "workspace_status",
       "purpose": "Current workspace execution status and non-claims",
@@ -25,7 +25,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "5532f70d6dc0b75648f7d0e88e6a5127971c77ab41559c8354a8665fb52a95ee",
+      "sha256": "9fe83bee7021ba6f2e4673d93821f3e631de13a12238d7793a489fd2cb8f1170",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -35,7 +35,7 @@
     {
       "id": "rtm",
       "path": "docs/speckit-recovery/08-implementation-validation/rtm-update-draft.md",
-      "sha256": "54de2d7b8bd6225aed7de923682c2c4818b975699091cb34e9684f41a7d3e277",
+      "sha256": "92dd419bfaa17449e5ccd657999c30c97081b479551be476571c48346edb4837",
       "kind": "rtm",
       "claim_scope": "execution_record",
       "purpose": "Requirement-to-evidence trace draft",
@@ -545,7 +545,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "77f6b22b8e977267ad6a43e83d2dfd6aaa981c4f78cc2bd3afcf779ccfa273d2",
+      "sha256": "7f52d081838ddf4a3067c3e09c6d78cc2300a56536d973a697413918df0187b8",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -575,7 +575,7 @@
     {
       "id": "governance-draft",
       "path": "GOVERNANCE.md",
-      "sha256": "d0f221ff5377fa2870e96914d2a44f62bb5b3159dd4959e3b0680bba9d66111d",
+      "sha256": "07c57dcaf51241cf7f73524dba2e7742d85d3c7d19bf7432371c333ffbcae57d",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft governance structure with owner placeholders",
@@ -585,7 +585,7 @@
     {
       "id": "m1-review-checklist",
       "path": "docs/M1_REVIEW_CHECKLIST.md",
-      "sha256": "d2708e76eaa5ff0f8c34441938a04c6be94d4947270af81345c24245f11338af",
+      "sha256": "fc55a90f5d26b022ad7283a7cb4a76f4ab3b80ad086f8d182a79400283113a05",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft time-separated M1 self-review checklist",
@@ -595,7 +595,7 @@
     {
       "id": "m1-external-steps",
       "path": "docs/M1_EXTERNAL_EVIDENCE_STEPS.md",
-      "sha256": "0d12638e870d02b9a2ce1ac5bb6beedb7ba1adae33a17d3dd414294ec26c1871",
+      "sha256": "c1442f7fcab322337af43215e1de92f3282bd3131652e62317dc677929de8018",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Pending M1 external evidence steps and gate invariants",
@@ -605,7 +605,7 @@
     {
       "id": "m1-evidence-correction",
       "path": "docs/evidence/m1.md",
-      "sha256": "869b53c4089cd823ed1e00c311e2f5a35506a3d9dccd986a6264f951597e256d",
+      "sha256": "eabf701c3aebd555117f067862f081de217305bc28e98e7d7727cdb391eb0be2",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "M1 CI evidence record corrected after invalid-evidence rejection",

@@ -24,6 +24,8 @@ Status: **CI PASS** — owner-supplied M1 approval and passing CI evidence are r
 - [x] 7. The evidence index and closeout, governance, reproducibility, candidate, lint/format, and full-suite checks were refreshed.
 - [x] 8. The record was committed locally.
 - [x] 9. Merge was explicitly authorized only after a fresh CI run on the evidence-record commit succeeds.
+- [x] 10. Fresh CI passed on evidence-record commit `3319ca7acb52b93f0eac562655070b3dc4ee852e`.
+- [x] 11. PR #11 merged to `main` as `1bbc3ee518a990cbf917b4966218c0710d880aae`; post-merge CI run `46192761808` succeeded.
 
 ## Gate invariants
 
