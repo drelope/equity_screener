@@ -26,6 +26,14 @@ def pytest_configure(config):
         "markers",
         "integration: needs the live, migrated Postgres warehouse",
     )
+    try:
+        from ui_fixture_seed import seed_empty_ui_warehouse
+
+        from src.crispdm.db import engine
+
+        seed_empty_ui_warehouse(engine)
+    except Exception:
+        return
 
 
 def pytest_collection_modifyitems(config, items):
