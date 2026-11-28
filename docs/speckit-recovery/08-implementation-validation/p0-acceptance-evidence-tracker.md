@@ -4,8 +4,8 @@
 |---|---|
 | Scope | `AC-P0-01..11` from `validation-plan.md` |
 | Date | 2026-11-18 |
-| Updated | 2026-11-27 |
-| Status | **M1 approval and CI PASS recorded; P0 AC closure remains partial; promotion blocked** |
+| Updated | 2026-11-28 |
+| Status | **M1 approval, CI PASS, and DEC-008 recorded; P0 AC closure remains partial; promotion blocked** |
 | Claim boundary | Local implementation scaffolding and validation are complete. M1 approval and CI evidence are recorded for the exact approved SHA; no AC closure, promotion, or production cutover is authorized |
 
 ## Overall status
@@ -15,7 +15,7 @@
 | Fully verified | 1 |
 | Partial local evidence | 8 |
 | Not verified / blocked | 2 |
-| External gates required | DEC/UNK closure evidence, interactive UI confirmation, controlled recompute/benchmark evidence. Named M1 approval and external CI evidence are recorded below. |
+| External gates required | DEC/UNK closure evidence except DEC-008, interactive UI confirmation, controlled recompute/benchmark evidence. Named M1 approval, DEC-008 approval, and external CI evidence are recorded below. |
 
 ## Acceptance criteria
 
@@ -29,21 +29,21 @@
 | AC-P0-06 | Ex-dividend/adjustment outputs carry basis/caveat labels | Report/caveat labels and manifest draft fields | Partial | UI/API/report assertions tied to approved basis policy | Product/Quant/App Lead |
 | AC-P0-07 | Material runs produce immutable manifests with required fields | `run_manifest.py`, ledger candidates, opt-in persistence, 2,080 local tests | Partial | Approved immutable DB ledger/role model, production integration tests | Platform/Data; close V0110/V0111 promotion gates |
 | AC-P0-08 | Scores/reports/AI outputs run-keyed and Reports Center provenance visible | `output_store.py`, dashboard as-of selector, static UI verification | Partial | Interactive browser UI confirmation, DB/API tests, historical report generation decision | App/UI Lead; complete UNK-004 |
-| AC-P0-09 | Locked reproducible install/build in local/CI/Docker | DEC-008 exact pins + lock SHA-256 locally enforced, CI/Docker lock installs, local parity checker, passing PR #11 CI | Partial | Container build/install proof and final DEC-008 evidence package | Platform/DevOps |
+| AC-P0-09 | Locked reproducible install/build in local/CI/Docker | DEC-008 approved 2026-11-28; exact pins + lock SHA-256 enforced locally/CI/Docker, `pass_local_parity`, `pass_enforced`, green main CI `46196055241` | Partial | Container build/install proof and cross-platform clean-build parity | Platform/DevOps |
 | AC-P0-10 | Frozen holdout, versioned policy, cost/exposure-matched benchmark enforced | Draft promotion contract; named gaps; checker fails closed | Partial / blocked | Holdout freeze evidence, cost model values, exposure-matched benchmark, net metrics, approval | Quant Research; close DEC-002/003/004/005 |
 | AC-P0-11 | Regression suite passes in CI | PR #11 full CI workflow passed on exact SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`; 2,080 passed, 3 skipped locally | Verified in CI | No CI evidence gap for the approved SHA | Platform/DevOps |
 
 ## Required external evidence package
 
 1. Approver name `drelope`; approval date `2026-11-27`; approved SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`; owner-supplied CI run URL recorded.
-2. DEC-001..008 and UNK-001..007 closure evidence or approved exceptions.
+2. DEC-001..007 and UNK-001..007 closure evidence or approved exceptions; DEC-008 is approved with authority/date/evidence.
 3. Interactive Reports Center verification (`unk004-ui-verification-checklist.md`).
 4. Passing CI evidence: full CI workflow `https://github.com/drelope/equity_screener/actions/runs/46188464459`; owner-supplied Governance Validation run `https://github.com/drelope/equity_screener/actions/runs/46188464476`; both runs succeeded on the approved SHA. The earlier failed URL was rejected and is not a passing baseline.
 5. Controlled PIT recompute, survivor-vs-PIT delta, and approved basis decisions.
 6. Frozen holdout, acceptance-policy version, cost model, exposure-matched benchmark, and net-return evidence.
 7. Final AC review with named approver and decision date.
 
-## External-evidence availability check (updated 2026-11-27)
+## External-evidence availability check (updated 2026-11-28)
 
 | Gate | Check | Result | Consequence |
 |---|---|---|---|
@@ -51,6 +51,7 @@
 | External CI | Full workflow and owner-supplied run | Repository `https://github.com/drelope/equity_screener`; full CI `46188464459`; owner-supplied Governance Validation `46188464476`; all checks passed on exact SHA | AC-P0-11 verified; no promotion or AC-wide closure inferred |
 | Branch publication | `gh pr view 11` | PR #11 was open, mergeable, and clean on `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`; it was later merged as `1bbc3ee518a990cbf917b4966218c0710d880aae` | Owner authorized evidence-record commit, CI re-run, and conditional merge; merge completed after passing CI |
 | Post-merge CI | `gh api .../check-runs` on `main` | All checks passed on merge commit `1bbc3ee518a990cbf917b4966218c0710d880aae`; run `46192761808` | Confirms merged `main` state; no promotion or AC-wide closure inferred |
+| DEC-008 approval | `drelope / project owner`, 2026-11-28 | Exact pins plus lock-file SHA-256 approved; `pass_local_parity`; green main CI `46196055241` on `ddf3817433d3241763322849b551274d397be74f` | Reproducibility enforcement recorded; no promotion, release, tag, cutover, or performance claim |
 
 ## Owner-supplied inputs (recorded)
 
@@ -68,3 +69,4 @@
 - This tracker records M1 approval and CI PASS for the exact SHA above; it does not close all AC-P0 criteria or authorize promotion.
 - Migration promotion, production cutover, release, tag, and performance claims remain blocked.
 - It does not convert local scaffolding into external acceptance evidence.
+- DEC-008 approval enables reproducibility enforcement reporting only; it does not close AC-P0-09 or authorize promotion.

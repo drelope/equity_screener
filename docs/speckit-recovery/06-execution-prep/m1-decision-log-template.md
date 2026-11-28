@@ -51,7 +51,7 @@
 | DEC-005 | `rule_scoring_v1` remains production default until explicit promotion | Model Owner/Quant Lead | 2026-11-18 | `constitution-disposition-and-exceptions.md` | Pending approval |
 | DEC-006 | Defer Streamlit DB boundary decision | Architecture/Security Lead | 2026-12-31 | `decision-unknown-tracker.md` | Proposed deferral; pending approval |
 | DEC-007 | `sql/schema.sql` is runtime canonical; mark silver schema non-runtime | Data/Engineering Lead | 2026-12-15 | `decision-unknown-tracker.md` | Proposed outcome; pending approval |
-| DEC-008 | Approve lock/hash strategy with local/CI/Docker enforcement | Platform/DevOps Lead | 2026-12-15 | `reproducibility-lock-policy-draft.md` | Proposed outcome; pending approval |
+| DEC-008 | Approve lock/hash strategy with local/CI/Docker enforcement | Platform/DevOps Lead; approved by drelope / project owner | 2026-11-28 | `reproducibility-lock-policy-draft.md`; main CI run `https://github.com/drelope/equity_screener/actions/runs/46196055241`; merge commit `ddf3817433d3241763322849b551274d397be74f` | Approved as proposed; no promotion claim |
 
 ## 5. Validation assignments (UNK-001..UNK-007)
 

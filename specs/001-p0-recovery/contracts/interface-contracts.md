@@ -43,7 +43,7 @@ All database-aware checkers must:
 | `check_manifest_ledger_integrity.py` | Explicit DSN | Manifest hash/columns/keys and output linkage are consistent | Hash mismatch, drift, orphan, missing ledger, or safety refusal |
 | `check_promotion_evidence.py` | Checkpoint/backtest/manifest/policy paths | Draft structure checks pass | Missing fields or unmet `--require-promotion-grade` |
 | `check_reproducibility_locks.py` | Lock file paths | Lock files exist and parse as pinned entries | Missing/empty/invalid lock file |
-| `check_reproducibility_enforcement.py` | Repository root | Draft gap report produced | Missing artifact or unmet `--require-enforced` |
+| `check_reproducibility_enforcement.py` | Repository root | Approved reproducibility enforcement report produced | Missing artifact, incomplete DEC-008 record, or unmet `--require-enforced` |
 | `check_evidence_closeout.py` | Evidence index and root | Hash-verified evidence bundle remains non-promotion | Missing artifact, hash mismatch, or promotion claim |
 | `show_run_ledger.py` | Run ID and explicit DSN | Manifest/output bundle found | Not found, missing ledger, or safety refusal |
 
@@ -98,7 +98,7 @@ Required properties:
 
 - Hash-locked evidence index.
 - Explicit `promotion_claim=false`.
-- Candidate/promotion/reproducibility policies remain draft or unapproved.
+- Candidate and promotion policies remain draft or unapproved; DEC-008 reproducibility policy is approved for reproducibility enforcement only.
 - Checker validation passes without modifying artifacts.
 
 ### Reports Center provenance

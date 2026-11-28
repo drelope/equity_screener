@@ -15,7 +15,7 @@ This artifact records the owner-supplied M1 review evidence. Release, tag, migra
 ## 2. Task status — review record
 
 - [x] T003 completed with approval date and named authority in `m1-decision-log-template.md`
-- [ ] T030 remains pending because DEC-008 approval was not separately supplied
+- [x] T030 completed with DEC-008 approval by `drelope / project owner` on 2026-11-28
 - [x] T042 completed with owner M1 ratification evidence
 - [x] All non-approval-gated local tasks are complete
 - [x] Recorded discrepancy: none affecting M1 CI PASS; DEC/UNK closure evidence remains due separately
@@ -25,7 +25,7 @@ This artifact records the owner-supplied M1 review evidence. Release, tag, migra
 - [x] GitHub Actions ran on clean checkout of commit `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`
 - [x] Locked installs from `requirements*.lock.txt` completed in CI
 - [x] Closeout gate passed; record output: `pass_draft_not_promotion_grade`
-- [x] Reproducibility enforcement passed; record output: `pass_local_enforcement`, `enforcement_claim=false`
+- [x] Reproducibility enforcement passed; record output: `pass_local_enforcement`, `enforcement_claim=true`; `--require-enforced` now reports `pass_enforced` with no promotion claim
 - [x] Candidate checker passed in CI
 - [x] Lint/format passed in CI
 - [x] Full pytest passed in CI; local equivalent: 2,080 passed, 3 skipped
@@ -35,7 +35,7 @@ This artifact records the owner-supplied M1 review evidence. Release, tag, migra
 
 - [x] `promotion_grade=false`
 - [x] `--require-promotion-grade` still fails
-- [x] `--require-enforced` still fails without promotion-grade enforcement evidence
+- [x] `--require-enforced` passes only with a complete DEC-008 approval record and local parity; it makes no promotion claim
 - [x] Shared/production DSNs are refused by write helpers
 - [x] Candidates remain outside `sql/migrations/`
 - [x] No test was deleted, skipped, or loosened locally
@@ -55,7 +55,7 @@ This artifact records the owner-supplied M1 review evidence. Release, tag, migra
 ## 6. Risks and exceptions — after evidence review
 
 - [x] EX-001..EX-005 remain time-bounded with controls and expiry
-- [x] DEC-001..DEC-008 closure evidence remains due separately
+- [x] DEC-001..DEC-007 closure evidence remains due; DEC-008 approval recorded on 2026-11-28
 - [x] UNK-001..UNK-007 closure evidence remains due separately
 - [x] No unbounded Critical exception affects the M1 approval record
 - [x] Accepted risks: none newly accepted by this checklist

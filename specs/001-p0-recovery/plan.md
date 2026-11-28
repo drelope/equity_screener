@@ -20,7 +20,7 @@ The committed P0 work on `feature/speckit-recovery` provides scaffolding and evi
 
 ## Technical Context
 
-**Language/Version**: Python 3.11 locally; Python 3.12 in CI and Docker. DEC-008 must ratify the canonical target before enforced lock parity.
+**Language/Version**: Python 3.11 locally; Python 3.12 in CI and Docker. DEC-008 approved exact pins plus lock-file SHA-256 as the canonical lock strategy on 2026-11-28.
 
 **Primary Dependencies**: SQLAlchemy/psycopg for database access; pandas/numpy/scikit-learn for research computation; Streamlit and FastAPI for UI/API; OpenBB provider integrations. Existing lock drafts are `requirements.lock.txt` and `requirements-dev.lock.txt`.
 
@@ -55,7 +55,7 @@ The committed P0 work on `feature/speckit-recovery` provides scaffolding and evi
 | Shared truth | PIT metadata and manifest lineage are traceable to run context. | Consumer cutover and survivor-vs-PIT comparison remain approval-gated. |
 | Governance first | Promotion and migration candidates are explicit non-applied artifacts. | M1 approval recorded; EX/DEC/UNK closure evidence remains pending. |
 | Forecast accountability | Evaluation evidence requires policy, costs, net results, and matched comparison. | Holdout freeze, economics, and statistical validity are external evidence. |
-| Reproducibility | Lock drafts, manifest lock hashes, and CI gap reporter exist. | DEC-008 lock strategy and CI/Docker enforcement pending. |
+| Reproducibility | DEC-008 approved exact pins plus lock-file SHA-256; manifest lock hashes, CI/Docker enforcement, and parity checker in place. | Cross-platform clean-build parity and container build proof remain external evidence. |
 | No destructive evidence loss | Append-only stores, conflict refusal, and rollback rehearsals are used. | Retention/incident model pending; candidate promotion not approved. |
 
 No constitution violation is claimed. M1 disposition and EX/DEC/UNK recommendations are recorded in `docs/speckit-recovery/06-execution-prep/m1-decision-log-template.md`, and the draft constitution is in `.specify/memory/constitution.md`. M1 approval and CI PASS are recorded; promotion, release, tag, and cutover remain blocked until their separate evidence gates are supplied.

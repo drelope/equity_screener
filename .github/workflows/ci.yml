@@ -77,14 +77,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   reproducibility:
-    name: Reproducibility lock scaffolding (RM-06/DEC-008 draft)
+    name: Reproducibility lock enforcement (RM-06/DEC-008 approved)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check lock artifacts (scaffolding)
+      - name: Check approved lock artifacts
         run: python scripts/check_reproducibility_locks.py
       - name: Validate dev lock resolves (dry-run, non-enforcing)
         continue-on-error: true
@@ -102,15 +102,15 @@ jobs:
         run: python scripts/check_evidence_closeout.py
 
   reproducibility-gaps:
-    name: Reproducibility enforcement gaps (RM-06/DEC-008 draft)
+    name: Reproducibility enforcement (RM-06/DEC-008 approved)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Report lock-enforcement gaps (draft, non-enforcing)
-        run: python scripts/check_reproducibility_enforcement.py
+      - name: Verify approved lock enforcement (non-promotion)
+        run: python scripts/check_reproducibility_enforcement.py --require-enforced
 
 
   p0-regression-gates:
