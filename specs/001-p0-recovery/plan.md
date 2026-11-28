@@ -4,7 +4,7 @@
 
 **Input**: Feature specification from `specs/001-p0-recovery/spec.md`
 
-**Status**: Approved at review-plan gate (2026-11-18) — local implementation validation complete except approval-gated tasks; M1/CI evidence pending; merge and release blocked
+**Status**: Approved at review-plan gate (2026-11-18) — M1 approval and CI PASS recorded for the exact approved SHA; release, tag, promotion, and cutover remain blocked
 
 ## Summary
 
@@ -46,19 +46,19 @@ The committed P0 work on `feature/speckit-recovery` provides scaffolding and evi
 
 ## Constitution Check
 
-**Gate status: PENDING EXTERNAL M1 APPROVAL; LOCAL IMPLEMENTATION VALIDATION ONLY.**
+**Gate status: M1 APPROVAL AND CI PASS RECORDED; PROMOTION-GRADE GATES REMAIN BLOCKED.**
 
-`.specify/memory/constitution.md` contains the prepared project constitution draft. M1 approval has been requested but not supplied; no external approval or CI status is recorded. Aspirational rules remain targets until verification evidence exists.
+`.specify/memory/constitution.md` contains the prepared project constitution draft. Owner M1 approval and successful CI evidence are recorded for the exact approved SHA. Aspirational rules remain targets until verification evidence exists.
 
 | Principle area | Plan treatment | Evidence / residual gate |
 |---|---|---|
 | Shared truth | PIT metadata and manifest lineage are traceable to run context. | Consumer cutover and survivor-vs-PIT comparison remain approval-gated. |
-| Governance first | Promotion and migration candidates are explicit non-applied artifacts. | M1/EX/DEC/UNK approvals pending. |
+| Governance first | Promotion and migration candidates are explicit non-applied artifacts. | M1 approval recorded; EX/DEC/UNK closure evidence remains pending. |
 | Forecast accountability | Evaluation evidence requires policy, costs, net results, and matched comparison. | Holdout freeze, economics, and statistical validity are external evidence. |
 | Reproducibility | Lock drafts, manifest lock hashes, and CI gap reporter exist. | DEC-008 lock strategy and CI/Docker enforcement pending. |
 | No destructive evidence loss | Append-only stores, conflict refusal, and rollback rehearsals are used. | Retention/incident model pending; candidate promotion not approved. |
 
-No constitution violation is claimed. M1 disposition and EX/DEC/UNK recommendations are prepared in `docs/speckit-recovery/06-execution-prep/m1-decision-log-template.md`, and the draft constitution is in `.specify/memory/constitution.md`. Local implementation validation is complete; merge, release, promotion, and cutover remain blocked until external approval evidence is supplied.
+No constitution violation is claimed. M1 disposition and EX/DEC/UNK recommendations are recorded in `docs/speckit-recovery/06-execution-prep/m1-decision-log-template.md`, and the draft constitution is in `.specify/memory/constitution.md`. M1 approval and CI PASS are recorded; promotion, release, tag, and cutover remain blocked until their separate evidence gates are supplied.
 
 ## Project Structure
 
@@ -124,4 +124,4 @@ docs/speckit-recovery/09-future-vision/
 
 ## Complexity Tracking
 
-No new structural complexity is introduced by this plan. The pending M1 ratification is recorded above as a governance gate, not as a design violation requiring a complexity exception.
+No new structural complexity is introduced by this plan. The recorded M1 approval is documented above as a governance gate, not as a design violation requiring a complexity exception.

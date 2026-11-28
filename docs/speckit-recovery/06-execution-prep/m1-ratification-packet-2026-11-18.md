@@ -4,9 +4,9 @@
 |---|---|
 | Stage | 6 — Execution preparation / M1 gate |
 | Prepared | 2026-11-18 |
-| Status | **Prepared for external approval; no M1/CI evidence supplied** |
+| Status | **Owner M1 approval and CI PASS recorded on 2026-11-27; packet retained as the prepared review basis** |
 | Purpose | Give reviewers a single packet for M1 constitution ratification, EX/DEC/UNK disposition, and go/no-go authority |
-| Approval rule | No approval recorded. Named approver/date and external CI evidence requested from approver/team but not supplied. |
+| Approval rule | drelope approved exact SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`; full CI and owner-supplied Governance Validation runs succeeded. Promotion and release remain blocked. |
 
 ## 1. Review package
 
@@ -73,9 +73,9 @@
 
 ## 5. Recorded outcome and residual non-claims
 
-- Recommendations are prepared in `m1-decision-log-template.md`; the named approver/date and external CI evidence have been requested but not supplied.
-- No M1 approval, ratification, or CI status is recorded.
-- No GO is recorded; merge, release, promotion, and cutover remain blocked.
+- Recommendations were prepared in `m1-decision-log-template.md`; owner M1 approval and CI PASS are now recorded there.
+- M1 approval and CI PASS are recorded for exact SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`.
+- PR #11 merge is authorized only after CI passes on the evidence-record commit; release, tag, promotion, and cutover remain blocked.
 - It does not close AC-P0 acceptance criteria, authorize migration promotion, or authorize production cutover.
 - Evidence due 2026-12-15/2026-12-31 remains pending.
 - AI-IOS remains a non-normative requirement source.

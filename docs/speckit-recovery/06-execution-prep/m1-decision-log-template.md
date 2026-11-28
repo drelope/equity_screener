@@ -4,23 +4,23 @@
 |---|---|
 | Stage | 6 — Execution preparation / M1 gate |
 | Date | 2026-11-15 (template created) |
-| Status | **Owner-supplied inputs recorded; no effective M1 approval or CI status** |
+| Status | **Owner-supplied M1 approval and CI PASS recorded; promotion and release blocked** |
 | Purpose | Record formal approvals, dispositions, and decision outcomes required for M1 exit |
 
 > **Instructions:** Complete during/after stakeholder review. Attach or link evidence artifacts. Do not backfill approvals without authority/date.
 >
-> **Preparation basis:** Recommendations were prepared in `m1-ratification-packet-2026-11-18.md` and `project-constitution-ratification-draft.md`. The M1 approval record supersedes commit `86f6a59` by a new commit without history rewrite: approver name [PENDING], owner-supplied approval date 2026-11-19, repository: https://github.com/drelope/equity_screener, CI run URL [PENDING], approved SHA [PENDING]. These fields are not effective approval or CI evidence.
+> **Preparation basis:** Recommendations were prepared in `m1-ratification-packet-2026-11-18.md` and `project-constitution-ratification-draft.md`. The M1 approval record supersedes commit `86f6a59` by a new commit without history rewrite: approver name `drelope`, approval date `2026-11-27`, repository https://github.com/drelope/equity_screener, owner-supplied CI run URL https://github.com/drelope/equity_screener/actions/runs/46188464476, full CI workflow run URL https://github.com/drelope/equity_screener/actions/runs/46188464459, and approved SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`. Both runs completed successfully on the approved SHA; the owner-supplied run is Governance Validation and the other is the full CI workflow. Historical failed evidence remains recorded only in the execution log and correction audit.
 
 ## 1. Review session record
 
 | Field | Entry |
 |---|---|
-| Session date/time | Pending external review |
-| Facilitator | Pending |
-| Participants (name/role) | [PENDING]; formal review status Pending |
-| Artifacts reviewed | `stakeholder-review-pack.md`, `../05-speckit/executive-summary.md`, `constitution-disposition-and-exceptions.md`, `m2-specify-p0.md`, `m2-plan-p0.md`, `m2-tasks-p0.md`, others: |
-| Scope confirmed (yes/no + notes) | Pending formal confirmation; owner-supplied identity/URL recorded only |
-| Go/No-Go to proceed to M2 drafting (pending/yes/no) | Pending; no approval evidence supplied |
+| Session date/time | 2026-11-27 (owner-supplied approval date) |
+| Facilitator | drelope |
+| Participants (name/role) | drelope (owner/approver); agent as recorder only |
+| Artifacts reviewed | `stakeholder-review-pack.md`, `../05-speckit/executive-summary.md`, `constitution-disposition-and-exceptions.md`, `m2-specify-p0.md`, `m2-plan-p0.md`, `m2-tasks-p0.md`, CI evidence records |
+| Scope confirmed (yes/no + notes) | Yes; M1 approval and CI PASS recorded for exact SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa` |
+| Go/No-Go to proceed to M2 drafting (pending/yes/no) | Yes for M2 drafting after evidence commit; no promotion, cutover, release, or tag authorization |
 
 ## 2. Constitution ratification
 
@@ -73,17 +73,18 @@
 | EX-001..EX-005 resolved or time-bounded with controls/expiry | Met | Time-bounded to 2026-12-31 with controls |
 | DEC-002/003/004/008 sufficient for M2 drafting | Met | Outcomes recorded; evidence due 2026-12-15 |
 | UNK-001..007 owners/dates/plans assigned | Met | Assigned in section 5 |
-| Approved to convert P0 M2 drafts to traced execution artifacts | Pending | Owner-supplied identity/date/URL recorded; no effective approval or CI run evidence |
+| Approved to convert P0 M2 drafts to traced execution artifacts | Met | Owner approval `2026-11-27` by drelope; approved SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`; passing CI URLs recorded |
 
-**M1 status:** Pending formal approval; merge and release blocked
+**M1 status:** CI PASS recorded; merge explicitly authorized after CI for the evidence-record commit succeeds; release and tag blocked
 **Approval record:** supersedes `86f6a59` by new commit; no history rewrite
-**approver name:** [PENDING]
-**approval date:** 2026-11-19 (owner-supplied; not effective until CI run URL and approved SHA are recorded)
+**approver name:** drelope
+**approval date:** 2026-11-27
 **repository:** https://github.com/drelope/equity_screener
-**CI run URL:** [PENDING]
-**approved SHA:** [PENDING]
-**Authorized by / date:** Not recorded
-**Next review date:** Pending
+**CI run URL (owner-supplied, Governance Validation):** https://github.com/drelope/equity_screener/actions/runs/46188464476
+**CI run URL (full CI workflow):** https://github.com/drelope/equity_screener/actions/runs/46188464459
+**approved SHA:** e6c3bd234afb484fdeb1b66f79060c4f320c5baa
+**Authorized by / date:** drelope / 2026-11-27
+**Next review date:** 2026-12-15 for DEC/UNK closure evidence; promotion remains blocked
 
 
 ## 7. Draft recommendations (evidence-based, not approved)

@@ -4,7 +4,7 @@
 |---|---|
 | Stage | 6 — Execution preparation |
 | Date | 2026-11-15 |
-| Status | **Prepared for external approval; no M1 approval or CI evidence supplied** |
+| Status | **Owner M1 approval and CI PASS recorded; EX/DEC/UNK closure evidence remains due** |
 | Purpose | Gate-check for M1 completion (constitution ratification, Critical exceptions, decision ownership) |
 | Traceability | `RM-01..07`, `TSK-001..003`, `DEC-001..008`, `EX-001..005`, `UNK-001..007` |
 | Prepared review packet | `m1-ratification-packet-2026-11-18.md` and `project-constitution-ratification-draft.md`; recommendations only; approval requested from approver/team |
@@ -19,7 +19,7 @@
 | M1-04 | Disposition `EX-003` (`NFR-PIT-01` effective vs filing timing) | Data Engineering + Governance | Pending | Proposed remediation requirement; no filing-time claim | Pending |
 | M1-05 | Disposition `EX-004` (`NFR-PIT-02` survivorship controls) | Data/Quant + Governance | Pending | Proposed time-bounded exception; non-decision-grade evidence | Pending |
 | M1-06 | Disposition `EX-005` (`NFR-PIT-03/04/05` simulation/caveat/labeling) | Product/Quant + App Lead | Pending | Proposed time-bounded exception; as-of/fetch/caveat labels required | Pending |
-| M1-07 | Record formal approval authority, date, and scope of ratification | Governance Lead (role) | Pending | Prepared in `m1-decision-log-template.md` | Pending |
+| M1-07 | Record formal approval authority, date, and scope of ratification | drelope (project owner) | 2026-11-27 | `GOVERNANCE.md`; `m1-decision-log-template.md`; `docs/evidence/m1.md` | Met |
 
 ## B. Decision ownership and evidence (minimum for M2 drafting gate)
 
@@ -44,11 +44,11 @@
 
 ## D. M1 exit criteria (proposed)
 
-- [ ] M1-01..M1-07 completed with recorded evidence/approvals.
+- [x] M1-01..M1-07 completed with recorded evidence/approvals.
 - [ ] `EX-001..EX-005` each resolved or time-bounded with compensating controls and expiry.
 - [ ] `DEC-002/003/004/008` sufficiently specified to approve P0 M2 drafts.
 - [ ] `UNK-001..007` have owners, due dates, and approved validation plans.
-- [ ] No GO recorded; M1 approval pending; merge and release blocked.
+- [x] M1 approval and CI PASS recorded; release, tag, promotion, and cutover remain blocked.
 
 ## E. Notes / constraints
 - This checklist does not claim implementation, verification, or promotion-grade readiness.

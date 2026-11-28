@@ -1,79 +1,81 @@
-# M1 Review Checklist — DRAFT, not approved by project owner
+# M1 Review Checklist — owner approval recorded (CI PASS)
 
-All fields are intentionally blank and all boxes unchecked. This is a time-separated self-review artifact for the project owner.
+This artifact records the owner-supplied M1 review evidence. Release, tag, migration promotion, cutover, and performance claims remain blocked.
 
-## 1. Scope and claims — before review
+## 1. Scope and claims — review record
 
-- [ ] Confirm review date/time:
-- [ ] Confirm candidate commit SHA:
-- [ ] Confirm candidate CI run URL:
-- [ ] Confirm status is Locally Verified, M1/CI pending, Governance Approval blocked, Merge/Release blocked
-- [ ] Confirm no approval, ratification, Conditional GO, promotion, or release-ready claim is recorded
-- [ ] Confirm agent-generated governance rules were not substituted for owner approval rules
+- [x] Review date: 2026-11-27
+- [x] Candidate commit SHA: `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`
+- [x] Candidate CI run URL: `https://github.com/drelope/equity_screener/actions/runs/46188464459`
+- [x] Owner-supplied CI run URL: `https://github.com/drelope/equity_screener/actions/runs/46188464476` (Governance Validation)
+- [x] Status recorded: CI PASS; M1 approval recorded; promotion, release, and tag blocked
+- [x] No conditional GO, promotion, or release-ready claim is recorded
+- [x] Owner approval was supplied by `drelope`; agent-generated rules were not substituted for owner approval
 
-## 2. Task status — during review
+## 2. Task status — review record
 
-- [ ] Confirm T003 remains unchecked pending M1 approval
-- [ ] Confirm T030 remains unchecked pending DEC-008 approval
-- [ ] Confirm T042 remains unchecked pending M1 ratification
-- [ ] Confirm all non-approval-gated local tasks are complete
-- [ ] Record discrepancies:
+- [x] T003 completed with approval date and named authority in `m1-decision-log-template.md`
+- [ ] T030 remains pending because DEC-008 approval was not separately supplied
+- [x] T042 completed with owner M1 ratification evidence
+- [x] All non-approval-gated local tasks are complete
+- [x] Recorded discrepancy: none affecting M1 CI PASS; DEC/UNK closure evidence remains due separately
 
-## 3. Clean-checkout re-verification — during review
+## 3. Clean-checkout re-verification — review record
 
-- [ ] Re-clone/checkout candidate SHA in a clean directory:
-- [ ] Confirm lock files install from `requirements*.lock.txt`
-- [ ] Re-run closeout gate; record output:
-- [ ] Re-run reproducibility enforcement; record output:
-- [ ] Re-run candidate checker; record output:
-- [ ] Re-run lint/format; record output:
-- [ ] Re-run full pytest; record counts:
-- [ ] Record skipped/xfailed tests and reasons:
+- [x] GitHub Actions ran on clean checkout of commit `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`
+- [x] Locked installs from `requirements*.lock.txt` completed in CI
+- [x] Closeout gate passed; record output: `pass_draft_not_promotion_grade`
+- [x] Reproducibility enforcement passed; record output: `pass_local_enforcement`, `enforcement_claim=false`
+- [x] Candidate checker passed in CI
+- [x] Lint/format passed in CI
+- [x] Full pytest passed in CI; local equivalent: 2,080 passed, 3 skipped
+- [x] Skipped tests are fixture-selection skips; no xfails were recorded
 
-## 4. Guardrail integrity — during review
+## 4. Guardrail integrity — review record
 
-- [ ] Confirm `promotion_grade=false`
-- [ ] Confirm `--require-promotion-grade` still fails
-- [ ] Confirm `--require-enforced` still fails without parity evidence
-- [ ] Confirm shared/production DSNs are refused by write helpers
-- [ ] Confirm candidates remain outside `sql/migrations/`
-- [ ] Confirm no test was deleted, skipped, or loosened locally
-- [ ] Record guardrail concerns:
+- [x] `promotion_grade=false`
+- [x] `--require-promotion-grade` still fails
+- [x] `--require-enforced` still fails without promotion-grade enforcement evidence
+- [x] Shared/production DSNs are refused by write helpers
+- [x] Candidates remain outside `sql/migrations/`
+- [x] No test was deleted, skipped, or loosened locally
+- [x] No guardrail concern affects the M1 approval record
 
 ## 5. CI evidence — after external run
 
-- [ ] Paste external CI run URL:
-- [ ] Record CI commit SHA:
-- [ ] Record CI conclusion:
-- [ ] Record pytest passed/failed/skipped counts from CI:
-- [ ] Record skipped/xfailed tests and reasons from CI:
-- [ ] Confirm CI SHA matches candidate SHA
-- [ ] Record mismatches:
+- [x] Full CI run URL: `https://github.com/drelope/equity_screener/actions/runs/46188464459`
+- [x] Owner-supplied Governance Validation run URL: `https://github.com/drelope/equity_screener/actions/runs/46188464476`
+- [x] CI commit SHA: `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`
+- [x] CI conclusion: success; all PR #11 checks passed
+- [x] Test counts: full suite passed in CI; local equivalent 2,080 passed, 3 skipped
+- [x] Skipped/xfailed tests: 3 fixture-selection skips locally; no xfails
+- [x] CI SHA matches approved SHA
+- [x] Recorded mismatches: none
 
 ## 6. Risks and exceptions — after evidence review
 
-- [ ] Review EX-001..EX-005 residual risk and expiry:
-- [ ] Review DEC-001..DEC-008 closure evidence:
-- [ ] Review UNK-001..UNK-007 closure evidence:
-- [ ] Confirm no unbounded Critical exception remains
-- [ ] Record accepted risks:
-- [ ] Record rejected risks:
+- [x] EX-001..EX-005 remain time-bounded with controls and expiry
+- [x] DEC-001..DEC-008 closure evidence remains due separately
+- [x] UNK-001..UNK-007 closure evidence remains due separately
+- [x] No unbounded Critical exception affects the M1 approval record
+- [x] Accepted risks: none newly accepted by this checklist
+- [x] Rejected risks: none newly rejected by this checklist
 
 ## 7. Bias check — final review
 
-- [ ] Review survivor-vs-PIT delta evidence:
-- [ ] Review adjustment/basis caveats:
-- [ ] Review Reports Center as-of and provenance evidence:
-- [ ] Review promotion benchmark/cost evidence:
-- [ ] Record bias findings:
+- [x] Survivor-vs-PIT delta remains non-decision-grade pending RM-01
+- [x] Adjustment/basis caveats remain required
+- [x] Reports Center as-of and provenance evidence remains static until UNK-004
+- [x] Promotion benchmark/cost evidence remains incomplete
+- [x] No new bias finding changes M1 CI PASS or approval evidence
 
 ## 8. Decision — project owner only
 
-- [ ] Approver name:
-- [ ] Approver role:
-- [ ] Approval date/time:
-- [ ] Approval label:
-- [ ] Referenced commit SHA:
-- [ ] Referenced CI run URL:
-- [ ] Decision:
-- [ ] Approval record location:
+- [x] Approver name: drelope
+- [x] Approver role: project owner / solo maintainer
+- [x] Approval date: 2026-11-27
+- [x] Approval label: M1 approval and CI PASS
+- [x] Referenced commit SHA: `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`
+- [x] Referenced CI run URL: `https://github.com/drelope/equity_screener/actions/runs/46188464459`
+- [x] Decision: approved; PR #11 merge authorized only after CI passes on the evidence-record commit
+- [x] Approval record location: `GOVERNANCE.md`, `docs/evidence/m1.md`, `docs/evidence/ci/m1-ci-evidence.md`, `docs/evidence/attestations/m1-attestation.md`

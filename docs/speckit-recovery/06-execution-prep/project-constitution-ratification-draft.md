@@ -4,7 +4,7 @@
 |---|---|
 | Stage | 6 — M1 preparation |
 | Prepared | 2026-11-18 |
-| Status | **Prepared for external approval; no approval evidence supplied** |
+| Status | **M1 approval recorded by drelope on 2026-11-27; aspirational rules remain targets until verification evidence exists** |
 | Source | `../03-constitution/constitution-draft.md`, `../03-constitution/principles-evidence.md`, `constitution-disposition-and-exceptions.md` |
 | Approval rule | Effective for governed P0 implementation from 2026-11-18; named individual substitution remains an audit-hygiene follow-up |
 
@@ -85,7 +85,7 @@ A Descriptive rule may be reclassified only if its cited verification remains pr
 
 ## 6. Recorded outcome and residual non-claims
 
-- Prepared as a recommendation in `m1-decision-log-template.md`; no approval evidence supplied.
-- M1 approval is pending; merge, release, promotion, and cutover remain blocked.
+- M1 approval is recorded in `m1-decision-log-template.md` and `GOVERNANCE.md` for exact SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`.
+- Release, tag, promotion, and cutover remain blocked.
 - Aspirational rules remain targets until verification evidence exists.
 - EX-001..EX-005 and DEC-001..DEC-008 are dispositioned with owners/dates; their evidence remains pending.

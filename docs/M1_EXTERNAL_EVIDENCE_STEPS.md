@@ -1,32 +1,34 @@
-# M1 External Evidence Steps (Pending)
+# M1 External Evidence Steps (CI PASS)
 
-Status: **PENDING** — no effective M1 approval or CI status is recorded.
+Status: **CI PASS** — owner-supplied M1 approval and passing CI evidence are recorded for the exact approved SHA. Release, tag, migration promotion, cutover, and performance claims remain blocked.
 
 ## Current local state
 
 - Branch: `fix/remove-m1-approval-claims`
-- Current commit: `f611a51394c632f004f2fa29c01c7c2e52e815db`
+- Approved commit: `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`
 - Repository: https://github.com/drelope/equity_screener
-- Approval date recorded locally as owner-supplied: `2026-11-19` (not effective until CI run URL and approved SHA are recorded)
-- Approver name: `[PENDING]`
-- CI run URL: `[PENDING]`
-- Approved SHA: `[PENDING]`
+- Approval date: `2026-11-27`
+- Approver name: `drelope`
+- CI run URL (owner-supplied, Governance Validation): `https://github.com/drelope/equity_screener/actions/runs/46188464476`
+- CI run URL (full CI workflow): `https://github.com/drelope/equity_screener/actions/runs/46188464459`
+- Approved SHA: `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`
 
-## Remaining steps
+## Completed steps
 
-- [ ] 1. Project owner pushes the branch, or explicitly authorizes the agent to push.
-- [ ] 2. CI runs on the exact commit SHA being approved.
-- [ ] 3. Capture the CI run URL in the form `https://github.com/drelope/equity_screener/actions/runs/<run_id>`.
-- [ ] 4. Confirm the exact commit SHA approved by that CI run.
-- [ ] 5. Supply the approver name.
-- [ ] 6. Agent records approver name, CI run URL, and approved SHA in `GOVERNANCE.md`, `docs/speckit-recovery/06-execution-prep/m1-decision-log-template.md`, and `docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md`.
-- [ ] 7. Agent refreshes the evidence index and re-runs closeout, reproducibility, candidate, lint/format, and full-suite validation.
-- [ ] 8. Agent commits the record locally and reports the new commit SHA.
-- [ ] 9. Merge, release, tag, and push remain BLOCKED until explicitly authorized.
+- [x] 1. Project owner pushed the branch, or explicitly authorized the agent to push.
+- [x] 2. CI ran on the exact commit SHA being approved.
+- [x] 3. Passing CI run URLs were captured and validated.
+- [x] 4. The exact commit SHA approved by the CI runs was confirmed.
+- [x] 5. The approver name was supplied.
+- [x] 6. Approver name, CI run URLs, and approved SHA were recorded in `GOVERNANCE.md`, `docs/speckit-recovery/06-execution-prep/m1-decision-log-template.md`, and `docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md`.
+- [x] 7. The evidence index and closeout, governance, reproducibility, candidate, lint/format, and full-suite checks were refreshed.
+- [x] 8. The record was committed locally.
+- [x] 9. Merge was explicitly authorized only after a fresh CI run on the evidence-record commit succeeds.
 
 ## Gate invariants
 
 - The repository URL is not a CI run URL.
-- CI run URL must reference the exact approved commit SHA.
+- CI run URLs reference the exact approved commit SHA.
+- The previously committed rejected CI PASS claim was corrected in a new commit; history was not rewritten.
 - `promotion_grade` remains `false`.
-- M1 approval, CI status, merge, release, push, and tag remain BLOCKED until all steps above are complete.
+- M1 approval and CI status are recorded; release, tag, migration promotion, cutover, and performance claims remain BLOCKED.
