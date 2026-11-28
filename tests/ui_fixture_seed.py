@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import math
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 from sqlalchemy import text
@@ -42,6 +44,111 @@ def _close_price(security_index: int, day_index: int) -> float:
     base = 50.0 + security_index * 2.5
     factor = 1.0 + 0.0015 * day_index + 0.004 * math.sin((day_index + security_index) / 4.0)
     return round(base * factor, 2)
+
+
+def seed_missing_ci_artifacts() -> bool:
+    root = Path(__file__).resolve().parents[1]
+    checkpoint_path = root / "data" / "walk_forward_checkpoint.json"
+    if not checkpoint_path.exists():
+        checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+        checkpoint_path.write_text(
+            json.dumps(
+                {
+                    "run_id": "fixture-ci-checkpoint",
+                    "scope": "test_fixture",
+                    "model_version": "logistic_regression_walk_forward_v3",
+                    "feature_version": "features_v5",
+                    "data_version": "sec_xbrl_v3",
+                    "gate_passed": False,
+                    "readiness": "no_go",
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+    backtest_dir = root / "artifacts" / "backtests"
+    metrics_paths = sorted(backtest_dir.glob("metrics_*.json"), reverse=True)
+    complete_run_exists = any(
+        (path.with_name(f"daily_{path.stem.removeprefix('metrics_')}.csv").exists())
+        and (path.with_name(f"periods_{path.stem.removeprefix('metrics_')}.csv").exists())
+        for path in metrics_paths
+    )
+    if complete_run_exists:
+        return True
+
+    backtest_dir.mkdir(parents=True, exist_ok=True)
+    stamp = "fixture_ci_20261102_000000"
+    metrics_path = backtest_dir / f"metrics_{stamp}.json"
+    daily_path = backtest_dir / f"daily_{stamp}.csv"
+    periods_path = backtest_dir / f"periods_{stamp}.csv"
+    metrics_path.write_text(
+        json.dumps(
+            {
+                "annual_return": 0.1,
+                "annual_volatility": 0.2,
+                "average_one_way_turnover_annual": 0.5,
+                "calmar": 0.5,
+                "cash_periods": 0,
+                "cumulative_return": 0.01,
+                "held_periods": 1,
+                "hit_rate": 0.5,
+                "information_ratio": 0.5,
+                "max_drawdown": -0.01,
+                "observations": 2,
+                "omega": 1.0,
+                "periods": 1,
+                "periods_beating_benchmark": 0.5,
+                "price_filter": "fixture",
+                "rejected_prints": 0,
+                "risk_free_applied": True,
+                "sharpe": 0.5,
+                "sortino": 0.5,
+                "splits_adjusted": 0,
+                "unreliable_securities_excluded": 0,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    with daily_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["observation_date", "return", "benchmark", "nav", "drawdown"])
+        writer.writerow(["2026-09-30", 0.001, 0.0005, 100_100_000.0, 0.0])
+        writer.writerow(["2026-10-01", -0.002, 0.0002, 99_900_000.0, -0.002])
+    with periods_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(
+            [
+                "formation",
+                "end",
+                "status",
+                "period_return",
+                "benchmark_return",
+                "turnover",
+                "long_names",
+                "short_names",
+                "gross",
+                "net",
+                "missing_days",
+            ]
+        )
+        writer.writerow(
+            [
+                "2026-09-30",
+                "2026-10-31",
+                "held",
+                -0.001,
+                0.0007,
+                0.25,
+                15,
+                8,
+                1.5,
+                0.5,
+                0,
+            ]
+        )
+    return True
 
 
 def _security(
