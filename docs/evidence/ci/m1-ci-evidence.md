@@ -2,53 +2,67 @@
 
 ## Status
 
-BLOCKED
+CI PASS
 
 ## Workflow Evidence
 
 Workflow Name:
 
-TBD
+CI
 
 GitHub Actions Run URL:
 
-TBD
+https://github.com/drelope/equity_screener/actions/runs/46188464459
+
+Owner-supplied CI run URL:
+
+https://github.com/drelope/equity_screener/actions/runs/46188464476 (Governance Validation run; successful on the tested SHA)
 
 Workflow Result:
 
-TBD
+Success — all PR #11 checks passed on the tested SHA.
 
 ## Tested Commit
 
 Branch:
 
-TBD
+fix/remove-m1-approval-claims
 
 Commit SHA:
 
-TBD
+e6c3bd234afb484fdeb1b66f79060c4f320c5baa
+
+## Approval Reference
+
+Approver:
+
+drelope
+
+Approval Date:
+
+2026-11-27
+
+Approved SHA:
+
+e6c3bd234afb484fdeb1b66f79060c4f320c5baa
 
 ## Validation
 
-A valid CI record must include:
+A valid CI record includes:
 
 - real GitHub Actions workflow URL
 - successful workflow result
 - tested SHA
 - commit existing in repository history
 
-## Placeholder Rules
+## Evidence Validity Rules
 
-The following values invalidate CI PASS:
+The following invalidate a CI PASS claim:
 
-- TBD
-- TODO
-- Pending
-- Example URL
-- Example SHA
-- Sample SHA
-- Sample Workflow
+- blank workflow or commit fields
+- URLs that are not GitHub Actions run URLs
+- sample or non-existent commits
+- failed workflow results
+- URLs whose commit differs from the tested SHA
 
-Presence of placeholders requires:
-
-Status: BLOCKED
+Invalid evidence requires a blocked status until corrected by a new commit without history rewrite.

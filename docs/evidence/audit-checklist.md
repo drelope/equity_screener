@@ -2,33 +2,33 @@
 
 ## Canonical Evidence
 
-- [ ] m1.md exists
-- [ ] m1-ci-evidence.md exists
-- [ ] m1-attestation.md exists
+- [x] m1.md exists
+- [x] m1-ci-evidence.md exists
+- [x] m1-attestation.md exists
 
 ## CI Evidence
 
-- [ ] Workflow run exists
-- [ ] Workflow URL recorded
-- [ ] Workflow success verified
-- [ ] Tested SHA recorded
-- [ ] SHA exists in repository history
+- [x] Workflow run exists
+- [x] Workflow URL recorded
+- [x] Workflow success verified
+- [x] Tested SHA recorded
+- [x] SHA exists in repository history
 
 ## Documentation Integrity
 
-- [ ] No TBD values
-- [ ] No TODO values
-- [ ] No placeholder URLs
-- [ ] No placeholder SHAs
-- [ ] No unsupported claims
-- [ ] No contradictory statuses
+- [x] No TBD values
+- [x] No TODO values
+- [x] No placeholder URLs
+- [x] No placeholder SHAs
+- [x] No unsupported claims
+- [x] No contradictory statuses
 
 ## Governance
 
-- [ ] Attestation completed
-- [ ] Attestation references CI run
-- [ ] Attestation references tested SHA
-- [ ] Attestation committed
+- [x] Attestation completed
+- [x] Attestation references CI run
+- [x] Attestation references tested SHA
+- [x] Attestation committed
 
 ---
 

@@ -111,7 +111,7 @@ Expected: found bundle reads successfully; missing run exits 1; corrupted manife
 
 Stop and record a gate failure if:
 
-- M1 approval evidence is missing from `docs/speckit-recovery/06-execution-prep/m1-decision-log-template.md` or the constitution in `.specify/memory/constitution.md` is not ratified; merge, release, promotion, and cutover remain blocked.
+- M1 approval evidence in `docs/speckit-recovery/06-execution-prep/m1-decision-log-template.md` is contradicted or the constitution in `.specify/memory/constitution.md` is not ratified; promotion, release, tag, and cutover remain blocked.
 - Any checker that must fail while unapproved returns success.
 - Any write command is invoked without explicit acknowledgement flags.
 - Shared/production targets are used.

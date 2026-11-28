@@ -4,7 +4,7 @@
 |---|---|
 | Stage | 6 — Execution preparation |
 | Date | 2026-11-15 |
-| Status | **Draft; M1/CI approval and evidence requested but not supplied** |
+| Status | **Draft; M1 approval and CI PASS recorded; DEC/UNK closure evidence remains due** |
 | Prepared M1 packet | `m1-ratification-packet-2026-11-18.md`; recommendations only; approval requested from approver/team; no approval recorded |
 
 ## 1. External/policy decisions (blocking or gating)

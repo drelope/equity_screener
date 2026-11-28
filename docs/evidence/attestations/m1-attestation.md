@@ -2,31 +2,31 @@
 
 Repository:
 
-____________________
+https://github.com/drelope/equity_screener
 
 Maintainer:
 
-____________________
+drelope
 
 Date:
 
-____________________
+2026-11-27
 
 Branch:
 
-____________________
+fix/remove-m1-approval-claims
 
 Tested SHA:
 
-____________________
+e6c3bd234afb484fdeb1b66f79060c4f320c5baa
 
 GitHub Actions Run:
 
-____________________
+https://github.com/drelope/equity_screener/actions/runs/46188464459
 
 Workflow:
 
-____________________
+CI
 
 ## Attestation
 
@@ -36,11 +36,11 @@ I attest that:
 2. The recorded SHA matches the commit evaluated for M1.
 3. Repository evidence reflects the current state of validation.
 4. No unsupported approval or CI claims remain.
-5. M1 acceptance criteria have been reviewed and satisfied.
+5. M1 CI evidence for the recorded SHA has been reviewed and accepted; promotion readiness is not claimed.
 
 Signed:
 
-____________________
+drelope
 
 ---
 
