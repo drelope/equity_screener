@@ -26,9 +26,9 @@ V0110 creates `audit.run_manifests` and `audit.run_outputs`. V0111 depends on V0
 | Gate | Status | Evidence or gap |
 |---|---|---|
 | M1 | Approved | `drelope`, 2026-11-27, SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa` |
-| DEC-002 | Pending | Frozen holdout ownership/storage/access/evaluation approval not recorded |
-| DEC-003 | Pending | Acceptance-policy versioning authority and change-control approval not recorded |
-| DEC-005 | Pending | ML promotion gate ownership and evidence-package approval not recorded |
+| DEC-002 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; holdout/access protocol outcome approved; closure evidence due 2026-12-15 |
+| DEC-003 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; policy versioning/post-hoc invalidation outcome approved; closure evidence due 2026-12-15 |
+| DEC-005 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; `rule_scoring_v1` remains default until explicit promotion; evidence package pending |
 | Role/grant policy | Draft, not approved | `manifest-ledger-governance-policy-template.json` remains `draft_not_approved` |
 | Retention policy | Unset | `retention.minimum_days` is `null`; no purge job is authorized |
 | Incident response | Draft, not implemented | Break-glass runbook drafted; no incident log or operational procedure implemented |
@@ -57,7 +57,7 @@ Deployment role names and owners are unmapped. No role/grant SQL candidate is ap
 
 ## Migration Checklist
 
-1. Confirm M1 and DEC-002/003/005 approval records are named, dated, and linked before any promotion request.
+1. Confirm M1 and DEC-002/003/005 decision records are named, dated, and linked; confirm DEC-002/003/005 closure evidence is complete before any promotion request.
 2. Re-run `python3 scripts/check_migration_candidates.py` and verify candidate hashes match this package.
 3. Re-run `python3 scripts/check_manifest_ledger_policy.py --require-approved` only after policy approval; current expected result is exit 1.
 4. Rehearse V0110 then V0111 apply, verify object creation, and rollback on a disposable database with no shared/production writes.
@@ -78,7 +78,7 @@ Deployment role names and owners are unmapped. No role/grant SQL candidate is ap
 | No approved deployment role mapping or role/grant SQL candidate | V0112/V0113 remain speculative |
 | Retention minimum unset | No retention job, legal-hold mechanism, or purge procedure implemented |
 | Break-glass process drafted only | No incident log or operational runbook implemented |
-| DEC-002/003/005 pending | M1 approval alone is insufficient for promotion |
+| DEC-002/003/005 decisions approved as proposed; closure evidence pending | M1 and decision outcomes alone are insufficient for promotion |
 | Production integration out of scope | Real provider/MCP and production API/pipeline wiring remain separate gates |
 | V0110 rollback destructive | Requires manual `schema_migrations` cleanup and evidence retention |
 
@@ -89,12 +89,12 @@ Deployment role names and owners are unmapped. No role/grant SQL candidate is ap
 | DBA | Pending | Pending | Pending | Object ownership, grants rehearsal, rollback safety, trigger bypass control |
 | Platform/DevOps | Pending | Pending | Pending | Migration sequencing, deployment window, monitoring, backup/restore readiness |
 | Security | Pending | Pending | Pending | Role separation, PUBLIC privileges, break-glass control, audit evidence |
-| Governance/Quant | Pending | Pending | Pending | DEC-002/003/005 closure, retention period, legal hold, promotion evidence boundary |
+| Governance/Quant | Pending | Pending | Pending | DEC-002/003/005 closure evidence, retention period, legal hold, promotion evidence boundary |
 
 ## Non-Claims
 
 - This package is prepared only; it is not approval, enforcement, or promotion readiness.
 - No candidate migration was copied to `sql/migrations/` or applied to any shared/production database.
 - No role, grant, retention job, legal hold, or incident log was created.
-- No DEC-002/003/005 decision was fabricated.
+- No DEC-002/003/005 closure evidence was fabricated beyond the recorded owner decision approval.
 - No AC-P0-07 or AC-P0-08 closure, release, tag, cutover, or performance claim is made.

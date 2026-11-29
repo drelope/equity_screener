@@ -127,9 +127,9 @@
     "evidence_retention_required": true
   },
   "approvals": {
-    "M1": null,
-    "DEC-002": null,
-    "DEC-003": null,
-    "DEC-005": null
+    "M1": "drelope / 2026-11-27 / e6c3bd234afb484fdeb1b66f79060c4f320c5baa",
+    "DEC-002": "drelope / project owner / 2026-11-29T07:33:46Z / approved_as_proposed; closure evidence pending",
+    "DEC-003": "drelope / project owner / 2026-11-29T07:33:46Z / approved_as_proposed; closure evidence pending",
+    "DEC-005": "drelope / project owner / 2026-11-29T07:33:46Z / approved_as_proposed; closure evidence pending"
   }
 }
