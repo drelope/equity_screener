@@ -4,7 +4,7 @@
 
 **Scope**: T030–T035 (P2)
 
-**Status**: Approved DEC-008 lock enforcement and regression gates verified; owner-amended lock passes the native container build proof, but second-platform parity is unavailable, so AC-P0-09 remains partial
+**Status**: Approved DEC-008 lock enforcement, regression gates, native container build, and second-platform container build verified; AC-P0-09 reproducibility evidence complete and non-promotion
 
 ## T030 — DEC-008 ratification
 
@@ -30,8 +30,8 @@ A `p0-regression-gates` CI job runs PIT/determinism guards, artifact-contract/pr
 
 ## T035 — Clean-environment parity
 
-`scripts/check_clean_environment_parity.py` verifies both lock files parse, have matching pin sets (224 each), and produce stable lock identity metadata. Local result: `pass_local_parity`. The original native `docker build` from subject commit `f83a8d1` installed all 220 lock pins successfully but failed at the OpenBB prebuild step (`Failed to import extensions. Are any installed?`); evidence: `container-build-proof-attempt-2026-11-28.json`. With the owner-approved amendment, a fresh native Docker build installed 224 pins, generated `3` paths and `2` routers, and passed the strengthened prebuild assertion; evidence: `container-build-proof-fix-2026-11-28.json`. `docker buildx` is unavailable, so no second-platform clean build was exercised.
+`scripts/check_clean_environment_parity.py` verifies both lock files parse, have matching pin sets (224 each), and produce stable lock identity metadata. Local result: `pass_local_parity`. The original native `docker build` from subject commit `f83a8d1` installed all 220 lock pins successfully but failed at the OpenBB prebuild step (`Failed to import extensions. Are any installed?`); evidence: `container-build-proof-attempt-2026-11-28.json`. With the owner-approved amendment, a fresh native Docker build installed 224 pins, generated `3` paths and `2` routers, and passed the strengthened prebuild assertion; evidence: `container-build-proof-fix-2026-11-28.json`. Buildx `0.39.1` with a `docker-container` builder and registered `qemu-aarch64` emulation then produced a passing `linux/arm64` build with the same `3` paths and `2` routers; evidence: `container-build-second-platform-proof-2026-11-29.json`.
 
 ## US4 checkpoint
 
-Approved local runtime identity, CI/Docker lock enforcement, blocking gates, and the owner-amended native container build proof are verified. Cross-platform clean-build parity was not exercised; full AC-P0-09 closure remains partial and no promotion claim is made.
+Approved local runtime identity, CI/Docker lock enforcement, blocking gates, and owner-amended native and second-platform container build proofs are verified. AC-P0-09 reproducibility evidence is complete for `linux/amd64` and `linux/arm64`; no broader AC-P0 closure, release, tag, cutover, or performance claim is made.

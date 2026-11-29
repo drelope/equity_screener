@@ -1,7 +1,7 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-29T01:05:01Z",
+  "generated_at_utc": "2026-11-29T02:29:31Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
@@ -9,14 +9,13 @@
     "candidate migrations not promoted to sql/migrations",
     "holdout/cost/benchmark/promotion evidence incomplete",
     "remaining EX/DEC/UNK closure evidence pending",
-    "second-platform clean-build parity unavailable",
     "no owner/DBA sign-off for shared deployment"
   ],
   "artifacts": [
     {
       "id": "status",
       "path": "docs/speckit-recovery/08-implementation-validation/STATUS-2026-11-16.md",
-      "sha256": "b0d4cf9f37facead172f4133d9f94f9b00f8cf7dc7a59dde984f9e7eaf091d10",
+      "sha256": "2f039d314ec3f203420b140586827e6dc0bb8dbaed15e7c17337efea401c36eb",
       "kind": "status_snapshot",
       "claim_scope": "workspace_status",
       "purpose": "Current workspace execution status and non-claims",
@@ -26,7 +25,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "f85bc5b43e71aa567cc85834b9add2be9140542a2e37347e070c9fd161b7baa8",
+      "sha256": "5dd08060917e2263a127aea7521cc05ee5041d6a201734cdfb8f54b032e560a3",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -36,7 +35,7 @@
     {
       "id": "rtm",
       "path": "docs/speckit-recovery/08-implementation-validation/rtm-update-draft.md",
-      "sha256": "a124570cd26c4362bc610a32bb2d9857b600f75b916c5ba0ba30607c1c75a84e",
+      "sha256": "f2331e1227bf42d9075c9018086d5e110908f41e3ce580df67c7a536b19a3c43",
       "kind": "rtm",
       "claim_scope": "execution_record",
       "purpose": "Requirement-to-evidence trace draft",
@@ -106,7 +105,7 @@
     {
       "id": "reproducibility-policy",
       "path": "docs/speckit-recovery/08-implementation-validation/reproducibility-lock-policy-draft.md",
-      "sha256": "5614df095e36ea6b7bf7d87965c44b670a5e7345d62643b99c91263dc927cb29",
+      "sha256": "04c7d7e2d1ec6b385a12b1381c2fd79e5af364a205c9a78cd834c6860989bb3b",
       "kind": "reproducibility_policy",
       "claim_scope": "draft_policy",
       "purpose": "DEC-008-approved lock/runtime policy with non-promotion scope",
@@ -486,7 +485,7 @@
     {
       "id": "us4-verification",
       "path": "docs/speckit-recovery/08-implementation-validation/us4-verification-2026-11-18.md",
-      "sha256": "e14c2494c096e8b5c7d975cf424e7364eff13bbea45a6fbb718982c0bea270a9",
+      "sha256": "2feae9d98114bc71291e9aa50b7823fd65353b6922754f5586cd7a8a2e88c7e1",
       "kind": "migration_plan",
       "claim_scope": "workspace_status",
       "purpose": "US4 reproducibility verification",
@@ -546,7 +545,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "6055fc44852c7d57fa12c9a826d652d001327fbc6ba301b08c26fdacd619b1d1",
+      "sha256": "703703cc9cb4c49c83c957698bc5ca8d73884adf0b636d0a507ab45b454009a2",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -576,7 +575,7 @@
     {
       "id": "governance-draft",
       "path": "GOVERNANCE.md",
-      "sha256": "414c159058987ced889185826fa9b331388fb9168f5073f2cfbdabc4b7edcada",
+      "sha256": "169c2311463e0bdf6f34a6e9b4bd7f6dfbde4b3a2b2776b9f8b33b3dbf1b9862",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft governance structure with owner placeholders",
@@ -630,6 +629,16 @@
       "kind": "container_rehearsal",
       "claim_scope": "isolated_rehearsal",
       "purpose": "Owner-approved amended lock and strengthened Dockerfile native container build proof",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "container-build-second-platform",
+      "path": "docs/speckit-recovery/08-implementation-validation/container-build-second-platform-proof-2026-11-29.json",
+      "sha256": "3690ff28a89b1ab630a32047fdabb57201ea2878aef789e44d87324f2ad730e3",
+      "kind": "container_rehearsal",
+      "claim_scope": "isolated_rehearsal",
+      "purpose": "Owner-approved amended lock second-platform linux/arm64 container build parity proof",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     }
