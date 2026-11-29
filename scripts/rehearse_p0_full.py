@@ -49,6 +49,39 @@ DEFAULT_DRAFTS = [
     "rm04_run_manifest_ledger.sql",
 ]
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
+CANDIDATE_OBJECTS_BY_VERSION = {
+    110: {
+        "audit.run_manifests",
+        "audit.run_outputs",
+        "audit.run_manifests_append_only",
+        "audit.run_outputs_append_only",
+    },
+    111: {
+        "audit.run_manifests",
+        "audit.run_outputs",
+        "audit.run_manifests_append_only",
+        "audit.run_outputs_append_only",
+    },
+    112: {
+        "V0112.manifest_writer.insert",
+        "V0112.manifest_reader.select",
+        "V0112.ledger_auditor.schema_migrations.select",
+    },
+    113: {
+        "audit.ledger_governance_events",
+        "audit.ledger_governance_events_append_only",
+    },
+}
+
+
+def candidate_object_names(versions: set[int]) -> set[str]:
+    missing = versions - CANDIDATE_OBJECTS_BY_VERSION.keys()
+    if missing:
+        raise ValueError(f"no rollback object mapping for version(s): {sorted(missing)}")
+    names: set[str] = set()
+    for version in versions:
+        names.update(CANDIDATE_OBJECTS_BY_VERSION[version])
+    return names
 
 
 def sha256_text(value: str) -> str:
@@ -464,8 +497,8 @@ def main(argv: list[str] | None = None) -> int:
                 after = verify_objects(conn, candidate_versions)
                 summary["rollback_verification"] = after
                 print("rollback verification:", json.dumps(after, sort_keys=True))
-                expected_absent = [name for name in after if name != "public.schema_migrations"]
-                leftovers = [name for name in expected_absent if after[name]]
+                expected_absent = sorted(candidate_object_names(candidate_versions))
+                leftovers = [name for name in expected_absent if after.get(name)]
                 if leftovers:
                     raise RuntimeError(f"rollback left objects present: {', '.join(leftovers)}")
                 if not after.get("public.schema_migrations"):

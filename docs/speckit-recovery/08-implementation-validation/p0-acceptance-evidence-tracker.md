@@ -5,7 +5,7 @@
 | Scope | `AC-P0-01..11` from `validation-plan.md` |
 | Date | 2026-11-18 |
 | Updated | 2026-11-29 |
-| Status | **M1 approval, CI PASS, DEC-008, AC-P0-09 reproducibility evidence, and automated UNK-004 browser runtime evidence recorded; broader P0 AC closure remains partial; promotion blocked** |
+| Status | **M1 approval, CI PASS, DEC-008, AC-P0-09 reproducibility evidence, automated UNK-004 browser runtime evidence, and isolated candidate run-keyed DB/CLI evidence recorded; broader P0 AC closure remains partial; promotion blocked** |
 | Claim boundary | Local implementation scaffolding and validation are complete. M1 approval and CI evidence are recorded for the exact approved SHA; no AC closure, promotion, or production cutover is authorized |
 
 ## Overall status
@@ -15,7 +15,7 @@
 | Fully verified | 2 |
 | Partial local evidence | 7 |
 | Not verified / blocked | 2 |
-| External gates required | DEC/UNK closure evidence except DEC-008, named UNK-004 human sign-off, DB/API run-keyed tests, historical report generation decision, controlled recompute/benchmark evidence. Named M1 approval, DEC-008 approval, external CI evidence, and automated UNK-004 browser evidence are recorded below. |
+| External gates required | DEC/UNK closure evidence except DEC-008, named UNK-004 human sign-off, production API/integration run-keyed tests, historical report generation decision, controlled recompute/benchmark evidence. Named M1 approval, DEC-008 approval, external CI evidence, automated UNK-004 browser evidence, and isolated candidate DB/CLI run-keyed evidence are recorded below. |
 
 ## Acceptance criteria
 
@@ -28,7 +28,7 @@
 | AC-P0-05 | Deterministic batch dedupe; NULL date preservation; evidence retained | `scripts/populate_dividend_data.py` local tests; isolated duplicate-key/NULL-overwrite evidence | Partial | Approved precedence/key/feed-evidence contract and production-path validation | Data Engineering; close UNK-005 |
 | AC-P0-06 | Ex-dividend/adjustment outputs carry basis/caveat labels | Report/caveat labels and manifest draft fields | Partial | UI/API/report assertions tied to approved basis policy | Product/Quant/App Lead |
 | AC-P0-07 | Material runs produce immutable manifests with required fields | `run_manifest.py`, ledger candidates, opt-in persistence, 2,080 local tests | Partial | Approved immutable DB ledger/role model, production integration tests | Platform/Data; close V0110/V0111 promotion gates |
-| AC-P0-08 | Scores/reports/AI outputs run-keyed and Reports Center provenance visible | `output_store.py`, dashboard as-of selector, static UI verification, automated Chromium/Playwright browser proof of provenance/export/historical fail-closed behavior on isolated DB | Partial | Named human UNK-004 sign-off, DB/API run-keyed retrieval tests, approved historical report generation decision | App/UI Lead; review UNK-004 evidence and close remaining gaps |
+| AC-P0-08 | Scores/reports/AI outputs run-keyed and Reports Center provenance visible | `output_store.py`, dashboard as-of selector, static UI verification, automated Chromium/Playwright browser proof of provenance/export/historical fail-closed behavior on isolated DB, isolated V0110/V0111 candidate DB/CLI proof of run-keyed persist/read-back/integrity/idempotency/append-only behavior | Partial | Named human UNK-004 sign-off, production API/pipeline integration tests, approved historical report generation decision, V0110/V0111 promotion approval | App/UI Lead and Platform/Data; review evidence and close remaining gates |
 | AC-P0-09 | Locked reproducible install/build in local/CI/Docker | DEC-008 approved 2026-11-28 and amended by owner on 2026-11-29; exact pins + lock SHA-256 enforced locally/CI/Docker, `pass_local_parity`, `pass_enforced`; owner-approved 224-pin lock and strengthened Dockerfile gate passed native `linux/amd64` and Buildx/QEMU `linux/arm64` builds with matching `3` paths and `2` routers; amended-lock CI passed all eight checks on `fe48eff` | Verified (reproducibility scope) | None for AC-P0-09 reproducibility; promotion and other AC-P0 gates remain blocked | Platform/DevOps; retain cross-platform evidence |
 | AC-P0-10 | Frozen holdout, versioned policy, cost/exposure-matched benchmark enforced | Draft promotion contract; named gaps; checker fails closed | Partial / blocked | Holdout freeze evidence, cost model values, exposure-matched benchmark, net metrics, approval | Quant Research; close DEC-002/003/004/005 |
 | AC-P0-11 | Regression suite passes in CI | PR #11 full CI workflow passed on exact SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`; 2,080 passed, 3 skipped locally | Verified in CI | No CI evidence gap for the approved SHA | Platform/DevOps |
@@ -54,6 +54,7 @@
 | DEC-008 approval | `drelope / project owner`, 2026-11-28 | Exact pins plus lock-file SHA-256 approved; `pass_local_parity`; green main CI `46196055241` on `ddf3817433d3241763322849b551274d397be74f`; post-implementation CI `46200096395` and Governance Validation `46200096527` passed on merge commit `ad289fc` | Reproducibility enforcement recorded; no promotion, release, tag, cutover, or performance claim |
 | UNK-004 automated UI verification | Chromium headless shell 159.0.8154.6 / Playwright 1.65.2, 2026-11-29 | Local non-prod Streamlit at `http://127.0.0.1:8502/dashboard` on isolated DB port 55439; HTTP 200; provenance/export and historical fail-closed checks passed; screenshots/report/log recorded | Runtime UI evidence recorded; no named human sign-off and no full AC-P0-08 closure inferred |
 | UNK-004 evidence post-merge CI | `main` merge commit `f823fa4032f32faa9e371c510102285f0f345c29` | Full CI `https://github.com/drelope/equity_screener/actions/runs/46222021853` and Governance Validation `https://github.com/drelope/equity_screener/actions/runs/46222021839`; all eight checks passed | CI evidence recorded for the evidence merge; no broader AC-P0 closure, promotion, release, tag, or cutover inferred |
+| Isolated run-keyed candidate DB validation | Disposable Docker Postgres `postgres:17-alpine` on 127.0.0.1:55449, working tree on `789dc2f` | V0110/V0111 apply→verify→rollback passed; opt-in persist wrote 1 manifest/3 output refs; idempotent rerun inserted 0; conflict exit 1; read-back returned matching hash and 3 outputs; integrity passed before/after; UPDATE/DELETE blocked with SQLSTATE 23000 | Candidate/CLI evidence only; no production API wiring, promotion, role/retention approval, AC-P0-08 closure, or named human sign-off inferred |
 
 ## Owner-supplied inputs (recorded)
 
@@ -70,5 +71,5 @@
 
 - This tracker records M1 approval and CI PASS for the exact SHA above; it does not close all AC-P0 criteria or authorize promotion.
 - Migration promotion, production cutover, release, tag, and performance claims remain blocked.
-- It does not convert local scaffolding or automated browser checks into human sign-off, external acceptance evidence, or full AC-P0-08 closure.
+- It does not convert local scaffolding, automated browser checks, or isolated candidate DB/CLI validation into human sign-off, production API evidence, external acceptance evidence, or full AC-P0-08 closure.
 - DEC-008 approval enables reproducibility enforcement reporting only; it does not close AC-P0-09 or authorize promotion.
