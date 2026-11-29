@@ -2,6 +2,18 @@
   "schema": "manifest_ledger_governance/v1",
   "status": "draft_not_approved",
   "policy_version": "0.1-draft",
+  "deployment_role_mapping": {
+    "status": "approved_as_proposed_not_applied",
+    "approver": "drelope / project owner and DBA",
+    "decision_date": "2026-11-29T07:59:33Z",
+    "evidence": "06-execution-prep/role-grant-policy-owner-decision-2026-11-29.md",
+    "manifest_writer": "manifest_writer",
+    "manifest_reader": "manifest_reader",
+    "ledger_auditor": "ledger_auditor",
+    "dba_admin": "dba_admin",
+    "role_shape": "DBA-provisioned NOLOGIN NOINHERIT group roles; PUBLIC receives no privileges",
+    "application_status": "not_applied"
+  },
   "ledger_tables": [
     "audit.run_manifests",
     "audit.run_outputs"
