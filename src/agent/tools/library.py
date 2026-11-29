@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from .base import Tool
 from .builtins.repo import register_repo_tools
+from .builtins.run_outputs import register_run_output_tools
 from .registry import ToolRegistry
 
 
@@ -12,6 +13,7 @@ class ToolResolutionError(ValueError):
 def build_registry() -> ToolRegistry:
     registry = ToolRegistry()
     register_repo_tools(registry)
+    register_run_output_tools(registry)
     return registry
 
 
