@@ -3,6 +3,7 @@
   "id": "V0110-V0111-GATED-IMPLEMENTATION-PACKET-2026-11-29",
   "status": "draft_not_authorized_for_execution",
   "generated_at_utc": "2026-11-29T17:08:52Z",
+  "updated_at_utc": "2026-11-29T19:14:55Z",
   "purpose": "Define gates, evidence, and stop conditions for future implementation only",
   "promotion_claim": false,
   "promotion_grade": false,
@@ -94,8 +95,8 @@
       "id": "G5",
       "name": "rehearsal",
       "requirement": "Apply, verify, behavior probes, and rollback pass under exact candidate hashes",
-      "current_status": "earlier_isolated_evidence_rerun_required",
-      "evidence_required": "Rehearsal JSON, read-back, integrity, SQLSTATE 23000 probes, and rollback verification"
+      "current_status": "exact_hash_isolated_rehearsal_evidence_refreshed_authorization_still_pending",
+      "evidence_required": "Recorded in v0110-v0113-exact-hash-isolated-rehearsal-evidence-2026-11-29.json; replay only under a separately named execution authorization"
     },
     {
       "id": "G6",
@@ -213,6 +214,7 @@
     "docs/speckit-recovery/06-execution-prep/incident-response-owner-decision-2026-11-29.md",
     "docs/speckit-recovery/06-execution-prep/single-signer-separation-waiver-owner-decision-2026-11-29.md",
     "docs/speckit-recovery/08-implementation-validation/provider-integration-isolated-evidence-2026-11-29.json",
+    "docs/speckit-recovery/08-implementation-validation/v0110-v0113-exact-hash-isolated-rehearsal-evidence-2026-11-29.json",
     "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md"
   ],
   "non_claims": [
