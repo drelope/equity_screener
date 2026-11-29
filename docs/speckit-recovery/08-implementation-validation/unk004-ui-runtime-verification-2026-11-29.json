@@ -3,7 +3,16 @@
   "generated_at_utc": "2026-11-29T03:23:25Z",
   "subject_commit": "56a16c248a9acf169a1734524c4e785aea849275",
   "verification_target": "UNK-004 / AC-P0-08 Reports Center runtime UI confirmation",
-  "status": "automated_browser_pass_human_signoff_pending",
+  "status": "automated_browser_pass_human_signoff_recorded_fail_closed_approved",
+  "human_signoff": {
+    "status": "recorded",
+    "reviewer": "drelope",
+    "role": "project owner",
+    "date": "2026-11-29",
+    "recorded_at_utc": "2026-11-29T04:57:24Z",
+    "decision": "Approved the recorded automated browser evidence and the fail-closed historical-report behavior",
+    "recorded_in": "docs/speckit-recovery/06-execution-prep/unk004-ui-verification-checklist.md"
+  },
   "environment": {
     "mode": "local_non_production",
     "app": "streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.port 8502",
@@ -74,11 +83,11 @@
     "download_has_latest_context": true
   },
   "limitations": [
-    "This is automated browser evidence, not a named human reviewer sign-off.",
+    "This artifact contains automated browser evidence; named human sign-off was recorded separately on 2026-11-29 in unk004-ui-verification-checklist.md.",
     "Formed/latest-context labels were present in the downloaded report but were not detected in the Playwright body.inner_text snapshot; no in-page visibility claim is made beyond the captured screenshot and body checks.",
     "The downloaded report did not contain the exact phrase No language model is called; the rendered body did contain no analyst approval is implied.",
     "Two Chromium console 404 errors were traced to Streamlit internal requests under the /dashboard page path: /dashboard/_stcore/host-config and /dashboard/_stcore/health. The page itself returned HTTP 200 and the report checks passed. This is recorded as a deployment/observation note, not as a report data error.",
-    "DB/API-level run-keyed retrieval tests and an approved historical-report generation decision are outside this artifact."
+    "Production API/pipeline integration evidence is outside this artifact; the historical-report decision was recorded as fail-closed by the project owner on 2026-11-29."
   ],
   "evidence_files": [
     "docs/speckit-recovery/08-implementation-validation/unk004-headless-probe-2026-11-29.log",
@@ -87,11 +96,11 @@
     "docs/speckit-recovery/08-implementation-validation/unk004-reports-center-historical-warning-2026-11-29.png",
     "docs/speckit-recovery/08-implementation-validation/unk004-morning-note-2026-11-01-20261129T032243Z.md"
   ],
-  "claim": "Automated headless-browser runtime verification passed for latest-context Reports Center provenance, exported report provenance, and historical fail-closed behavior against an isolated non-production database.",
+  "claim": "Automated headless-browser runtime verification passed for latest-context Reports Center provenance, exported report provenance, and historical fail-closed behavior against an isolated non-production database; named human sign-off and fail-closed historical decision were recorded separately on 2026-11-29.",
   "non_claims": [
-    "No human sign-off is claimed.",
+    "This artifact does not itself contain the human review; the recorded sign-off is referenced above.",
     "No full AC-P0-08 closure is claimed.",
-    "No historical report generation capability is claimed.",
+    "No historical report generation capability is claimed; historical dates remain fail-closed by owner decision.",
     "No production deployment, migration promotion, release, tag, cutover, or performance claim is inferred."
   ],
   "promotion_claim": false,
