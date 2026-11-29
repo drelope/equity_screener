@@ -1,7 +1,7 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-29T09:10:20Z",
+  "generated_at_utc": "2026-11-29T09:42:14Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
@@ -10,10 +10,10 @@
     "candidate migrations not promoted to sql/migrations",
     "holdout/cost/benchmark/promotion evidence incomplete",
     "remaining EX/DEC/UNK closure evidence pending except UNK-004 sign-off/decision; DEC-002/003/004/005 outcomes approved as proposed but closure evidence is still pending",
-    "shared deployment sign-offs were self-declared by drelope across six capacities; independent owner/DBA separation is not evidenced",
+    "shared deployment sign-offs were self-declared by drelope across six capacities; the owner waiver is recorded for documentation only and independent separation/implementation is not evidenced",
     "isolated offline provider adapters are not live API/provider integration evidence",
     "MCP server integration is not implemented",
-    "V0110/V0111 promotion approval package has self-declared multi-role sign-offs but remains pending independent separation evidence, DEC closure evidence, role/grant application, retention implementation, and incident implementation; runbook and V0113 are approved as proposed only"
+    "V0110/V0111 promotion approval package has self-declared multi-role sign-offs and an owner documentation waiver but remains pending implemented separation, DEC closure evidence, role/grant application, retention implementation, incident implementation, and production run-keyed integration evidence; runbook and V0113 are approved as proposed only"
   ],
   "artifacts": [
     {
@@ -29,7 +29,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "8c8344c9a3f0a01baae9dd5715c08d3c7a94720984a7f9bbf0080b034bcb3a5a",
+      "sha256": "b183557b2c21007918288d209af2d7b4ca6d33a0a1b993e59825621693c8686f",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -549,7 +549,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "307996beb25c7bb3842c92d57e19f10f0a9916104933c3b71510a60c91a21397",
+      "sha256": "c9dfc9b9e564e25485bd3fb7138c2cc59cf31717f688e2508a1c891e005aff25",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -729,7 +729,7 @@
     {
       "id": "v0110-v0111-promotion-package-json",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.json",
-      "sha256": "9b5e79c12fdfdaa0363b0267a8548415320c1426ad31e299794c3f2197c200dc",
+      "sha256": "751c70bc337ab566ea3d3ef07f9377197fe7631b982a9c03b4a70e348640d879",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Machine-readable V0110/V0111 promotion approval package draft",
@@ -739,7 +739,7 @@
     {
       "id": "v0110-v0111-promotion-package-md",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.md",
-      "sha256": "07b69cb0c531ae996c61fcb979e3a5b61bc14d1841b0910d4830d8dfbff05f43",
+      "sha256": "44ca5fb3fc350ef6f39eac8661de5c3a5ec9955498b0d58a9d8e9d98dd07ba17",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Human-readable V0110/V0111 promotion approval package draft",
@@ -759,7 +759,7 @@
     {
       "id": "role-grant-policy-owner-decision",
       "path": "docs/speckit-recovery/06-execution-prep/role-grant-policy-owner-decision-2026-11-29.md",
-      "sha256": "972829bb1cd8ec07b75d3fb6ce4dcd067eb83b5a11e8886341de42beaaae9dbd",
+      "sha256": "a60ba9866b1691d4c1488e96f299a62725f422196260350b580319fe038c6421",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Named owner/DBA approval of direct role mapping and V0112 candidate as proposed, not applied",
@@ -769,7 +769,7 @@
     {
       "id": "retention-policy-owner-decision",
       "path": "docs/speckit-recovery/06-execution-prep/retention-policy-owner-decision-2026-11-29.md",
-      "sha256": "b20e5d76c1ab6861b4bc4399a6f6a53e401cad458685ef85bea26b02337d8f4d",
+      "sha256": "3dc4eff361f3e36d0197e12c320c71802bfb7c277c0089a3bb31ba9467f3b4e2",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Named owner approval of 2555-day retention minimum and purge controls as proposed, not implemented",
@@ -779,7 +779,7 @@
     {
       "id": "incident-response-owner-decision",
       "path": "docs/speckit-recovery/06-execution-prep/incident-response-owner-decision-2026-11-29.md",
-      "sha256": "2e64b2d018fe6461e67e6c75091439bfe1e0a62b66286a500caace61dc617c6c",
+      "sha256": "986c564fffe1ef374f2ce523205f2feec07d1db4f6d3e3add2e5978aeb9992f1",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Named owner approval of break-glass runbook and V0113 candidate as proposed, not implemented or applied",
@@ -799,10 +799,20 @@
     {
       "id": "multi-role-signoff-dec-004-owner-decision",
       "path": "docs/speckit-recovery/06-execution-prep/multi-role-signoff-dec-004-owner-decision-2026-11-29.md",
-      "sha256": "978dc710fe0c0cfab40b5dd33235647a47e87eb70ad024b4916f62566ce5d362",
+      "sha256": "7d3bc08da466f26fb6c50f988e054c7379e4034d00f3919e405ac5f6e15d5e0d",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Named self-declared six-capacity sign-off and DEC-004 outcome approval with explicit independence and closure limitations",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "single-signer-separation-waiver-owner-decision",
+      "path": "docs/speckit-recovery/06-execution-prep/single-signer-separation-waiver-owner-decision-2026-11-29.md",
+      "sha256": "80077577e8f0c29fc89023b964e9be45b6b458141a9397eb320654307931784b",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Named project-owner waiver of documentation-only separation with explicit non-claim of independent review, implementation, closure evidence, or promotion readiness",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     }
