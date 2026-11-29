@@ -116,13 +116,20 @@
     }
   },
   "retention": {
-    "minimum_days": null,
+    "minimum_days": 2555,
     "legal_hold": true,
     "purge_requires_approval": true,
     "purge_requires_export": true,
     "purge_requires_dual_control": true,
     "purge_mode": "approved_export_then_drop",
-    "notes": "Set minimum_days after DEC/legal review; null means the draft has no approved retention period."
+    "retention_job_authorized": false,
+    "approval": {
+      "status": "approved_as_proposed_not_implemented",
+      "approver": "drelope / project owner",
+      "decision_date": "2026-11-29T08:18:33Z",
+      "evidence": "06-execution-prep/retention-policy-owner-decision-2026-11-29.md"
+    },
+    "notes": "Minimum 2555 days approved as proposed; no retention job, legal hold, or purge is implemented or authorized."
   },
   "incident_response": {
     "break_glass_role": "dba_admin",

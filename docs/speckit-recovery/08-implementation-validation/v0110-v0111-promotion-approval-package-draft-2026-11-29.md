@@ -30,7 +30,7 @@ V0110 creates `audit.run_manifests` and `audit.run_outputs`. V0111 depends on V0
 | DEC-003 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; policy versioning/post-hoc invalidation outcome approved; closure evidence due 2026-12-15 |
 | DEC-005 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; `rule_scoring_v1` remains default until explicit promotion; evidence package pending |
 | Role/grant policy | Approved as proposed, not applied | `drelope / project owner` and DBA approved direct role mapping and V0112 candidate on 2026-11-29T07:59:33Z; policy template remains `draft_not_approved` pending retention and incident gates |
-| Retention policy | Unset | `retention.minimum_days` is `null`; no purge job is authorized |
+| Retention policy | Approved as proposed, not implemented | `drelope / project owner` approved `minimum_days=2555`, legal hold, and export-then-drop purge with approval and dual control on 2026-11-29T08:18:33Z; no retention job or purge is authorized |
 | Incident response | Draft, not implemented | Break-glass runbook drafted; no incident log or operational procedure implemented |
 | Candidate isolation | Pass | `check_migration_candidates.py` reports candidates consistent and NOT approved/applied |
 
@@ -48,7 +48,7 @@ Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_a
 
 ## Retention and Incident Controls
 
-- Retention minimum remains unset. Legal hold, export-before-purge, approval, and dual control are mandatory controls in the draft.
+- Retention minimum is approved as proposed at 2555 days. Legal hold, export-before-purge, approval, and dual control are mandatory controls; none is implemented.
 - Purge mode is `approved_export_then_drop`. No retention job or purge execution is authorized.
 - Preferred remediation is an appended correction/incident record.
 - Break-glass deletion requires incident ticket, dual control, export before mutation, trigger re-enable, post-incident review, and retained evidence.
@@ -63,7 +63,7 @@ Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_a
 4. Rehearse V0110 then V0111 apply, verify object creation, and rollback on a disposable database with no shared/production writes.
 5. Verify rollback paths and hashes before promotion; V0110 rollback is destructive and requires manual ledger cleanup.
 6. Confirm the approved direct role mapping and V0112 candidate remain not applied before any promotion request.
-7. Set and approve `retention.minimum_days`, legal-hold procedure, and export-then-drop purge procedure.
+7. Confirm the approved retention minimum, legal-hold decision, and export-then-drop purge controls remain unimplemented before any promotion request.
 8. Approve the incident runbook with dual-control break-glass and retained evidence.
 9. Obtain all named sign-offs below.
 10. Only after all gates pass, copy candidates into `sql/migrations/` under a separately authorized promotion change. This package does not do so.
@@ -76,7 +76,7 @@ Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_a
 |---|---|
 | Superusers can disable V0111 triggers | Role and incident controls are not implemented |
 | Direct role mapping and V0112 candidate approved as proposed but not applied | V0113 remains a prepared governance-events candidate; no role or grant was created |
-| Retention minimum unset | No retention job, legal-hold mechanism, or purge procedure implemented |
+| Retention minimum and controls approved as proposed | No retention job, legal-hold mechanism, or purge procedure is implemented |
 | Break-glass process drafted only | No incident log or operational runbook implemented |
 | DEC-002/003/005 decisions approved as proposed; closure evidence pending | M1 and decision outcomes alone are insufficient for promotion |
 | Production integration out of scope | Real provider/MCP and production API/pipeline wiring remain separate gates |
