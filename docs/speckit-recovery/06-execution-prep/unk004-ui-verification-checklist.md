@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Date | 2026-11-15 |
-| Status | **Automated/browser runtime verification PASS 2026-11-29; named human reviewer sign-off still pending** |
+| Status | **Automated/browser runtime verification PASS 2026-11-29; named human sign-off recorded by drelope / project owner 2026-11-29; fail-closed historical-report decision approved** |
 | Related | `UNK-004`, `FR-REP-02`, `BI-37`, `AU-09`, `DA-20`, `reports-center-asof-contract-draft.md` |
 
 ## Pre-check (repo/runtime evidence already gathered)
@@ -13,13 +13,13 @@
 - [x] Code-level export verified: download filenames include report type, resolved as-of, and generated timestamp; `test_report_download_filename_includes_as_of_and_generated_marker` passes.
 - [x] Code-level historical selection verified: historical dates fail closed with an explicit unavailability warning; `test_report_as_of_choice_fails_closed_for_historical_dates` passes.
 - [x] Run-keyed persistence verified: report payloads write to `<run_id>/report.json` with content hashes and idempotent reruns; `test_report_payload_is_run_keyed_and_idempotent` passes.
-- [x] Interactive UI behavior confirmed by automated Chromium/Playwright browser in a running non-prod environment; named human reviewer sign-off still pending.
+- [x] Interactive UI behavior confirmed by automated Chromium/Playwright browser in a running non-prod environment; named human sign-off recorded by drelope / project owner on 2026-11-29.
 
 ## Environment
 | Field | Entry |
 |---|---|
 | Date/time checked | 2026-11-29T03:22:43Z |
-| Checker name/role | agent (automated Chromium/Playwright); named human reviewer pending |
+| Checker name/role | agent (automated Chromium/Playwright); named human reviewer drelope / project owner |
 | Environment (local/non-prod/prod-readonly) | local non-prod Streamlit 1.67.0 with Chromium headless shell 159.0.8154.6 / Playwright 1.65.2 |
 | App URL | `http://127.0.0.1:8502/dashboard` |
 | Code version/SHA | `56a16c248a9acf169a1734524c4e785aea849275` |
@@ -43,10 +43,10 @@
 | Gap ID | Finding | Severity | Related contract item | Recommended action |
 |---|---|---|---|---|
 | OBS-001 | Chromium logged two 404 console errors traced to Streamlit internal requests under the `/dashboard` path (`/dashboard/_stcore/host-config`, `/dashboard/_stcore/health`); page returned HTTP 200 and report checks passed | Low | Runtime environment note | Confirm reverse-proxy/base-path handling before deployment; no report-data gap inferred |
-| SIGN-001 | Automated browser evidence is complete, but no named human checker/role supplied | Medium | UNK-004 closure / AC-P0-08 | App/UI Lead to review evidence and record named sign-off |
+| SIGN-001 | Automated browser evidence was reviewed and signed off by drelope / project owner on 2026-11-29; fail-closed historical-report behavior approved | Resolved | UNK-004 closure / AC-P0-08 | Recorded in Sign-off section; production API/pipeline evidence remains separate |
 
 ## Sign-off
-- **Result:** Automated browser runtime PASS for latest-context provenance, exported report provenance, and historical fail-closed behavior; named human sign-off still pending; AC-P0-08 remains partial pending DB/API tests and approved historical-report decision
+- **Result:** Automated browser runtime PASS for latest-context provenance, exported report provenance, and historical fail-closed behavior; named human sign-off recorded by drelope / project owner on 2026-11-29; historical report generation remains fail-closed by owner decision; AC-P0-08 remains partial pending production API/pipeline integration evidence and V0110/V0111 promotion gates
 - **Attachments:** `unk004-ui-runtime-verification-2026-11-29.json`, `unk004-headless-probe-2026-11-29.log`, `unk004-browser-observations-2026-11-29.json`, `unk004-reports-center-latest-2026-11-29.png`, `unk004-reports-center-historical-warning-2026-11-29.png`, `unk004-morning-note-2026-11-01-20261129T032243Z.md`
-- **Reviewer/date:** agent / 2026-11-29 (automated); named human reviewer pending
-- **Tracker updated:** `decision-unknown-tracker.md` (UNK-004); `p0-acceptance-evidence-tracker.md` (AC-P0-08)
+- **Reviewer/date:** agent / 2026-11-29 (automated); drelope / project owner / 2026-11-29 (named human sign-off)
+- **Tracker updated:** `decision-unknown-tracker.md` (UNK-004); `p0-acceptance-evidence-tracker.md` (AC-P0-08); `reports-center-asof-contract-draft.md` (fail-closed annotation)

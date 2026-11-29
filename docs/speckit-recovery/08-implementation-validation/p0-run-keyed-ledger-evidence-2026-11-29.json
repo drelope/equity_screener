@@ -1,6 +1,6 @@
 {
   "schema": "p0_run_keyed_ledger_evidence/v1",
-  "status": "candidate_isolated_validation_pass_human_gates_pending",
+  "status": "candidate_isolated_validation_pass_remaining_gates_pending",
   "generated_at_utc": "2026-11-29T04:17:25Z",
   "subject_commit": "789dc2ff07ab12b3466d0ed2f800ddfef85f9532",
   "working_tree_changes": [
@@ -166,7 +166,7 @@
     "No candidate migration was promoted to sql/migrations or applied to a shared/production database",
     "No production API or pipeline wiring was added or verified",
     "No role/grant/retention/incident-response model was approved or implemented",
-    "No named human UNK-004 sign-off, historical report generation approval, AC-P0-08 closure, promotion, release, tag, or cutover is claimed"
+    "This artifact alone does not provide UNK-004 human sign-off or close AC-P0-08; sign-off and fail-closed historical-report decision were recorded separately on 2026-11-29; no promotion, release, tag, or cutover is claimed"
   ],
   "promotion_claim": false,
   "status": "draft_not_promotion_grade"

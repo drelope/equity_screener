@@ -4,7 +4,7 @@
 |---|---|
 | Date | 2026-11-15 |
 | Purpose | Make every human/external blocked item actionable with owners-to-confirm, decisions requested, evidence to collect, and ready-to-use templates/checklists |
-| Status | **M1 approval and DEC-008 recorded; other DEC/UNK/EX closure evidence and named decisions remain due under their own dates** |
+| Status | **M1 approval, DEC-008, UNK-004 named sign-off, and fail-closed historical decision recorded; other DEC/UNK/EX closure evidence and named decisions remain due under their own dates** |
 | Constraints | Evidence-based preparation only. No legal determinations, no fabricated approvals, no source/test/config changes, no shared-DB writes. |
 
 ## 0. How to use
@@ -57,8 +57,8 @@ Record in `m1-decision-log-template.md` §4 and `decision-unknown-tracker.md`.
 ## 3. UNK-004 — Reports Center UI/runtime confirmation (human review of automated evidence)
 
 - **Status:** code evidence and automated Chromium/Playwright runtime evidence recorded on 2026-11-29 (`08-implementation-validation/unk004-ui-runtime-verification-2026-11-29.json`, screenshots, downloaded report, browser observations, and headless AppTest log). No shared/production DB writes were attempted.
-- **Requested action:** named App/UI Lead reviews the recorded runtime evidence, completes the human sign-off fields in `unk004-ui-verification-checklist.md`, and approves/annotates `reports-center-asof-contract-draft.md`.
-- **Output:** named human sign-off + approved/annotated contract or implementation gap list. AC-P0-08 still requires DB/API tests and a historical report generation decision.
+- **Recorded action:** `drelope / project owner` reviewed the recorded runtime evidence on 2026-11-29, completed the human sign-off fields in `unk004-ui-verification-checklist.md`, and annotated `reports-center-asof-contract-draft.md` with the fail-closed historical-report decision.
+- **Output:** named human sign-off + fail-closed historical decision recorded. AC-P0-08 still requires production API/pipeline integration evidence and V0110/V0111 promotion gates.
 
 ## 4. UNK-005 — contract approval and project-path validation (human decision + controlled test)
 
@@ -118,7 +118,7 @@ Record in `m1-decision-log-template.md` §4 and `decision-unknown-tracker.md`.
 ## 9. Completion criteria for clearing human/external blockers
 - [x] M1 decision log completed with authority/date and no unbounded Critical exceptions.
 - [ ] DEC-001..08 recorded with owners/dates/evidence (or explicit accepted unknown/deferral); DEC-008 complete, others remain due.
-- [x] UNK-004 checklist completed with automated runtime evidence; named human sign-off and contract approval remain requested.
+- [x] UNK-004 checklist completed with automated runtime evidence; named human sign-off recorded by drelope / project owner and fail-closed historical decision annotated on 2026-11-29.
 - [ ] UNK-005 contract decisions recorded and isolated project-path validation evidence attached.
 - [ ] UNK-001/002 canonical basis decisions recorded.
 - [ ] UNK-007 inventory completed for relevant environments (or gaps explicitly owned).
@@ -126,6 +126,6 @@ Record in `m1-decision-log-template.md` §4 and `decision-unknown-tracker.md`.
 
 ## 10. 2026-12-15 intake scope (no promotion claim)
 - DEC-002, DEC-003, DEC-004, DEC-007: collect named approvals, dates, policy/protocol artifacts, and evidence references. DEC-008 is approved with date and evidence; no further intake is required for it.
-- UNK-001, UNK-002, UNK-004, UNK-005: attach canonical basis decisions, runtime UI evidence, and approved batch/key/date contract evidence.
+- UNK-001, UNK-002, UNK-004, UNK-005: attach canonical basis decisions, runtime UI evidence with recorded UNK-004 sign-off/fail-closed decision, and approved batch/key/date contract evidence.
 - EX-001..EX-005 remain time-bounded with compensating controls; they are not closed by M1 approval or PR #11 merge.
 - DEC-001, DEC-006, UNK-003, and UNK-007 remain due on later dates/RM-01 readiness; do not pull them into the 2026-12-15 intake as closed.
