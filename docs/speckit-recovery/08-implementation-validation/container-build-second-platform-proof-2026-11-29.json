@@ -1,0 +1,78 @@
+{
+  "schema": "p0_container_build_rehearsal/v2",
+  "generated_at_utc": "2026-11-29T02:29:31Z",
+  "subject_commit": "56ddfbe",
+  "approved_lock_commit": "fe48eff",
+  "approved_lock_sha256": "fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa",
+  "approval": {
+    "approver": "drelope / project owner",
+    "date": "2026-11-29",
+    "scope": "Add four OpenBB router pins and strengthen the Dockerfile OpenBB prebuild assertion; reproducibility evidence only"
+  },
+  "build_environment": {
+    "host_platform": "linux/amd64",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "docker_client_version": "29.1.3",
+    "docker_server_version": "29.1.3",
+    "buildx_version": "0.39.1",
+    "builder_name": "equity-crispdm-builder",
+    "builder_driver": "docker-container",
+    "buildkit_version": "0.35.1",
+    "emulation": "tonistiigi/binfmt registered qemu-aarch64 for linux/arm64"
+  },
+  "native_build": {
+    "platform": "linux/amd64",
+    "build_command": "docker build -t equity-crispdm-lock-proof:openbb-router-fix .",
+    "result": "pass",
+    "image_id": "sha256:8c8fe1d328ca309c49d3353032ab5507abe426ade7520bda00a1db8f56ab5cb6",
+    "verification": {
+      "paths_count": 3,
+      "routers_count": 2,
+      "paths": [
+        "/equity/fundamental/trailing_dividend_yield",
+        "/equity/price/historical",
+        "/etf/historical"
+      ],
+      "routers": [
+        "/equity",
+        "/etf"
+      ],
+      "extensions_file": true
+    }
+  },
+  "second_platform_build": {
+    "platform": "linux/arm64",
+    "build_command": "docker buildx build --platform linux/arm64 --load -t equity-crispdm-lock-proof:arm64 .",
+    "result": "pass",
+    "image_id": "sha256:3b413c97616a364d8afa445ad49d861818094317df67c8d64f2677abb7de63dc",
+    "install_observation": "Fresh ARM64 pip installation completed all 224 pinned entries; OpenBB auto-build reported economy@1.6.2, equity@1.6.2, etf@1.6.2, fixedincome@1.6.2, tiingo@1.6.1 and completed without error",
+    "first_attempt": "All Dockerfile steps succeeded; final image export was canceled when the 30-minute client timeout ended the command",
+    "rerun": "Repeated with cached BuildKit layers and exited 0",
+    "verification": {
+      "paths_count": 3,
+      "routers_count": 2,
+      "paths": [
+        "/equity/fundamental/trailing_dividend_yield",
+        "/equity/price/historical",
+        "/etf/historical"
+      ],
+      "routers": [
+        "/equity",
+        "/etf"
+      ],
+      "extensions_file": true
+    }
+  },
+  "parity": {
+    "matching_paths": true,
+    "matching_routers": true,
+    "matching_counts": true,
+    "platforms_exercised": [
+      "linux/amd64",
+      "linux/arm64"
+    ]
+  },
+  "claim": "Native linux/amd64 and second-platform linux/arm64 clean container builds with the owner-approved amended lock produced matching non-empty OpenBB SDK metadata; AC-P0-09 reproducibility evidence is complete",
+  "promotion_claim": false,
+  "disposition": "No release, tag, migration promotion, production cutover, performance claim, or AC-P0-wide closure is inferred"
+}

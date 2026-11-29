@@ -57,4 +57,4 @@ python3 scripts/check_reproducibility_enforcement.py --require-enforced
 After US4 enforcement, CI and Docker install from lock files. Local clean-environment parity reports `pass_local_parity`; `--require-enforced` records an enforcement claim for the approved strategy only and still makes no promotion, release, tag, cutover, or performance claim.
 
 ## Non-claims
-- No cross-platform guarantee or AC-P0-09 closure is claimed. The amended lock passes the native container build proof, but second-platform clean-build parity evidence remains required.
+- No cross-platform guarantee beyond the exercised `linux/amd64` and `linux/arm64` builds, no AC-P0-wide closure, and no promotion, release, tag, cutover, or performance claim is made. The amended lock passes native and second-platform container build proofs with matching OpenBB SDK metadata.

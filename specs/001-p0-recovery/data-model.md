@@ -76,7 +76,7 @@ This model captures the entities named in the approved spec and maps them to exi
 - **Structures**: `requirements.lock.txt`, `requirements-dev.lock.txt`, `run_manifest.py`, reproducibility checkers.
 - **Rules**:
   - Lock artifacts use the DEC-008-approved exact-pins-plus-lock-file-SHA-256 strategy.
-  - CI/Docker/local enforcement is reported for the approved strategy; cross-platform clean-build parity remains external evidence.
+  - CI/Docker/local enforcement is reported for the approved strategy; cross-platform clean-build parity was later exercised under Buildx/QEMU for `linux/arm64`.
 - **Relationships**: Many run manifests may share one dependency identity.
 
 ### Governance exception
