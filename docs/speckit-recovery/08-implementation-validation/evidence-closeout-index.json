@@ -1,7 +1,7 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-29T04:17:25Z",
+  "generated_at_utc": "2026-11-29T04:42:43Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
@@ -16,7 +16,7 @@
     {
       "id": "status",
       "path": "docs/speckit-recovery/08-implementation-validation/STATUS-2026-11-16.md",
-      "sha256": "f941b6630ff60e5f07f71d745e93f4c692b30f515d51354b2a6947a1aea32509",
+      "sha256": "4274447454ec4bade63c5664f165b7c349f47f25590e86191e014a0e208c8ccc",
       "kind": "status_snapshot",
       "claim_scope": "workspace_status",
       "purpose": "Current workspace execution status and non-claims",
@@ -26,7 +26,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "c5a4152abd2fc53bd48112b85e46b6b8d75a8db977d9ad0f70666a9d09a50b0c",
+      "sha256": "64aa301e0e6c774fa243814f539258fb33dd64cf22ea1c6e59567995d4a85272",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -36,7 +36,7 @@
     {
       "id": "rtm",
       "path": "docs/speckit-recovery/08-implementation-validation/rtm-update-draft.md",
-      "sha256": "3f5c82158eb0c16eee49b9396907c2d80b239cbd24f3e05f97423f31f49c31f0",
+      "sha256": "e688cce41664e34da770491c474e22750067ea2de48ccd1f7550fc5fb04d5777",
       "kind": "rtm",
       "claim_scope": "execution_record",
       "purpose": "Requirement-to-evidence trace draft",
@@ -546,7 +546,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "c6968d9f9e908bbd03efdfba4e6c31bcfeed55d9289afe639030bd835ee37655",
+      "sha256": "3dae628ee45656c19e8221d1aae9d96a7a731ef615cf8c5af7e9cbe9fbebe785",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
