@@ -95,6 +95,14 @@
     "ruff_format_check": "298 files already formatted",
     "diff_check": "git -c core.whitespace=cr-at-eol diff --check passed; api/main.py is a CRLF file"
   },
+  "ci": {
+    "merge_commit": "a8f98d0",
+    "full_workflow": "https://github.com/drelope/equity_screener/actions/runs/46233393661",
+    "governance_validation": "https://github.com/drelope/equity_screener/actions/runs/46233393651",
+    "checks_total": 8,
+    "checks_succeeded": 8,
+    "all_success": true
+  },
   "non_claims": [
     "This evidence does not close AC-P0-08.",
     "This evidence does not convert offline fixtures into live provider integrations.",

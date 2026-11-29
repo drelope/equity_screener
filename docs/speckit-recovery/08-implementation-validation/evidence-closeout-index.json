@@ -1,7 +1,7 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-29T06:22:02Z",
+  "generated_at_utc": "2026-11-29T06:37:24Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
@@ -28,7 +28,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "568e42d99c979373147c3aa0c3de16e014c080780d720e0e9313af45c9711df0",
+      "sha256": "f5fa1098e82ae2903298c9d4fe80e3ab5ff1b2e00bfe04de7cb50c0f52409e40",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -548,7 +548,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "b1388bf63b1d22c6460eda670022aa0b73692f6b1bdfe0f2b191c47699ee5a6f",
+      "sha256": "cf7c9d32912a004f09a2e6583cb5288f6d03cf2dee0c2466b16b6734244b3111",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -718,7 +718,7 @@
     {
       "id": "provider-integration-isolated-evidence",
       "path": "docs/speckit-recovery/08-implementation-validation/provider-integration-isolated-evidence-2026-11-29.json",
-      "sha256": "f3f72e776aaf6ebd27b23209949f408c9effbb9edec72945a4e02301147a6115",
+      "sha256": "bcfc412d9bba8a8366179947732d614fcf6dd012627ca0ce7b72fa2d5e606953",
       "kind": "code_scaffolding",
       "claim_scope": "local_test_result",
       "purpose": "Isolated offline provider adapter API/CLI/tool run-keyed output evidence",
