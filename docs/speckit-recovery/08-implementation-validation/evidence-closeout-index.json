@@ -1,11 +1,12 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-29T03:23:25Z",
+  "generated_at_utc": "2026-11-29T04:17:25Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
     "remaining EX/DEC/UNK approvals pending, including named UNK-004 human sign-off",
+    "isolated candidate DB/CLI validation is not production API/pipeline evidence",
     "candidate migrations not promoted to sql/migrations",
     "holdout/cost/benchmark/promotion evidence incomplete",
     "remaining EX/DEC/UNK closure evidence pending",
@@ -15,7 +16,7 @@
     {
       "id": "status",
       "path": "docs/speckit-recovery/08-implementation-validation/STATUS-2026-11-16.md",
-      "sha256": "0e57d7ddac774b83c209304b97b4d240c94a76bc8f963ab922a05407d961b1aa",
+      "sha256": "f941b6630ff60e5f07f71d745e93f4c692b30f515d51354b2a6947a1aea32509",
       "kind": "status_snapshot",
       "claim_scope": "workspace_status",
       "purpose": "Current workspace execution status and non-claims",
@@ -25,7 +26,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "f1f69a64debb4dd15c95fa9aec6e7fc2a38864f78f6737dc6388652dc21e3d0f",
+      "sha256": "c5a4152abd2fc53bd48112b85e46b6b8d75a8db977d9ad0f70666a9d09a50b0c",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -35,7 +36,7 @@
     {
       "id": "rtm",
       "path": "docs/speckit-recovery/08-implementation-validation/rtm-update-draft.md",
-      "sha256": "090a72cb751dda01d0333d2b6c1dfc40035157fcd43ae8746aecbdb408aab42c",
+      "sha256": "3f5c82158eb0c16eee49b9396907c2d80b239cbd24f3e05f97423f31f49c31f0",
       "kind": "rtm",
       "claim_scope": "execution_record",
       "purpose": "Requirement-to-evidence trace draft",
@@ -515,7 +516,7 @@
     {
       "id": "us5-verification",
       "path": "docs/speckit-recovery/08-implementation-validation/us5-verification-2026-11-18.md",
-      "sha256": "3adf76ea92bc32415f14e80fc8dffcbdcf5cd2f96c4251286c7eee10086f5aa7",
+      "sha256": "088e1b921d42ce769276d669309d8033ba710aaf9e8e5628fcd0fca347aa8174",
       "kind": "migration_plan",
       "claim_scope": "workspace_status",
       "purpose": "US5 report provenance verification",
@@ -545,7 +546,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "9b0e8ad233542902d30602434276e9d9d8002ff08aa0c98a9be3a7428d2905a6",
+      "sha256": "c6968d9f9e908bbd03efdfba4e6c31bcfeed55d9289afe639030bd835ee37655",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -699,6 +700,16 @@
       "kind": "ui_runtime_evidence",
       "claim_scope": "runtime_observation",
       "purpose": "Downloaded morning note retaining resolved/generated/formed/latest-context/run provenance",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "p0-run-keyed-ledger-evidence",
+      "path": "docs/speckit-recovery/08-implementation-validation/p0-run-keyed-ledger-evidence-2026-11-29.json",
+      "sha256": "0ece59f9c1ab13b1e7d19babc314b2bb8d45eda3c7f945fb97f81545d2ee3c5e",
+      "kind": "candidate_rehearsal",
+      "claim_scope": "isolated_rehearsal",
+      "purpose": "Isolated V0110/V0111 run-keyed persist/read-back/integrity/idempotency/append-only validation evidence",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     }

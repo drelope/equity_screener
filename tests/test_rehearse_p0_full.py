@@ -1,5 +1,6 @@
 from scripts.rehearse_p0_full import (
     DEFAULT_DRAFTS,
+    candidate_object_names,
     discover_drafts,
     discover_rollbacks,
     init_db_inline_migrations,
@@ -64,3 +65,22 @@ def test_discover_rollbacks_rejects_unversioned_draft(tmp_path):
         assert "cannot derive rollback version" in str(exc)
     else:
         raise AssertionError("expected FileNotFoundError")
+
+
+def test_candidate_object_names_scope_rollback_checks():
+    names = candidate_object_names({110, 111, 112, 113})
+    assert "audit.run_manifests" in names
+    assert "audit.run_outputs_append_only" in names
+    assert "V0112.manifest_writer.insert" in names
+    assert "audit.ledger_governance_events" in names
+    assert "reference.securities.delisted_date" not in names
+    assert candidate_object_names(set()) == set()
+
+
+def test_candidate_object_names_rejects_unmapped_version():
+    try:
+        candidate_object_names({110, 999})
+    except ValueError as exc:
+        assert "999" in str(exc)
+    else:
+        raise AssertionError("expected ValueError")

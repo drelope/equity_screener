@@ -28,4 +28,4 @@ Download filenames include report type, resolved as-of, and generated timestamp;
 
 ## US5 checkpoint
 
-Report provenance and fail-closed as-of labeling are reviewable and were confirmed in a running non-production browser session against an isolated database. Named human sign-off, DB/API run-keyed retrieval tests, and an approved historical report generation decision remain pending; AC-P0-08 is not fully verified.
+Report provenance and fail-closed as-of labeling are reviewable and were confirmed in a running non-production browser session against an isolated database. Isolated V0110/V0111 candidate DB/CLI run-keyed persistence, read-back, integrity, idempotency, and append-only evidence is recorded in `p0-run-keyed-ledger-evidence-2026-11-29.json`. Named human sign-off, production API/pipeline integration tests, and an approved historical report generation decision remain pending; AC-P0-08 is not fully verified.
