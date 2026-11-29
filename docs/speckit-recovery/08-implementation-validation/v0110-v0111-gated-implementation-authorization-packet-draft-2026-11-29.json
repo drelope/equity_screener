@@ -1,0 +1,226 @@
+{
+  "schema": "implementation_authorization_packet_draft/v1",
+  "id": "V0110-V0111-GATED-IMPLEMENTATION-PACKET-2026-11-29",
+  "status": "draft_not_authorized_for_execution",
+  "generated_at_utc": "2026-11-29T17:08:52Z",
+  "purpose": "Define gates, evidence, and stop conditions for future implementation only",
+  "promotion_claim": false,
+  "promotion_grade": false,
+  "implementation_authorized": false,
+  "production_or_shared_db_write_authorized": false,
+  "candidates": [
+    {
+      "version": "V0110",
+      "path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0110_rm04_run_manifest_ledger.sql",
+      "sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+      "rollback_path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0110_rollback.sql",
+      "rollback_sha256": "89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935",
+      "status": "candidate_not_applied"
+    },
+    {
+      "version": "V0111",
+      "path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0111_rm04_manifest_immutability.sql",
+      "sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51",
+      "rollback_path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0111_rollback.sql",
+      "rollback_sha256": "c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d",
+      "status": "candidate_not_applied"
+    },
+    {
+      "version": "V0112",
+      "path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0112_rm04_ledger_role_grants.sql",
+      "sha256": "5d7ca4dfb544009580ae15cca9e1b2f8abfa6a68884ba313051bab55798b6956",
+      "rollback_path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0112_rollback.sql",
+      "rollback_sha256": "bfe7dd20430341b38d7f5b5cf0a6e4d0a355cee13a3be1e162b844ff232a75b3",
+      "status": "approved_as_proposed_not_applied"
+    },
+    {
+      "version": "V0113",
+      "path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0113_rm04_ledger_governance_events.sql",
+      "sha256": "f9b26f525da884988efe2496d77e09fe23d7d1b19772af6da9afb888b18fd196",
+      "rollback_path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0113_rollback.sql",
+      "rollback_sha256": "519d231321e792a7bd7470cd2149b5e75e52a2f88c2f0f44c8bcfcc6e7633e86",
+      "status": "approved_as_proposed_not_applied"
+    }
+  ],
+  "conditional_apply_order": [
+    "V0110",
+    "V0111",
+    "V0112",
+    "V0113"
+  ],
+  "conditional_rollback_order": [
+    "V0113",
+    "V0112",
+    "V0111",
+    "V0110"
+  ],
+  "gates": [
+    {
+      "id": "G0",
+      "name": "static_consistency",
+      "requirement": "Candidate hashes, candidate isolation, and evidence index are consistent",
+      "current_status": "pass_draft_scope",
+      "evidence_required": "Command output with commit SHA, hashes, and timestamp"
+    },
+    {
+      "id": "G1",
+      "name": "decision_closure",
+      "requirement": "DEC-002, DEC-003, DEC-004, and DEC-005 closure artifacts exist and are linked",
+      "current_status": "outcomes_approved_as_proposed_closure_evidence_pending",
+      "evidence_required": "Named approver, date, artifact path, scope, and residual-risk disposition"
+    },
+    {
+      "id": "G2",
+      "name": "policy_approval",
+      "requirement": "Governance policy is explicitly approved and require-approved check succeeds",
+      "current_status": "draft_not_approved",
+      "evidence_required": "Approved policy hash, authority, date, and successful read-only policy check"
+    },
+    {
+      "id": "G3",
+      "name": "execution_authorization",
+      "requirement": "Each future action has named executor, named approver, date, scope, and target",
+      "current_status": "not_authorized",
+      "evidence_required": "Scope-limited authorization record; documentation waiver is not execution authorization"
+    },
+    {
+      "id": "G4",
+      "name": "environment_safety",
+      "requirement": "Disposable rehearsal target; backup and tested restore evidence for any non-isolated change",
+      "current_status": "isolated_rehearsals_only",
+      "evidence_required": "Sanitized target, backup ID, restore evidence, and safety-check output"
+    },
+    {
+      "id": "G5",
+      "name": "rehearsal",
+      "requirement": "Apply, verify, behavior probes, and rollback pass under exact candidate hashes",
+      "current_status": "earlier_isolated_evidence_rerun_required",
+      "evidence_required": "Rehearsal JSON, read-back, integrity, SQLSTATE 23000 probes, and rollback verification"
+    },
+    {
+      "id": "G6",
+      "name": "migration_promotion",
+      "requirement": "Separately authorized promotion into sql/migrations and verified ledger rows",
+      "current_status": "not_performed",
+      "evidence_required": "Promotion commit SHA, migration ledger rows, object verification, and CI evidence"
+    },
+    {
+      "id": "G7",
+      "name": "roles_grants",
+      "requirement": "DBA-provisioned NOLOGIN NOINHERIT roles and V0112 least-privilege grants remain not applied until authorized",
+      "current_status": "approved_as_proposed_not_applied",
+      "evidence_required": "pg_roles output, ACL verification, negative write probes, and V0112 apply evidence"
+    },
+    {
+      "id": "G8",
+      "name": "retention_legal_hold",
+      "requirement": "2555-day minimum, legal hold, export-before-purge, approval, and dual control are implemented and tested",
+      "current_status": "approved_as_proposed_not_implemented",
+      "evidence_required": "Retention config, hold records, export reference, dual-control records, and negative purge probes"
+    },
+    {
+      "id": "G9",
+      "name": "incident_controls",
+      "requirement": "V0113 applied, runbook activated, dba_admin-only break glass, separate approver, and retained evidence",
+      "current_status": "approved_as_proposed_not_implemented_not_applied",
+      "evidence_required": "Incident ticket, event rows, export, trigger re-enable, and post-review evidence"
+    },
+    {
+      "id": "G10",
+      "name": "production_run_keyed_integration",
+      "requirement": "New named owner decision supersedes offline boundary; providers, MCP, API/DB/tool wiring, and guards are approved",
+      "current_status": "out_of_scope_by_owner_decision",
+      "evidence_required": "Run ID, as-of date, provider mode, status codes, output refs/hashes, ledger read-back, integrity, and UI provenance"
+    },
+    {
+      "id": "G11",
+      "name": "acceptance_closure",
+      "requirement": "Named final AC review records closure scope and linked evidence",
+      "current_status": "partial_evidence_only",
+      "evidence_required": "Final AC decision with name, date, linked evidence, and explicit scope"
+    }
+  ],
+  "read_only_preflight": [
+    "python3 scripts/check_migration_candidates.py",
+    "python3 scripts/check_manifest_ledger_policy.py",
+    "python3 scripts/check_manifest_ledger_policy.py --require-approved",
+    "python3 scripts/check_evidence_closeout.py",
+    "python3 scripts/check_evidence_closeout.py --require-promotion-grade",
+    "python3 scripts/validate_m1_evidence.py",
+    "python3 scripts/check_reproducibility_enforcement.py",
+    "python3 -m ruff check .",
+    "python3 -m ruff format --check .",
+    "git -c core.whitespace=cr-at-eol diff --check"
+  ],
+  "expected_fail_closed_results": {
+    "check_manifest_ledger_policy_require_approved": "exit 1 until policy approval",
+    "check_evidence_closeout_require_promotion_grade": "fail by design until acceptance evidence exists"
+  },
+  "evidence_envelope_fields": [
+    "action_id",
+    "packet_id",
+    "commit_sha",
+    "timestamp",
+    "environment_class",
+    "sanitized_dsn_target",
+    "executor",
+    "approver",
+    "authorization_scope",
+    "redacted_command_or_request",
+    "exit_status_or_status_code",
+    "candidate_and_rollback_hashes",
+    "config_hashes",
+    "artifact_hashes",
+    "before_and_after_state",
+    "negative_probes",
+    "deviations",
+    "stop_conditions_evaluated",
+    "final_disposition"
+  ],
+  "stop_conditions": [
+    "hash mismatch or invalid evidence index",
+    "candidate or rollback drift",
+    "missing named closure, approval, or authorization evidence",
+    "documentation waiver used as execution authorization",
+    "governance policy still draft_not_approved or require-approved failure",
+    "shared/production target or unapproved DSN override",
+    "missing backup or tested restore evidence",
+    "non-green CI on the exact implementation commit",
+    "failed rehearsal, trigger, privilege, read-back, integrity, idempotency, conflict, or append-only probe",
+    "retention below 2555 days, absent legal hold, absent export, or purge without dual control",
+    "incident lacking ticket, dba_admin, distinct approver, export, re-enable, review, or event record",
+    "live provider call, credential use, or MCP transport outside a new owner decision",
+    "any attempt to claim promotion grade, AC closure, release, tag, cutover, or performance readiness"
+  ],
+  "rollback_boundaries": {
+    "order": [
+      "V0113",
+      "V0112",
+      "V0111",
+      "V0110"
+    ],
+    "v0113": "Drops governance-event table; export and archive first",
+    "v0112": "Revokes candidate grants only; does not drop DBA-provisioned roles",
+    "v0111": "Drops trigger and function only; V0110 tables and rows remain",
+    "v0110": "Destructive; drops both ledger tables and requires manual schema_migrations cleanup",
+    "authorized_now": false
+  },
+  "source_records": [
+    "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.md",
+    "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-template.json",
+    "docs/speckit-recovery/06-execution-prep/role-grant-policy-owner-decision-2026-11-29.md",
+    "docs/speckit-recovery/06-execution-prep/retention-policy-owner-decision-2026-11-29.md",
+    "docs/speckit-recovery/06-execution-prep/incident-response-owner-decision-2026-11-29.md",
+    "docs/speckit-recovery/06-execution-prep/single-signer-separation-waiver-owner-decision-2026-11-29.md",
+    "docs/speckit-recovery/08-implementation-validation/provider-integration-isolated-evidence-2026-11-29.json",
+    "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md"
+  ],
+  "non_claims": [
+    "This packet is prepared only and does not authorize execution",
+    "No candidate was copied to sql/migrations or applied",
+    "No role, grant, retention job, legal hold, purge, incident log, or trigger bypass was created",
+    "No shared/production database write, provider credential, live provider call, MCP server, or production API/pipeline write is authorized",
+    "The owner waiver is documentation-only and does not create independent review or control operation",
+    "No AC-P0-07 or AC-P0-08 closure, release, tag, cutover, or performance claim is made"
+  ]
+}

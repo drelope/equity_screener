@@ -40,6 +40,7 @@
 
 ### 2B) V0110/V0111 promotion gates
 - **Prepared:** `08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.md` and `.json` assemble candidate hashes, rollback hashes, gate status, proposed role/grant boundaries, retention/incident controls, migration checklist, residual risks, and named sign-offs.
+- **Gated packet prepared:** `08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.md` and `.json` define future gates G0–G11, evidence-envelope fields, stop conditions, conditional apply/rollback order, and execution boundaries. Status is `draft_not_authorized_for_execution`; no gate is satisfied by documentation alone.
 - **Recorded:** `drelope` explicitly self-declared project owner/final AC, DBA, Platform/DevOps, Security, Governance/Quant, and DEC-004 Quant approver capacities at `2026-11-29T09:10:20Z`; see `multi-role-signoff-dec-004-owner-decision-2026-11-29.md`. The same person signed all capacities; independent separation of duties is not claimed.
 - **Waiver recorded:** `drelope / project owner` accepted the single-signer limitation at `2026-11-29T09:42:14Z` for documentation purposes only; see `single-signer-separation-waiver-owner-decision-2026-11-29.md`. The waiver does not create independent review, control implementation, closure evidence, or promotion readiness.
 - **Not done:** no candidate was copied to `sql/migrations`, applied to a database, granted roles, assigned retention, or marked promotion-ready.

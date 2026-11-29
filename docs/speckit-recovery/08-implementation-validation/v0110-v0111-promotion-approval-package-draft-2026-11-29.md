@@ -8,9 +8,11 @@
 | Promotion claim | **No** |
 | Promotion grade | **No** |
 | Migration application | **not_applied** |
+| Implementation authorized | **No** |
 | Machine-readable package | `v0110-v0111-promotion-approval-package-draft-2026-11-29.json` |
+| Gated implementation packet | `v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.md` and `.json` |
 
-This package prepares evidence and approval material for the V0110/V0111 promotion change. It does not approve, apply, copy to `sql/migrations/`, or make the candidates promotion-ready.
+This package prepares evidence and approval material for the V0110/V0111 promotion change. It does not approve, apply, copy to `sql/migrations/`, or make the candidates promotion-ready. The linked gated implementation packet defines the future authorization gates, evidence envelope, stop conditions, and rollback boundaries; it also records that no implementation or production/shared DB write is authorized.
 
 ## Candidate Identification
 
@@ -71,6 +73,7 @@ Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_a
 10. Only after all gates pass, copy candidates into `sql/migrations/` under a separately authorized promotion change. This package does not do so.
 11. After promotion, verify migration ledger rows, trigger behavior, role boundaries, and read-only integrity checks.
 12. Do not claim AC-P0-07/AC-P0-08 closure without final named AC review.
+13. Before any execution, complete the gate matrix in `v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.md`; no gate may be inferred from self-attestation, the documentation waiver, isolated rehearsal evidence, or CI success alone.
 
 ## Residual Risk Register
 
@@ -106,4 +109,5 @@ All six capacities were explicitly self-declared by `drelope`; this is recorded 
 - No role, grant, retention job, legal hold, or incident log was created.
 - No DEC-002/003/004/005 closure evidence was fabricated beyond recorded outcome approvals.
 - Self-declared multi-role sign-off and owner waiver do not claim independent review, separation of duties, implementation, closure evidence, or promotion readiness.
+- The gated implementation packet is a preparation artifact only; it does not authorize execution, promotion, a shared/production write, provider credential use, MCP transport, or AC closure.
 - No AC-P0-07 or AC-P0-08 closure, release, tag, cutover, or performance claim is made.
