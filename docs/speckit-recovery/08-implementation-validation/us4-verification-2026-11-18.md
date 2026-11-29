@@ -4,17 +4,17 @@
 
 **Scope**: T030–T035 (P2)
 
-**Status**: Approved DEC-008 lock enforcement and regression gates verified; container build proof failed and second-platform parity is unavailable, so AC-P0-09 remains blocked
+**Status**: Approved DEC-008 lock enforcement and regression gates verified; owner-amended lock passes the native container build proof, but second-platform parity is unavailable, so AC-P0-09 remains partial
 
 ## T030 — DEC-008 ratification
 
-`decision-unknown-tracker.md` and `reproducibility-lock-policy-draft.md` record DEC-008 approval by `drelope / project owner` on 2026-11-28 for exact pins plus lock-file SHA-256, with separate runtime/dev locks. Per-package hashes are not used because the lock files contain exact pins but no hash column. The approval is reproducibility-only and makes no promotion, release, tag, cutover, or performance claim.
+`decision-unknown-tracker.md` and `reproducibility-lock-policy-draft.md` record DEC-008 approval by `drelope / project owner` on 2026-11-28 for exact pins plus lock-file SHA-256, with separate runtime/dev locks. On 2026-11-29 the same owner approved a lock amendment adding four OpenBB router pins and strengthening the Dockerfile prebuild assertion; current lock SHA-256 is `fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa`. Per-package hashes are not used because the lock files contain exact pins but no hash column. The approval is reproducibility-only and makes no promotion, release, tag, cutover, or performance claim.
 
 ## T031 — Locked installs
 
 - `.github/workflows/ci.yml` installs `requirements-dev.lock.txt` in lint, test, security, and reproducibility jobs; `pip-audit` uses `requirements.lock.txt`.
 - `Dockerfile` copies and installs `requirements.lock.txt`; the unpinned pillow override was removed.
-- Lock files parse with 220 pinned entries each.
+- Lock files parse with 224 pinned entries each after the owner-approved 2026-11-29 amendment.
 
 ## T032 — Dependency identity
 
@@ -30,8 +30,8 @@ A `p0-regression-gates` CI job runs PIT/determinism guards, artifact-contract/pr
 
 ## T035 — Clean-environment parity
 
-`scripts/check_clean_environment_parity.py` verifies both lock files parse, have matching pin sets (220 each), and produce stable lock identity metadata. Local result: `pass_local_parity`. A fresh native `docker build` from subject commit `f83a8d1` installed all 220 lock pins successfully but failed at the OpenBB prebuild step (`Failed to import extensions. Are any installed?`); `docker buildx` is unavailable, so no second-platform clean build was exercised. Evidence: `container-build-proof-attempt-2026-11-28.json`.
+`scripts/check_clean_environment_parity.py` verifies both lock files parse, have matching pin sets (224 each), and produce stable lock identity metadata. Local result: `pass_local_parity`. The original native `docker build` from subject commit `f83a8d1` installed all 220 lock pins successfully but failed at the OpenBB prebuild step (`Failed to import extensions. Are any installed?`); evidence: `container-build-proof-attempt-2026-11-28.json`. With the owner-approved amendment, a fresh native Docker build installed 224 pins, generated `3` paths and `2` routers, and passed the strengthened prebuild assertion; evidence: `container-build-proof-fix-2026-11-28.json`. `docker buildx` is unavailable, so no second-platform clean build was exercised.
 
 ## US4 checkpoint
 
-Approved local runtime identity, CI/Docker lock enforcement, and blocking gates are verified. The container build proof failed at OpenBB prebuild and cross-platform clean-build parity was not exercised; full AC-P0-09 closure remains blocked.
+Approved local runtime identity, CI/Docker lock enforcement, blocking gates, and the owner-amended native container build proof are verified. Cross-platform clean-build parity was not exercised; full AC-P0-09 closure remains partial and no promotion claim is made.

@@ -19,8 +19,7 @@ COPY . .
 # the import dies with "Permission denied: .../openbb/.build.lock". Build it
 # here, as root, while site-packages is still writable, and fail the image
 # build if the reference file did not land.
-RUN RUFF_CACHE_DIR=/tmp/ruff-cache python -c "import openbb" && \
-    test -f "$(python -c 'import openbb, pathlib; print(pathlib.Path(openbb.__file__).parent)')/assets/reference.json"
+RUN RUFF_CACHE_DIR=/tmp/ruff-cache python -c "import json, pathlib, openbb; root = pathlib.Path(openbb.__file__).parent; reference = root / 'assets/reference.json'; extensions = root / 'package/__extensions__.py'; assert reference.is_file(), f'missing {reference}'; assert extensions.is_file(), f'missing {extensions}'; data = json.loads(reference.read_text(encoding='utf-8')); assert data.get('paths'), 'openbb reference.json has no paths'; assert data.get('routers'), 'openbb reference.json has no routers'"
 
 # OpenBB's platform directory is created under the user's home on import and
 # holds its settings and credentials. Create it here, owned by the app user, so

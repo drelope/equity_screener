@@ -25,5 +25,6 @@ DEC-008 approval record (reproducibility enforcement only)
 - Approval date: 2026-11-28
 - Evidence: `docs/speckit-recovery/08-implementation-validation/reproducibility-lock-policy-draft.md`; green main CI run `https://github.com/drelope/equity_screener/actions/runs/46196055241`; merge commit `ddf3817433d3241763322849b551274d397be74f`; lock SHA-256 `1cd66f9cfa28490407821bf4948c5e366e7fd9a64ab897502c92fd4315c6cfcd`.
 - Scope: exact pins plus whole-file lock SHA-256, no per-package hashes, local/CI/Docker enforcement.
+- Owner-approved lock amendment (2026-11-29): `drelope / project owner` approved adding four OpenBB router pins and strengthening the Dockerfile OpenBB prebuild assertion; current lock SHA-256 `fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa`. Native container build proof passed; cross-platform parity and release/tag/promotion/cutover remain blocked.
 - Post-implementation CI: merge commit `ad289fc` passed all checks in full CI run `https://github.com/drelope/equity_screener/actions/runs/46200096395` and Governance Validation run `https://github.com/drelope/equity_screener/actions/runs/46200096527` on 2026-11-28.
 - Boundary: no promotion, release, tag, migration promotion, cutover, or performance claim.
