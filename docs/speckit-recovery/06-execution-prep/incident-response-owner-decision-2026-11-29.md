@@ -31,4 +31,4 @@ The preferred remediation remains an appended correction/incident record. Trigge
 - `python3 scripts/check_evidence_closeout.py --require-promotion-grade` must still fail by design.
 - V0113 remains outside `sql/migrations/`; no candidate was applied.
 - No incident log, export job, legal hold, purge, role/grant, shared/production database write, release, tag, cutover, or performance claim is authorized by this record.
-- DEC closure evidence, DEC-004, residual named sign-offs, separately authorized migration promotion, and final AC review remain pending.
+- DEC-002/003/004/005 closure evidence, independent separation evidence, separately authorized migration promotion, and final AC closure remain pending; multi-role sign-offs and DEC-004 outcome approval were recorded by `drelope` on 2026-11-29T09:10:20Z.
