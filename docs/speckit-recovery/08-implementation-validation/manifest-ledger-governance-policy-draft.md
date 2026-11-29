@@ -44,8 +44,11 @@ as `NOLOGIN NOINHERIT` group roles. No role was created and no grant was applied
 Preferred remediation is an appended correction/incident record. Break-glass
 deletion requires: incident ticket, dual control, export before mutation, trigger
 re-enable, post-incident review, and retained evidence. The break-glass role must be
-`dba_admin`, never an application writer/reader. None of this is implemented as a
-database role model yet.
+`dba_admin`, never an application writer/reader. The runbook is approved as proposed
+in `../06-execution-prep/incident-response-owner-decision-2026-11-29.md`; see
+`incident-response-runbook-draft-2026-11-29.md`. V0113 is approved as a proposed
+governance-event candidate but remains unapplied. None of this is implemented as a
+database role model or operational incident log yet.
 
 ## Recorded M1 decisions (2026-11-18)
 
@@ -55,8 +58,8 @@ M1 recorded DEC-002/003/005 outcomes with evidence due 2026-12-15; `drelope / pr
 - Frozen holdout ownership and access protocol must be named before promotion-grade evaluation.
 - `rule_scoring_v1` remains the production default until explicit ML promotion approval.
 - Purge, break-glass, and legal-hold actions remain export-then-drop with dual control and an appended event record.
-- The retention period remains unset pending legal/owner evidence; no retention job is authorized.
-- V0112 is approved as a proposed role/grant candidate and V0113 remains a prepared governance-events candidate; both remain unapplied until all policy gates are satisfied.
+- The retention minimum is approved as proposed at 2555 days; the legal-hold procedure remains pending, and no retention job is authorized.
+- V0112 is approved as a proposed role/grant candidate and V0113 is approved as a proposed governance-events candidate; both remain unapplied until all policy gates are satisfied.
 
 This section records governance disposition only. It is not retention implementation, role enforcement, or promotion approval.
 
@@ -66,9 +69,9 @@ This section records governance disposition only. It is not retention implementa
 2. Record M1, DEC-002, DEC-003, DEC-005 decisions in
    `../06-execution-prep/m1-decision-log-template.md` and
    `decision-unknown-tracker.md`.
-3. Set an approved retention period and legal-hold procedure.
-4. Security/DBA review of grants, trigger bypass, and incident runbook.
-5. Keep V0112/V0113 as candidates until the policy is fully approved; isolation rehearsals exist, and no grant was applied.
+3. Retention minimum approved as proposed; legal-hold procedure remains pending.
+4. Incident runbook approved as proposed; Security/DBA implementation review remains pending.
+5. Keep V0112/V0113 as candidates until the policy is fully approved; V0112/V0113 are approved as proposed but not applied.
 6. Keep V0110/V0111 outside `sql/migrations/` until all gates are satisfied.
 
 ## Run the Checker

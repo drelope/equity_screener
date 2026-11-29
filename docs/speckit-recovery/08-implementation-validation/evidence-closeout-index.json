@@ -1,7 +1,7 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-29T08:18:33Z",
+  "generated_at_utc": "2026-11-29T08:38:24Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
@@ -13,7 +13,7 @@
     "no owner/DBA sign-off for shared deployment",
     "isolated offline provider adapters are not live API/provider integration evidence",
     "MCP server integration is not implemented",
-    "V0110/V0111 promotion approval package is prepared but pending DEC closure evidence, role/grant application, retention implementation, incident implementation, and named sign-offs"
+    "V0110/V0111 promotion approval package is prepared but pending DEC closure evidence, role/grant application, retention implementation, incident implementation, and named sign-offs; runbook and V0113 are approved as proposed only"
   ],
   "artifacts": [
     {
@@ -29,7 +29,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "524327c2e0e3b8573849160e0add681e6fca15f2be367091d1f84b886b298a12",
+      "sha256": "0e3e80616196f0c380b250ec9923e5096010d6e15875e7a30bde2e084b74cd73",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -59,7 +59,7 @@
     {
       "id": "governance-policy-template",
       "path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-template.json",
-      "sha256": "b7121a315cf45e56f950b49ed3b6862fece52cbed8c1ea4e278dd1414c45d8ab",
+      "sha256": "82627857db27b6e242655177cf932f243cd0bd632b81b45ffa62e025518d0a43",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft role/grant/retention/incident invariants",
@@ -69,7 +69,7 @@
     {
       "id": "governance-policy-draft",
       "path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-draft.md",
-      "sha256": "91aec0afd9a08ab9d9ce6af54724989c0ee7211b3bb957d74e0a0a25ce945beb",
+      "sha256": "02786c10e2cfb4c4842c5c7486be8e34fe03f31a3308c34784c178df3af20c44",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Governance policy rationale and approval checklist",
@@ -549,7 +549,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "2bf46eeb00ee95b43c08b971e877eecf527cb9d0e2ec17fda8c2a44916613619",
+      "sha256": "f99116123db74d5f2fa3311a4acf43d0a828a9bedb6e473d2ccc042234807489",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -729,7 +729,7 @@
     {
       "id": "v0110-v0111-promotion-package-json",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.json",
-      "sha256": "7a15b25885e191fa8b1b023d70aa1515dcea43e48d9375c2b7a56563d1c57b7d",
+      "sha256": "0d6fa3624dcd4e48324c033860ce91599a597ed9229571e635b518a1b16560d0",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Machine-readable V0110/V0111 promotion approval package draft",
@@ -739,7 +739,7 @@
     {
       "id": "v0110-v0111-promotion-package-md",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.md",
-      "sha256": "05f3ba5fbf242a2a017da136554eccea38d03153eb1d8ca2d509fc56b3c9fcca",
+      "sha256": "ae57eb884de302d5b93ea533e88f2c5a3747a8fe40f23d63782b9df0f5dfd841",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Human-readable V0110/V0111 promotion approval package draft",
@@ -759,7 +759,7 @@
     {
       "id": "role-grant-policy-owner-decision",
       "path": "docs/speckit-recovery/06-execution-prep/role-grant-policy-owner-decision-2026-11-29.md",
-      "sha256": "cbad4385cc1cbedd86fb2ac551eec8f4168205b4e830e7677371b8dc4573531c",
+      "sha256": "5d6c29a91c96a3f716e10d35d260f433500f5f2781a52c2a46e80e7b628d0936",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Named owner/DBA approval of direct role mapping and V0112 candidate as proposed, not applied",
@@ -769,10 +769,30 @@
     {
       "id": "retention-policy-owner-decision",
       "path": "docs/speckit-recovery/06-execution-prep/retention-policy-owner-decision-2026-11-29.md",
-      "sha256": "7565e247d66a05f647692416bfc370f51654d31e9482673c3fd141f992b1994f",
+      "sha256": "1a0dc405fabd63981e5aadacb7dbfe0351be7f457ee37a688c3c8c18b9632106",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Named owner approval of 2555-day retention minimum and purge controls as proposed, not implemented",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "incident-response-owner-decision",
+      "path": "docs/speckit-recovery/06-execution-prep/incident-response-owner-decision-2026-11-29.md",
+      "sha256": "bcb47d55bcbab15ec0ce7ab4c3bcc8826df1af4da6ce543fe265f30355c8750d",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Named owner approval of break-glass runbook and V0113 candidate as proposed, not implemented or applied",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "incident-response-runbook",
+      "path": "docs/speckit-recovery/08-implementation-validation/incident-response-runbook-draft-2026-11-29.md",
+      "sha256": "e29043a76fb727ecf34aba5aec92e4b3c437f0e319bfcb7dc6414cc227b498cd",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Approved-as-proposed break-glass response path with dual control, export-before-mutation, and retained evidence",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     }

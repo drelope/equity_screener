@@ -29,9 +29,9 @@ V0110 creates `audit.run_manifests` and `audit.run_outputs`. V0111 depends on V0
 | DEC-002 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; holdout/access protocol outcome approved; closure evidence due 2026-12-15 |
 | DEC-003 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; policy versioning/post-hoc invalidation outcome approved; closure evidence due 2026-12-15 |
 | DEC-005 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; `rule_scoring_v1` remains default until explicit promotion; evidence package pending |
-| Role/grant policy | Approved as proposed, not applied | `drelope / project owner` and DBA approved direct role mapping and V0112 candidate on 2026-11-29T07:59:33Z; policy template remains `draft_not_approved` pending retention and incident gates |
+| Role/grant policy | Approved as proposed, not applied | `drelope / project owner` and DBA approved direct role mapping and V0112 candidate on 2026-11-29T07:59:33Z; policy template remains `draft_not_approved` pending full approval evidence |
 | Retention policy | Approved as proposed, not implemented | `drelope / project owner` approved `minimum_days=2555`, legal hold, and export-then-drop purge with approval and dual control on 2026-11-29T08:18:33Z; no retention job or purge is authorized |
-| Incident response | Draft, not implemented | Break-glass runbook drafted; no incident log or operational procedure implemented |
+| Incident response | Approved as proposed, not implemented | `drelope / project owner` approved the break-glass runbook and V0113 governance-event candidate on 2026-11-29T08:38:24Z; no incident log or operational procedure is implemented |
 | Candidate isolation | Pass | `check_migration_candidates.py` reports candidates consistent and NOT approved/applied |
 
 ## Proposed Role/Grant Boundary
@@ -44,7 +44,7 @@ V0110 creates `audit.run_manifests` and `audit.run_outputs`. V0111 depends on V0
 | `dba_admin` | Owner operations, including controlled trigger disable | routine `UPDATE`/`DELETE` grants |
 | `PUBLIC` | None | All privileges |
 
-Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_auditor`, and `dba_admin`; approval by `drelope / project owner` and DBA is recorded in `../06-execution-prep/role-grant-policy-owner-decision-2026-11-29.md`. V0112 is approved as proposed and V0113 remains a prepared candidate; none was applied.
+Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_auditor`, and `dba_admin`; approval by `drelope / project owner` and DBA is recorded in `../06-execution-prep/role-grant-policy-owner-decision-2026-11-29.md`. V0112 and V0113 are approved as proposed; neither was applied.
 
 ## Retention and Incident Controls
 
@@ -53,7 +53,8 @@ Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_a
 - Preferred remediation is an appended correction/incident record.
 - Break-glass deletion requires incident ticket, dual control, export before mutation, trigger re-enable, post-incident review, and retained evidence.
 - Break-glass role must be `dba_admin`, never an application writer or reader.
-- No incident log table or operational runbook is implemented.
+- The runbook is approved as proposed in `incident-response-runbook-draft-2026-11-29.md`; V0113 is approved as proposed but unapplied.
+- No incident log table or operational response is implemented.
 
 ## Migration Checklist
 
@@ -64,7 +65,7 @@ Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_a
 5. Verify rollback paths and hashes before promotion; V0110 rollback is destructive and requires manual ledger cleanup.
 6. Confirm the approved direct role mapping and V0112 candidate remain not applied before any promotion request.
 7. Confirm the approved retention minimum, legal-hold decision, and export-then-drop purge controls remain unimplemented before any promotion request.
-8. Approve the incident runbook with dual-control break-glass and retained evidence.
+8. Confirm the approved incident runbook and V0113 candidate remain not implemented/applied before any promotion request.
 9. Obtain all named sign-offs below.
 10. Only after all gates pass, copy candidates into `sql/migrations/` under a separately authorized promotion change. This package does not do so.
 11. After promotion, verify migration ledger rows, trigger behavior, role boundaries, and read-only integrity checks.
@@ -75,9 +76,9 @@ Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_a
 | Risk | Boundary |
 |---|---|
 | Superusers can disable V0111 triggers | Role and incident controls are not implemented |
-| Direct role mapping and V0112 candidate approved as proposed but not applied | V0113 remains a prepared governance-events candidate; no role or grant was created |
+| Direct role mapping, V0112, and V0113 approved as proposed but not applied | No role, grant, or governance-event log was created |
 | Retention minimum and controls approved as proposed | No retention job, legal-hold mechanism, or purge procedure is implemented |
-| Break-glass process drafted only | No incident log or operational runbook implemented |
+| Break-glass runbook and V0113 approved as proposed | No incident log or operational response implemented |
 | DEC-002/003/005 decisions approved as proposed; closure evidence pending | M1 and decision outcomes alone are insufficient for promotion |
 | Production integration out of scope | Real provider/MCP and production API/pipeline wiring remain separate gates |
 | V0110 rollback destructive | Requires manual `schema_migrations` cleanup and evidence retention |
