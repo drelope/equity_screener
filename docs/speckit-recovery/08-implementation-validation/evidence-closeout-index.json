@@ -9,13 +9,14 @@
     "candidate migrations not promoted to sql/migrations",
     "holdout/cost/benchmark/promotion evidence incomplete",
     "remaining EX/DEC/UNK closure evidence pending",
+    "container build proof failed and second-platform parity unavailable",
     "no owner/DBA sign-off for shared deployment"
   ],
   "artifacts": [
     {
       "id": "status",
       "path": "docs/speckit-recovery/08-implementation-validation/STATUS-2026-11-16.md",
-      "sha256": "ebf608c2df71b32f822e107a5604ac30bba80c9d904de047f7a8178d10c9ddbc",
+      "sha256": "72286c808a3487f40bd75f0f1df4d3eee8dd15c1952a6d7935b7533318ef0db3",
       "kind": "status_snapshot",
       "claim_scope": "workspace_status",
       "purpose": "Current workspace execution status and non-claims",
@@ -25,7 +26,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "1f982160f8aaba5561abf3da56c31671584081a66a327892dfaf896f575a5996",
+      "sha256": "431709aa8abbd135f804977d35dcc01bb947e7dd64686b403363bd8866526f20",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -35,7 +36,7 @@
     {
       "id": "rtm",
       "path": "docs/speckit-recovery/08-implementation-validation/rtm-update-draft.md",
-      "sha256": "f6fb87c1eecb54fbc59dce7fcb874fc05aeaa11db8c1a123fb43965fbfe55b92",
+      "sha256": "f85d4d50278db7d7865176a531e9973ee2ea82c55e03309e3a475dab9dbe6122",
       "kind": "rtm",
       "claim_scope": "execution_record",
       "purpose": "Requirement-to-evidence trace draft",
@@ -305,7 +306,7 @@
     {
       "id": "evidence-gate",
       "path": "scripts/check_evidence_closeout.py",
-      "sha256": "bf40dc99028160fd9bd02e2b853484526d19cdaeac6253f118c1a7415d7289eb",
+      "sha256": "f77fb61f8b01a1364a3b08f1f04821544a778412564f4b33252480b9b940c1f9",
       "kind": "ci_gate",
       "claim_scope": "ci_gate",
       "purpose": "Non-promotion evidence closeout checker",
@@ -485,7 +486,7 @@
     {
       "id": "us4-verification",
       "path": "docs/speckit-recovery/08-implementation-validation/us4-verification-2026-11-18.md",
-      "sha256": "4935244bf0a7e61a1fac55e60177e55dbbcd7a7a99d340da521757ca4bfd6ec9",
+      "sha256": "bf0f6247ad6b1c020f553f396a2f00d024c9dcac6f2d96a1b4ee498d0d48a68a",
       "kind": "migration_plan",
       "claim_scope": "workspace_status",
       "purpose": "US4 reproducibility verification",
@@ -545,7 +546,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "f8691646dbabbb309ebe017c2ff4c4087b3dc1eeed3257dc3fc3734aacb21c27",
+      "sha256": "f7f37c911c3b68deb78cf066735f7d594f8dd4d63e7813fa405b2add59d08057",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -609,6 +610,16 @@
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "M1 CI evidence record corrected after invalid-evidence rejection",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "container-build-attempt",
+      "path": "docs/speckit-recovery/08-implementation-validation/container-build-proof-attempt-2026-11-28.json",
+      "sha256": "57204898947b6d28eaf4603a0e0128b60a390be4ad3719e0a1906c5dc2efbb54",
+      "kind": "container_rehearsal",
+      "claim_scope": "isolated_rehearsal",
+      "purpose": "Failed container build/install proof and unavailable second-platform parity",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     }
