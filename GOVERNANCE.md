@@ -33,4 +33,5 @@ DEC-008 approval record (reproducibility enforcement only)
 UNK-004 runtime evidence record (automated browser only)
 - Automated headless AppTest and Chromium/Playwright verification passed on 2026-11-29 against isolated non-production DB port 55439; evidence: `docs/speckit-recovery/08-implementation-validation/unk004-ui-runtime-verification-2026-11-29.json` plus screenshots, downloaded report, raw browser observations, and headless probe log.
 - Scope: latest-context provenance, exported report metadata, and historical fail-closed UI behavior. No shared/production DB writes were attempted.
+- Evidence merge `f823fa4032f32faa9e371c510102285f0f345c29` passed all eight checks: full CI `https://github.com/drelope/equity_screener/actions/runs/46222021853` and Governance Validation `https://github.com/drelope/equity_screener/actions/runs/46222021839`.
 - Boundary: named human UNK-004 sign-off, contract approval, DB/API tests, full AC-P0-08 closure, and promotion remain pending.

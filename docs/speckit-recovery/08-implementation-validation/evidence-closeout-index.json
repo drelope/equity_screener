@@ -15,7 +15,7 @@
     {
       "id": "status",
       "path": "docs/speckit-recovery/08-implementation-validation/STATUS-2026-11-16.md",
-      "sha256": "cf6c910e0ee2f63a1b29f37918c5e23dd7e509d771ee5783465d4876c61928ea",
+      "sha256": "0e57d7ddac774b83c209304b97b4d240c94a76bc8f963ab922a05407d961b1aa",
       "kind": "status_snapshot",
       "claim_scope": "workspace_status",
       "purpose": "Current workspace execution status and non-claims",
@@ -25,7 +25,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "1a0cfbbf930a8718addc130e3e38c57fdab8a99f3b4d137ef53ad41b02fb6335",
+      "sha256": "f1f69a64debb4dd15c95fa9aec6e7fc2a38864f78f6737dc6388652dc21e3d0f",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -545,7 +545,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "9c48a51806059357ea45b74442acec62af0fee1f43dc91dedc2f920b320b5b21",
+      "sha256": "9b0e8ad233542902d30602434276e9d9d8002ff08aa0c98a9be3a7428d2905a6",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -575,7 +575,7 @@
     {
       "id": "governance-draft",
       "path": "GOVERNANCE.md",
-      "sha256": "7fb147b33b1388aa5b779f36ddcd465325d41f052d70b857320e79d360fa2dfb",
+      "sha256": "2f9058a4f5224d3439fe37ddac2a751419f68f086255fe822d0c461c5eff6bc1",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft governance structure with owner placeholders",
