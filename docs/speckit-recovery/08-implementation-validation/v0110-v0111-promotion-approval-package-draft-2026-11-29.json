@@ -6,6 +6,13 @@
   "promotion_claim": false,
   "promotion_grade": false,
   "migration_application": "not_applied",
+  "implementation_authorized": false,
+  "implementation_authorization_packet": {
+    "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.md",
+    "machine_readable_path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.json",
+    "status": "draft_not_authorized_for_execution",
+    "generated_at_utc": "2026-11-29T17:08:52Z"
+  },
   "candidates": [
     {
       "version": "V0110",
