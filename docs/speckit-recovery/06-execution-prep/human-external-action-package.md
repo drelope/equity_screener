@@ -54,11 +54,11 @@ Record in `m1-decision-log-template.md` §4 and `decision-unknown-tracker.md`.
 | DEC-007 | `sql/silver_schema.sql` disposition and canonical schema declaration | Data/Engineering Lead | M2 | Runtime references, reconciliation with `sql/schema.sql`/migrations | Declare canonical schema source; archive or document non-runtime artifacts |
 | DEC-008 | Dependency/lock strategy (tooling, hash policy, CI/Docker/local enforcement) | Platform/DevOps Lead; approved by drelope / project owner | 2026-11-28; amendment 2026-11-29 | Approved record in `reproducibility-lock-policy-draft.md`; main CI run `46196055241`; merge commit `ddf3817433d3241763322849b551274d397be74f`; amendment evidence `container-build-proof-fix-2026-11-28.json` | Approved as proposed: exact pins plus lock-file SHA-256, no per-package hashes, local/CI/Docker enforcement; owner approved four OpenBB router pins and stronger Dockerfile prebuild assertion on 2026-11-29; no promotion claim |
 
-## 3. UNK-004 — Reports Center UI/runtime confirmation (human in running UI)
+## 3. UNK-004 — Reports Center UI/runtime confirmation (human review of automated evidence)
 
-- **Status:** code evidence and `reports-center-asof-contract-draft.md` prepared; Streamlit health reachable (`127.0.0.1:8501/_stcore/health`). Interactive content not verifiable headlessly.
-- **Requested action:** complete `unk004-ui-verification-checklist.md` in a running non-prod/read-only environment and attach evidence (screenshots/notes) to tracker.
-- **Output:** completed checklist + approved/annotated contract or implementation gap list.
+- **Status:** code evidence and automated Chromium/Playwright runtime evidence recorded on 2026-11-29 (`08-implementation-validation/unk004-ui-runtime-verification-2026-11-29.json`, screenshots, downloaded report, browser observations, and headless AppTest log). No shared/production DB writes were attempted.
+- **Requested action:** named App/UI Lead reviews the recorded runtime evidence, completes the human sign-off fields in `unk004-ui-verification-checklist.md`, and approves/annotates `reports-center-asof-contract-draft.md`.
+- **Output:** named human sign-off + approved/annotated contract or implementation gap list. AC-P0-08 still requires DB/API tests and a historical report generation decision.
 
 ## 4. UNK-005 — contract approval and project-path validation (human decision + controlled test)
 
@@ -111,14 +111,14 @@ Record in `m1-decision-log-template.md` §4 and `decision-unknown-tracker.md`.
 > Please complete relevant rows in `docs/speckit-recovery/06-execution-prep/external-systems-inventory-template.md` and `provider-terms-inventory-template.md` with owner, environment, control/retention summary, and evidence reference (no secret values). Mark unknowns explicitly with follow-up owner/date.
 
 ### 8.3 UNK-004 UI verification request
-> Subject: UI verification — Reports Center as-of/fetch-time (UNK-004)
+> Subject: UI evidence review — Reports Center as-of/fetch-time (UNK-004)
 >
-> Please complete `docs/speckit-recovery/06-execution-prep/unk004-ui-verification-checklist.md` in a running non-prod/read-only environment and attach screenshots/notes to `decision-unknown-tracker.md`.
+> Automated browser evidence is recorded in `docs/speckit-recovery/08-implementation-validation/unk004-ui-runtime-verification-2026-11-29.json` with screenshots, downloaded report, browser observations, and headless probe log. Please review that evidence, add named sign-off to `docs/speckit-recovery/06-execution-prep/unk004-ui-verification-checklist.md`, approve/annotate `reports-center-asof-contract-draft.md`, and update `decision-unknown-tracker.md`.
 
 ## 9. Completion criteria for clearing human/external blockers
 - [x] M1 decision log completed with authority/date and no unbounded Critical exceptions.
 - [ ] DEC-001..08 recorded with owners/dates/evidence (or explicit accepted unknown/deferral); DEC-008 complete, others remain due.
-- [ ] UNK-004 checklist completed with runtime evidence.
+- [x] UNK-004 checklist completed with automated runtime evidence; named human sign-off and contract approval remain requested.
 - [ ] UNK-005 contract decisions recorded and isolated project-path validation evidence attached.
 - [ ] UNK-001/002 canonical basis decisions recorded.
 - [ ] UNK-007 inventory completed for relevant environments (or gaps explicitly owned).

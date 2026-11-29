@@ -4,7 +4,7 @@
 
 **Scope**: T036–T040 (P3)
 
-**Status**: Static/code verification complete; interactive UI confirmation pending
+**Status**: Static/code and automated browser runtime verification complete; named human sign-off and full AC-P0-08 closure pending
 
 ## T036 — Provenance labels
 
@@ -24,8 +24,8 @@ Download filenames include report type, resolved as-of, and generated timestamp;
 
 ## T040 — UNK-004 checklist
 
-`docs/speckit-recovery/06-execution-prep/unk004-ui-verification-checklist.md` records static/code PASS for checks 2, 3, 5, 8, and 9. Interactive browser confirmation remains pending; no runtime UI pass is claimed.
+`docs/speckit-recovery/06-execution-prep/unk004-ui-verification-checklist.md` records static/code PASS and automated Chromium/Playwright runtime PASS for checks 1–10. Evidence is in `unk004-ui-runtime-verification-2026-11-29.json`, two screenshots, the downloaded report, the raw browser observations, and the headless AppTest log. Named human reviewer sign-off remains pending.
 
 ## US5 checkpoint
 
-Report provenance and fail-closed as-of labeling are reviewable. Historical report generation and interactive UI confirmation remain pending; AC-P0-08 is not fully verified.
+Report provenance and fail-closed as-of labeling are reviewable and were confirmed in a running non-production browser session against an isolated database. Named human sign-off, DB/API run-keyed retrieval tests, and an approved historical report generation decision remain pending; AC-P0-08 is not fully verified.
