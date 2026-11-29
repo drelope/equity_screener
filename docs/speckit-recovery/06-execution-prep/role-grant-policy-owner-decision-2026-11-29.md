@@ -33,8 +33,8 @@ This record approves the proposed four-role model and maps each policy role dire
 
 ## Gate Conditions
 
-- `manifest-ledger-governance-policy-template.json` remains `draft_not_approved` until retention minimum, incident implementation, and full approval evidence are complete.
+- `manifest-ledger-governance-policy-template.json` remains `draft_not_approved` until incident implementation and full approval evidence are complete; the retention minimum was approved as proposed on 2026-11-29T08:18:33Z.
 - `python3 scripts/check_manifest_ledger_policy.py --require-approved` must still exit `1`.
 - `python3 scripts/check_evidence_closeout.py --require-promotion-grade` must still fail by design.
-- Retention minimum, legal hold procedure, incident runbook, residual named sign-offs, separately authorized migration promotion, and final AC review remain pending.
+- Legal hold procedure, incident runbook, residual named sign-offs, separately authorized migration promotion, and final AC review remain pending; retention minimum is approved as proposed but not implemented.
 - No shared/production database write, release, tag, cutover, or performance claim is authorized by this record.

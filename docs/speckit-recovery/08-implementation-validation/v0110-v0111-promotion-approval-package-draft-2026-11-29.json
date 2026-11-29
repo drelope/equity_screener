@@ -2,7 +2,7 @@
   "schema": "promotion_approval_package_draft/v1",
   "id": "V0110-V0111-PROMOTION-PACKAGE-2026-11-29",
   "status": "prepared_not_approved",
-  "generated_at_utc": "2026-11-29T07:59:33Z",
+  "generated_at_utc": "2026-11-29T08:18:33Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "migration_application": "not_applied",
@@ -71,8 +71,8 @@
     },
     {
       "gate": "retention_policy",
-      "status": "unset",
-      "evidence": "retention.minimum_days remains null; no purge job is authorized"
+      "status": "approved_as_proposed_not_implemented",
+      "evidence": "drelope / project owner approved minimum_days=2555, legal hold, and export-then-drop purge with approval and dual control on 2026-11-29T08:18:33Z; no retention job or purge is authorized"
     },
     {
       "gate": "incident_response",
@@ -152,14 +152,19 @@
     }
   },
   "retention": {
-    "status": "not_approved",
-    "minimum_days": null,
+    "status": "approved_as_proposed_not_implemented",
+    "minimum_days": 2555,
     "legal_hold": true,
     "purge_requires_approval": true,
     "purge_requires_export": true,
     "purge_requires_dual_control": true,
     "purge_mode": "approved_export_then_drop",
-    "retention_job_authorized": false
+    "retention_job_authorized": false,
+    "approval": {
+      "approver": "drelope / project owner",
+      "decision_date": "2026-11-29T08:18:33Z",
+      "evidence": "06-execution-prep/retention-policy-owner-decision-2026-11-29.md"
+    }
   },
   "incident_response": {
     "status": "draft_not_implemented",
@@ -180,7 +185,7 @@
     "Rehearse V0110 then V0111 apply, verify object creation, and rollback on a disposable database with no shared/production writes",
     "Verify rollback paths and hashes before promotion; V0110 rollback is destructive and requires manual ledger cleanup",
     "Confirm the approved direct role mapping and V0112 candidate remain not applied before any promotion request",
-    "Set and approve retention.minimum_days, legal-hold procedure, and export-then-drop purge procedure",
+    "Confirm the approved retention minimum, legal-hold decision, and export-then-drop purge controls remain unimplemented before any promotion request",
     "Approve incident runbook with dual-control break-glass and retained evidence",
     "Obtain named DBA/Platform/Security/Governance sign-off in the sign-off table",
     "Only after all gates pass, copy candidates into sql/migrations under a separately authorized promotion change; this package does not do so",
@@ -220,7 +225,7 @@
   "residual_risks": [
     "Superusers can disable V0111 triggers; role and incident controls are not implemented",
     "Direct role mapping and V0112 role/grant candidate are approved as proposed but not applied; V0113 remains a prepared governance-events candidate",
-    "Retention minimum is unset; no retention job, legal-hold mechanism, or purge procedure is implemented",
+    "Retention minimum and controls are approved as proposed; no retention job, legal-hold mechanism, or purge procedure is implemented",
     "Break-glass incident process is drafted but not operational",
     "DEC-002/003/005 decisions are approved as proposed but closure evidence remains pending; M1 and decision outcomes alone are insufficient for promotion",
     "Production API/pipeline wiring and real provider/MCP integration remain out of scope",

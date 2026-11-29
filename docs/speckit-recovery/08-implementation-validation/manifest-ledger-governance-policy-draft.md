@@ -34,10 +34,10 @@ as `NOLOGIN NOINHERIT` group roles. No role was created and no grant was applied
 ## Retention
 
 - Legal hold and purge approval/export/dual-control are mandatory.
-- `minimum_days` is deliberately `null` in the draft; an approved policy must set a
-  positive value after DEC/legal review.
+- `minimum_days` is approved as proposed at `2555` by `drelope / project owner` on
+  2026-11-29T08:18:33Z; see `../06-execution-prep/retention-policy-owner-decision-2026-11-29.md`.
 - Purge is **export-then-drop**, not in-place mutation. Existing rows are evidence.
-- No retention period is claimed as approved or implemented.
+- No retention job, legal hold, or purge is implemented or authorized.
 
 ## Incident Response
 
