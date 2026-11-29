@@ -53,6 +53,7 @@
 | Post-merge CI | `gh api .../check-runs` on `main` | All checks passed on merge commit `1bbc3ee518a990cbf917b4966218c0710d880aae`; run `46192761808` | Confirms merged `main` state; no promotion or AC-wide closure inferred |
 | DEC-008 approval | `drelope / project owner`, 2026-11-28 | Exact pins plus lock-file SHA-256 approved; `pass_local_parity`; green main CI `46196055241` on `ddf3817433d3241763322849b551274d397be74f`; post-implementation CI `46200096395` and Governance Validation `46200096527` passed on merge commit `ad289fc` | Reproducibility enforcement recorded; no promotion, release, tag, cutover, or performance claim |
 | UNK-004 automated UI verification | Chromium headless shell 159.0.8154.6 / Playwright 1.65.2, 2026-11-29 | Local non-prod Streamlit at `http://127.0.0.1:8502/dashboard` on isolated DB port 55439; HTTP 200; provenance/export and historical fail-closed checks passed; screenshots/report/log recorded | Runtime UI evidence recorded; no named human sign-off and no full AC-P0-08 closure inferred |
+| UNK-004 evidence post-merge CI | `main` merge commit `f823fa4032f32faa9e371c510102285f0f345c29` | Full CI `https://github.com/drelope/equity_screener/actions/runs/46222021853` and Governance Validation `https://github.com/drelope/equity_screener/actions/runs/46222021839`; all eight checks passed | CI evidence recorded for the evidence merge; no broader AC-P0 closure, promotion, release, tag, or cutover inferred |
 
 ## Owner-supplied inputs (recorded)
 
