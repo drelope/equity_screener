@@ -1,7 +1,7 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-29T06:50:17Z",
+  "generated_at_utc": "2026-11-29T07:12:28Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
@@ -12,7 +12,8 @@
     "remaining EX/DEC/UNK closure evidence pending except UNK-004 sign-off/decision",
     "no owner/DBA sign-off for shared deployment",
     "isolated offline provider adapters are not live API/provider integration evidence",
-    "MCP server integration is not implemented"
+    "MCP server integration is not implemented",
+    "V0110/V0111 promotion approval package is prepared but pending named sign-offs"
   ],
   "artifacts": [
     {
@@ -28,7 +29,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "6101526c8319aeaefb4682ef2d1b1afc07ee99395649c0d00c403ac0569ecc77",
+      "sha256": "ea8f90b94e2091d3fc5b8b426a24d18fb80d6224d400c6734fb46bbceea349db",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -548,7 +549,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "a026ab193c443e723292ddabf4bcfcc0e1e4fd184778b3c614eb567f8c6cbead",
+      "sha256": "e549dad98b43e32b97e6f4aa12a0b92261f4e2850ca7de3785dfacfbea91d913",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -722,6 +723,26 @@
       "kind": "code_scaffolding",
       "claim_scope": "local_test_result",
       "purpose": "Isolated offline provider adapter API/CLI/tool run-keyed output evidence",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "v0110-v0111-promotion-package-json",
+      "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.json",
+      "sha256": "6738466d61649bde778e26e7d6b7494713ec7076a313744bec1e535631ccbfb3",
+      "kind": "promotion_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Machine-readable V0110/V0111 promotion approval package draft",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "v0110-v0111-promotion-package-md",
+      "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.md",
+      "sha256": "3089979cdd0cbe20afe29c0787c79ba393c0201e19c1269b3babdca884171f20",
+      "kind": "promotion_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Human-readable V0110/V0111 promotion approval package draft",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     }

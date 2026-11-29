@@ -1,0 +1,100 @@
+# V0110/V0111 Promotion Approval Package (Draft)
+
+| Field | Value |
+|---|---|
+| Package ID | `V0110-V0111-PROMOTION-PACKAGE-2026-11-29` |
+| Status | **prepared_not_approved** |
+| Generated | 2026-11-29T07:12:28Z |
+| Promotion claim | **No** |
+| Promotion grade | **No** |
+| Migration application | **not_applied** |
+| Machine-readable package | `v0110-v0111-promotion-approval-package-draft-2026-11-29.json` |
+
+This package prepares evidence and approval material for the V0110/V0111 promotion change. It does not approve, apply, copy to `sql/migrations/`, or make the candidates promotion-ready.
+
+## Candidate Identification
+
+| Version | Candidate | SHA-256 | Rollback | Rollback SHA-256 | Status |
+|---|---|---|---|---|---|
+| V0110 | `sql-candidates/V0110_rm04_run_manifest_ledger.sql` | `4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a` | `sql-candidates/rollback/V0110_rollback.sql` | `89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935` | candidate_not_applied |
+| V0111 | `sql-candidates/V0111_rm04_manifest_immutability.sql` | `9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51` | `sql-candidates/rollback/V0111_rollback.sql` | `c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d` | candidate_not_applied |
+
+V0110 creates `audit.run_manifests` and `audit.run_outputs`. V0111 depends on V0110 and creates append-only triggers that reject direct `UPDATE`/`DELETE` with SQLSTATE `23000`. V0110 rollback is destructive and requires manual `public.schema_migrations` cleanup; V0111 rollback drops only its trigger/function.
+
+## Gate Status
+
+| Gate | Status | Evidence or gap |
+|---|---|---|
+| M1 | Approved | `drelope`, 2026-11-27, SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa` |
+| DEC-002 | Pending | Frozen holdout ownership/storage/access/evaluation approval not recorded |
+| DEC-003 | Pending | Acceptance-policy versioning authority and change-control approval not recorded |
+| DEC-005 | Pending | ML promotion gate ownership and evidence-package approval not recorded |
+| Role/grant policy | Draft, not approved | `manifest-ledger-governance-policy-template.json` remains `draft_not_approved` |
+| Retention policy | Unset | `retention.minimum_days` is `null`; no purge job is authorized |
+| Incident response | Draft, not implemented | Break-glass runbook drafted; no incident log or operational procedure implemented |
+| Candidate isolation | Pass | `check_migration_candidates.py` reports candidates consistent and NOT approved/applied |
+
+## Proposed Role/Grant Boundary
+
+| Role | Proposed grants | Forbidden |
+|---|---|---|
+| `manifest_writer` | `INSERT` on both ledger tables; `USAGE` on `audit.run_outputs_output_id_seq` | `UPDATE`, `DELETE`, `TRUNCATE` |
+| `manifest_reader` | `SELECT` on both ledger tables | `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE` |
+| `ledger_auditor` | `SELECT` on both ledger tables and `public.schema_migrations` | `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE` |
+| `dba_admin` | Owner operations, including controlled trigger disable | routine `UPDATE`/`DELETE` grants |
+| `PUBLIC` | None | All privileges |
+
+Deployment role names and owners are unmapped. No role/grant SQL candidate is approved; V0112/V0113 remain speculative.
+
+## Retention and Incident Controls
+
+- Retention minimum remains unset. Legal hold, export-before-purge, approval, and dual control are mandatory controls in the draft.
+- Purge mode is `approved_export_then_drop`. No retention job or purge execution is authorized.
+- Preferred remediation is an appended correction/incident record.
+- Break-glass deletion requires incident ticket, dual control, export before mutation, trigger re-enable, post-incident review, and retained evidence.
+- Break-glass role must be `dba_admin`, never an application writer or reader.
+- No incident log table or operational runbook is implemented.
+
+## Migration Checklist
+
+1. Confirm M1 and DEC-002/003/005 approval records are named, dated, and linked before any promotion request.
+2. Re-run `python3 scripts/check_migration_candidates.py` and verify candidate hashes match this package.
+3. Re-run `python3 scripts/check_manifest_ledger_policy.py --require-approved` only after policy approval; current expected result is exit 1.
+4. Rehearse V0110 then V0111 apply, verify object creation, and rollback on a disposable database with no shared/production writes.
+5. Verify rollback paths and hashes before promotion; V0110 rollback is destructive and requires manual ledger cleanup.
+6. Record deployment role-to-policy-role mapping and approve role/grant SQL before any grants candidate is promoted.
+7. Set and approve `retention.minimum_days`, legal-hold procedure, and export-then-drop purge procedure.
+8. Approve the incident runbook with dual-control break-glass and retained evidence.
+9. Obtain all named sign-offs below.
+10. Only after all gates pass, copy candidates into `sql/migrations/` under a separately authorized promotion change. This package does not do so.
+11. After promotion, verify migration ledger rows, trigger behavior, role boundaries, and read-only integrity checks.
+12. Do not claim AC-P0-07/AC-P0-08 closure without final named AC review.
+
+## Residual Risk Register
+
+| Risk | Boundary |
+|---|---|
+| Superusers can disable V0111 triggers | Role and incident controls are not implemented |
+| No approved deployment role mapping or role/grant SQL candidate | V0112/V0113 remain speculative |
+| Retention minimum unset | No retention job, legal-hold mechanism, or purge procedure implemented |
+| Break-glass process drafted only | No incident log or operational runbook implemented |
+| DEC-002/003/005 pending | M1 approval alone is insufficient for promotion |
+| Production integration out of scope | Real provider/MCP and production API/pipeline wiring remain separate gates |
+| V0110 rollback destructive | Requires manual `schema_migrations` cleanup and evidence retention |
+
+## Named Sign-off Requests
+
+| Role | Name | Date | Decision | Scope |
+|---|---|---|---|---|
+| DBA | Pending | Pending | Pending | Object ownership, grants rehearsal, rollback safety, trigger bypass control |
+| Platform/DevOps | Pending | Pending | Pending | Migration sequencing, deployment window, monitoring, backup/restore readiness |
+| Security | Pending | Pending | Pending | Role separation, PUBLIC privileges, break-glass control, audit evidence |
+| Governance/Quant | Pending | Pending | Pending | DEC-002/003/005 closure, retention period, legal hold, promotion evidence boundary |
+
+## Non-Claims
+
+- This package is prepared only; it is not approval, enforcement, or promotion readiness.
+- No candidate migration was copied to `sql/migrations/` or applied to any shared/production database.
+- No role, grant, retention job, legal hold, or incident log was created.
+- No DEC-002/003/005 decision was fabricated.
+- No AC-P0-07 or AC-P0-08 closure, release, tag, cutover, or performance claim is made.

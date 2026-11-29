@@ -1,0 +1,226 @@
+{
+  "schema": "promotion_approval_package_draft/v1",
+  "id": "V0110-V0111-PROMOTION-PACKAGE-2026-11-29",
+  "status": "prepared_not_approved",
+  "generated_at_utc": "2026-11-29T07:12:28Z",
+  "promotion_claim": false,
+  "promotion_grade": false,
+  "migration_application": "not_applied",
+  "candidates": [
+    {
+      "version": "V0110",
+      "path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0110_rm04_run_manifest_ledger.sql",
+      "sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+      "rollback_path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0110_rollback.sql",
+      "rollback_sha256": "89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935",
+      "approval_gates": [
+        "M1",
+        "DEC-002",
+        "DEC-003",
+        "DEC-005"
+      ],
+      "effect": "Creates audit.run_manifests, audit.run_outputs, and indexes",
+      "rollback_warning": "Destructive; drops both tables and requires manual schema_migrations cleanup",
+      "promotion_status": "candidate_not_applied"
+    },
+    {
+      "version": "V0111",
+      "path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0111_rm04_manifest_immutability.sql",
+      "sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51",
+      "rollback_path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0111_rollback.sql",
+      "rollback_sha256": "c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d",
+      "depends_on": [
+        "V0110"
+      ],
+      "approval_gates": [
+        "M1",
+        "DEC-002",
+        "DEC-003",
+        "DEC-005"
+      ],
+      "effect": "Creates append-only function and triggers; rejects UPDATE/DELETE with SQLSTATE 23000",
+      "rollback_warning": "Drops V0111 triggers and function only; V0110 tables and rows remain",
+      "promotion_status": "candidate_not_applied"
+    }
+  ],
+  "gate_status": [
+    {
+      "gate": "M1",
+      "status": "approved",
+      "evidence": "drelope approved 2026-11-27 for e6c3bd234afb484fdeb1b66f79060c4f320c5baa"
+    },
+    {
+      "gate": "DEC-002",
+      "status": "pending",
+      "evidence": "Frozen holdout ownership/storage/access/evaluation approval not recorded"
+    },
+    {
+      "gate": "DEC-003",
+      "status": "pending",
+      "evidence": "Acceptance-policy versioning authority and change-control approval not recorded"
+    },
+    {
+      "gate": "DEC-005",
+      "status": "pending",
+      "evidence": "ML promotion gate ownership and evidence package approval not recorded"
+    },
+    {
+      "gate": "role_grant_policy",
+      "status": "draft_not_approved",
+      "evidence": "manifest-ledger-governance-policy-template.json remains draft_not_approved"
+    },
+    {
+      "gate": "retention_policy",
+      "status": "unset",
+      "evidence": "retention.minimum_days remains null; no purge job is authorized"
+    },
+    {
+      "gate": "incident_response",
+      "status": "draft_not_implemented",
+      "evidence": "Break-glass runbook is drafted; no incident log table or operational procedure is implemented"
+    },
+    {
+      "gate": "candidate_isolation",
+      "status": "pass",
+      "evidence": "V0110/V0111 remain outside sql/migrations; check_migration_candidates.py reports NOT approved/applied"
+    }
+  ],
+  "roles_grants": {
+    "status": "proposed_not_applied",
+    "public_privileges": [],
+    "roles": {
+      "manifest_writer": {
+        "grants": [
+          "INSERT on audit.run_manifests",
+          "INSERT on audit.run_outputs",
+          "USAGE on audit.run_outputs_output_id_seq"
+        ],
+        "forbidden": [
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE"
+        ]
+      },
+      "manifest_reader": {
+        "grants": [
+          "SELECT on audit.run_manifests",
+          "SELECT on audit.run_outputs"
+        ],
+        "forbidden": [
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE"
+        ]
+      },
+      "ledger_auditor": {
+        "grants": [
+          "SELECT on audit.run_manifests",
+          "SELECT on audit.run_outputs",
+          "SELECT on public.schema_migrations"
+        ],
+        "forbidden": [
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE"
+        ]
+      },
+      "dba_admin": {
+        "grants": [],
+        "owner_operations": [
+          "ALTER",
+          "DROP",
+          "DISABLE_TRIGGER",
+          "REASSIGN_OWNER"
+        ],
+        "forbidden": [
+          "routine UPDATE",
+          "routine DELETE"
+        ]
+      }
+    }
+  },
+  "retention": {
+    "status": "not_approved",
+    "minimum_days": null,
+    "legal_hold": true,
+    "purge_requires_approval": true,
+    "purge_requires_export": true,
+    "purge_requires_dual_control": true,
+    "purge_mode": "approved_export_then_drop",
+    "retention_job_authorized": false
+  },
+  "incident_response": {
+    "status": "draft_not_implemented",
+    "preferred_remediation": "appended_correction_or_incident_record",
+    "break_glass_role": "dba_admin",
+    "requires_incident_ticket": true,
+    "requires_dual_control": true,
+    "requires_export_before_mutation": true,
+    "requires_trigger_reenable": true,
+    "requires_post_incident_review": true,
+    "requires_retained_evidence": true,
+    "incident_log_table_approved": false
+  },
+  "migration_checklist": [
+    "Confirm M1 and DEC-002/003/005 approval records are named, dated, and linked before any promotion request",
+    "Re-run check_migration_candidates.py and verify candidate hashes match this package",
+    "Re-run check_manifest_ledger_policy.py --require-approved only after policy approval; current expected result is exit 1",
+    "Rehearse V0110 then V0111 apply, verify object creation, and rollback on a disposable database with no shared/production writes",
+    "Verify rollback paths and hashes before promotion; V0110 rollback is destructive and requires manual ledger cleanup",
+    "Record deployment role-to-policy-role mapping and approve role/grant SQL before any grants candidate is promoted",
+    "Set and approve retention.minimum_days, legal-hold procedure, and export-then-drop purge procedure",
+    "Approve incident runbook with dual-control break-glass and retained evidence",
+    "Obtain named DBA/Platform/Security/Governance sign-off in the sign-off table",
+    "Only after all gates pass, copy candidates into sql/migrations under a separately authorized promotion change; this package does not do so",
+    "After promotion, verify migration ledger rows, trigger behavior, role boundaries, and read-only integrity checks",
+    "Do not claim AC-P0-07/AC-P0-08 closure without final named AC review"
+  ],
+  "required_signoffs": [
+    {
+      "role": "DBA",
+      "name": null,
+      "date": null,
+      "decision": "pending",
+      "scope": "Object ownership, grants rehearsal, rollback safety, trigger bypass control"
+    },
+    {
+      "role": "Platform/DevOps",
+      "name": null,
+      "date": null,
+      "decision": "pending",
+      "scope": "Migration sequencing, deployment window, monitoring, backup/restore readiness"
+    },
+    {
+      "role": "Security",
+      "name": null,
+      "date": null,
+      "decision": "pending",
+      "scope": "Role separation, PUBLIC privileges, break-glass control, audit evidence"
+    },
+    {
+      "role": "Governance/Quant",
+      "name": null,
+      "date": null,
+      "decision": "pending",
+      "scope": "DEC-002/003/005 closure, retention period, legal hold, promotion evidence boundary"
+    }
+  ],
+  "residual_risks": [
+    "Superusers can disable V0111 triggers; role and incident controls are not implemented",
+    "No approved deployment role mapping or role/grant SQL candidate exists; V0112/V0113 remain speculative",
+    "Retention minimum is unset; no retention job, legal-hold mechanism, or purge procedure is implemented",
+    "Break-glass incident process is drafted but not operational",
+    "DEC-002/003/005 remain pending; M1 approval alone is insufficient for promotion",
+    "Production API/pipeline wiring and real provider/MCP integration remain out of scope",
+    "V0110 rollback is destructive and requires manual schema_migrations cleanup"
+  ],
+  "non_claims": [
+    "This package is prepared only; it is not approval, enforcement, or promotion readiness",
+    "No candidate migration was copied to sql/migrations or applied to any shared/production database",
+    "No role, grant, retention job, legal hold, or incident log was created",
+    "No DEC-002/003/005 decision was fabricated",
+    "No AC-P0-07 or AC-P0-08 closure, release, tag, cutover, or performance claim is made"
+  ]
+}
