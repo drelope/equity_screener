@@ -2,7 +2,7 @@
   "schema": "promotion_approval_package_draft/v1",
   "id": "V0110-V0111-PROMOTION-PACKAGE-2026-11-29",
   "status": "prepared_not_approved",
-  "generated_at_utc": "2026-11-29T08:18:33Z",
+  "generated_at_utc": "2026-11-29T08:38:24Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "migration_application": "not_applied",
@@ -76,8 +76,8 @@
     },
     {
       "gate": "incident_response",
-      "status": "draft_not_implemented",
-      "evidence": "Break-glass runbook is drafted; no incident log table or operational procedure is implemented"
+      "status": "approved_as_proposed_not_implemented",
+      "evidence": "drelope / project owner approved the break-glass runbook and V0113 governance-event candidate as proposed on 2026-11-29T08:38:24Z; no incident log table or operational procedure is implemented or applied"
     },
     {
       "gate": "candidate_isolation",
@@ -167,7 +167,7 @@
     }
   },
   "incident_response": {
-    "status": "draft_not_implemented",
+    "status": "approved_as_proposed_not_implemented",
     "preferred_remediation": "appended_correction_or_incident_record",
     "break_glass_role": "dba_admin",
     "requires_incident_ticket": true,
@@ -176,7 +176,15 @@
     "requires_trigger_reenable": true,
     "requires_post_incident_review": true,
     "requires_retained_evidence": true,
-    "incident_log_table_approved": false
+    "incident_log_table_approved": true,
+    "incident_log_candidate": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0113_rm04_ledger_governance_events.sql",
+    "incident_log_candidate_status": "approved_as_proposed_not_applied",
+    "runbook": "docs/speckit-recovery/08-implementation-validation/incident-response-runbook-draft-2026-11-29.md",
+    "approval": {
+      "approver": "drelope / project owner",
+      "decision_date": "2026-11-29T08:38:24Z",
+      "evidence": "06-execution-prep/incident-response-owner-decision-2026-11-29.md"
+    }
   },
   "migration_checklist": [
     "Confirm M1 and DEC-002/003/005 decision records are named, dated, and linked; confirm DEC-002/003/005 closure evidence is complete before any promotion request",
@@ -186,7 +194,7 @@
     "Verify rollback paths and hashes before promotion; V0110 rollback is destructive and requires manual ledger cleanup",
     "Confirm the approved direct role mapping and V0112 candidate remain not applied before any promotion request",
     "Confirm the approved retention minimum, legal-hold decision, and export-then-drop purge controls remain unimplemented before any promotion request",
-    "Approve incident runbook with dual-control break-glass and retained evidence",
+    "Confirm the approved incident runbook and V0113 candidate remain not implemented/applied before any promotion request",
     "Obtain named DBA/Platform/Security/Governance sign-off in the sign-off table",
     "Only after all gates pass, copy candidates into sql/migrations under a separately authorized promotion change; this package does not do so",
     "After promotion, verify migration ledger rows, trigger behavior, role boundaries, and read-only integrity checks",
@@ -224,9 +232,9 @@
   ],
   "residual_risks": [
     "Superusers can disable V0111 triggers; role and incident controls are not implemented",
-    "Direct role mapping and V0112 role/grant candidate are approved as proposed but not applied; V0113 remains a prepared governance-events candidate",
+    "Direct role mapping, V0112 role/grant candidate, and V0113 governance-events candidate are approved as proposed but not applied",
     "Retention minimum and controls are approved as proposed; no retention job, legal-hold mechanism, or purge procedure is implemented",
-    "Break-glass incident process is drafted but not operational",
+    "Break-glass incident runbook and V0113 candidate are approved as proposed but no incident log or operational response is implemented",
     "DEC-002/003/005 decisions are approved as proposed but closure evidence remains pending; M1 and decision outcomes alone are insufficient for promotion",
     "Production API/pipeline wiring and real provider/MCP integration remain out of scope",
     "V0110 rollback is destructive and requires manual schema_migrations cleanup"
