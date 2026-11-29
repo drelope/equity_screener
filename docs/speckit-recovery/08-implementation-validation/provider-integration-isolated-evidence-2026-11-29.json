@@ -103,6 +103,20 @@
     "checks_succeeded": 8,
     "all_success": true
   },
+  "owner_decision": {
+    "id": "OWN-AC-P0-08-INTEGRATION-BOUNDARY",
+    "approver": "drelope / project owner",
+    "decided_at_utc": "2026-11-29T06:50:17Z",
+    "decision": "Approve offline scaffolding plus non-prod read-only tests as the AC-P0-08 integration boundary; live provider and MCP adapters remain out of scope",
+    "scope": "Offline provider fixtures, guarded API/pipeline/tool scaffolding, temporary output roots, and non-prod read-only verification",
+    "out_of_scope": [
+      "live provider credentials and network calls",
+      "real MCP server or MCP transport",
+      "production API/pipeline writes",
+      "V0110/V0111 promotion",
+      "AC-P0-08 closure"
+    ]
+  },
   "non_claims": [
     "This evidence does not close AC-P0-08.",
     "This evidence does not convert offline fixtures into live provider integrations.",
