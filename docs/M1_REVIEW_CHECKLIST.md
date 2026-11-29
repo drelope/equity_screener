@@ -65,7 +65,7 @@ This artifact records the owner-supplied M1 review evidence. Release, tag, migra
 
 - [x] Survivor-vs-PIT delta remains non-decision-grade pending RM-01
 - [x] Adjustment/basis caveats remain required
-- [x] Reports Center as-of and provenance evidence remains static until UNK-004
+- [x] Reports Center as-of and provenance now has automated browser evidence for UNK-004; named human review remains pending
 - [x] Promotion benchmark/cost evidence remains incomplete
 - [x] No new bias finding changes M1 CI PASS or approval evidence
 

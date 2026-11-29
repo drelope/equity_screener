@@ -29,3 +29,8 @@ DEC-008 approval record (reproducibility enforcement only)
 - Post-implementation CI: merge commit `ad289fc` passed all checks in full CI run `https://github.com/drelope/equity_screener/actions/runs/46200096395` and Governance Validation run `https://github.com/drelope/equity_screener/actions/runs/46200096527` on 2026-11-28.
 - Owner-amended lock CI: merge commit `fe48eff` passed all eight checks in full CI run `https://github.com/drelope/equity_screener/actions/runs/46211888276` and Governance Validation run `https://github.com/drelope/equity_screener/actions/runs/46211888411` on 2026-11-29; native `linux/amd64` and Buildx/QEMU `linux/arm64` container builds produced matching non-empty OpenBB SDK metadata, completing AC-P0-09 reproducibility evidence without a promotion claim.
 - Boundary: no promotion, release, tag, migration promotion, cutover, or performance claim.
+
+UNK-004 runtime evidence record (automated browser only)
+- Automated headless AppTest and Chromium/Playwright verification passed on 2026-11-29 against isolated non-production DB port 55439; evidence: `docs/speckit-recovery/08-implementation-validation/unk004-ui-runtime-verification-2026-11-29.json` plus screenshots, downloaded report, raw browser observations, and headless probe log.
+- Scope: latest-context provenance, exported report metadata, and historical fail-closed UI behavior. No shared/production DB writes were attempted.
+- Boundary: named human UNK-004 sign-off, contract approval, DB/API tests, full AC-P0-08 closure, and promotion remain pending.

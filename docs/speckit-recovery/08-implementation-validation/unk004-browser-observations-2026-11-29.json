@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8502/dashboard",
+  "observations": {
+    "title": "Dividend Equity CRISP-DM",
+    "dashboard_heading": 2,
+    "reports_center_tab": 1,
+    "report_as_of_label": 1,
+    "body_contains_resolved": true,
+    "body_contains_generated": true,
+    "body_contains_provenance": true,
+    "body_contains_caveat": true,
+    "body_contains_formed": false,
+    "body_contains_latest_context": false,
+    "body_contains_no_analyst_approval": true,
+    "report_select": 1,
+    "persist_checkbox": 1,
+    "as_of_options": [
+      "Latest available",
+      "2026-11-01",
+      "2026-10-01"
+    ],
+    "historical_selected": "2026-10-01",
+    "historical_warning": true,
+    "historical_no_substitute": true,
+    "historical_report_absent": true,
+    "download_filename": "morning-note-2026-11-01-20261129T032243+0000.md",
+    "download_has_resolved": true,
+    "download_has_generated": true,
+    "download_has_run_ref": true,
+    "download_has_caveat": true,
+    "download_has_no_analyst_approval": false
+  },
+  "errors": [
+    "console:error:Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console:error:Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "http_status": 200
+}

@@ -37,7 +37,7 @@ M1 recorded the following time-bounded dispositions on 2026-11-18. Closure evide
 | UNK-001 | Raw close basis: are stored `raw.market_data.close` values split-adjusted/unadjusted consistently (`adjusted_close` 100% NULL)? | Sampled security/date audit vs provider events; document canonical basis | `FA-U01`, `FR-ADJ-01`, `PA-P01/02`, `RK-05`, `TSK-021` | Data Engineering/Quant | 2026-12-15 | Assigned; canonical close-basis decision due 2026-12-15 |
 | UNK-002 | Dividend amount basis: are Yahoo/OpenBB/FMP amounts split-adjusted per event/security as assumed? | Reconcile sample events against raw provider evidence and split factors | `FA-U03`, `FR-DIV-08`, `PA-D14`, `RK-05/10`, `TSK-019/021` | Data Engineering | 2026-12-15 | Assigned; canonical dividend amount-basis decision due 2026-12-15 |
 | UNK-003 | Survivorship magnitude (survivor-vs-PIT delta) | Build or simulate PIT membership slice and compare universe/returns/performance | `BI-01`, `FR-UNI-01`, `RK-01`, `TSK-016` | Quant/Data Lead | 2026-12-31 | Assigned; survivor-vs-PIT comparison due 2026-12-31 |
-| UNK-004 | Reports Center as-of labeling behavior in UI | Read/verify report rendering and parameterization; add acceptance test if needed | `BI-37`, `FR-REP-02`, `RK-09`, `TSK-011/024` | App/UI Lead | 2026-12-15 | Assigned; UI/runtime as-of confirmation due 2026-12-15 |
+| UNK-004 | Reports Center as-of labeling behavior in UI | Read/verify report rendering and parameterization; add acceptance test if needed | `BI-37`, `FR-REP-02`, `RK-09`, `TSK-011/024` | App/UI Lead | 2026-12-15 | Automated browser runtime evidence recorded 2026-11-29; named human sign-off and contract approval remain due |
 | UNK-005 | Duplicate-key dividend batch behavior (raise vs silent keep) | Safe isolated test/inspection of loader + DB constraint behavior; document contract | `DA-21`, `FR-DIV-01`, `RK-10`, `TSK-019` | Data Engineering | 2026-12-15 | Assigned; batch/key/date contract approval and isolated validation due 2026-12-15 |
 | UNK-006 | Migration ledger discrepancy (104 migration files vs applied max 106) | Reconcile `sql/migrations/`, ledger/history, and deployed state; document authoritative source | `PE-23`, `CM-03`, `RK-12`, `TSK-007` | Data/Platform Lead | M2 | Resolved (repo+DB read-only evidence, 2026-11-15); V0045 gap undocumented |
 | UNK-007 | External scheduler/object-store/backup/restore and provider audit-log state | Inventory external systems, retention, access controls, and recovery evidence | `RK-13`, `NFR-REPRO-04` (scope limit), `TSK-004` | Platform/SRE + Data Governance | 2026-12-31 | Assigned; external systems/recovery evidence due 2026-12-31 |
@@ -46,6 +46,7 @@ M1 recorded the following time-bounded dispositions on 2026-11-18. Closure evide
 | Date | IDs | Outcome | Evidence |
 |---|---|---|---|
 | 2026-11-15 | UNK-004, UNK-005, UNK-006 | UNK-006 resolved (repo+DB ledger reconcile: 104 files + baseline V0001 = 105 rows, missing 45); UNK-004/005 repo-evidence gathered, runtime/UI/write-test confirmation pending | `repo-validations-2026-11-15.md` |
+| 2026-11-29 | UNK-004 | Automated headless AppTest and Chromium/Playwright browser verification passed for resolved/generated provenance, downloaded report metadata, and historical fail-closed behavior; no shared/production DB writes; named human sign-off and contract approval remain due | `08-implementation-validation/unk004-ui-runtime-verification-2026-11-29.json`, `unk004-ui-verification-checklist.md` |
 | 2026-11-15 | UNK-001, UNK-002 | Partial DB evidence gathered: `adjusted_close` 0/9,823,774 with split-adjacent sample; provider/feed amount vs adjusted_amount semantics vary (yfinance adjusted NULL, fmp mixed, SEC_XBRL adjusted NULL). Canonical bases unresolved | `repo-validations-2026-11-15.md` |
 
 ## 4. Validation log (continued)
@@ -57,7 +58,7 @@ M1 recorded the following time-bounded dispositions on 2026-11-18. Closure evide
 | Area | Items due 2026-12-15 | Required evidence/output | Current state | Authority required | Promotion claim |
 |---|---|---|---|---|---|
 | DEC | DEC-002, DEC-003, DEC-004, DEC-007 remain due; DEC-008 approved | Named decisions with authority/date, approved protocol/policy artifacts, and evidence references | M1 approved and merged; DEC-008 approved on 2026-11-28 with CI evidence; other decisions remain separate | Named owners listed in section 1 | None; promotion remains blocked |
-| UNK | UNK-001, UNK-002, UNK-004, UNK-005 | Canonical basis decisions, runtime UI as-of confirmation, approved batch/key/date contract, and isolated validation evidence | Prepared templates and partial evidence exist; closure evidence remains due | Named owners listed in section 2 | None; promotion remains blocked |
+| UNK | UNK-001, UNK-002, UNK-004, UNK-005 | Canonical basis decisions, named UNK-004 human sign-off/contract approval, approved batch/key/date contract, and isolated validation evidence | Automated runtime UI evidence exists for UNK-004; other prepared templates and partial evidence remain; closure evidence still due | Named owners listed in section 2 | None; promotion remains blocked |
 | EX | EX-001..EX-005 | Closure evidence or explicit renewal at 2026-12-31 review | Time-bounded with compensating controls; no exception is closed | Governance/functional owners | None; promotion remains blocked |
 | Out of scope for 2026-12-15 | DEC-001, DEC-006, UNK-003, UNK-007 | Evidence due 2026-12-31 or after RM-01 readiness | Assigned or proposed; not due at this intake | Named owners listed above | None; promotion remains blocked |
 
@@ -65,7 +66,7 @@ M1 recorded the following time-bounded dispositions on 2026-11-18. Closure evide
 | Priority | Check | Output | Traceability |
 |---|---|---|---|
 | P0 | Document historical rationale for V0045 numbering gap (if needed) | Governance note (optional) | `TSK-007`, `PE-23` |
-| P0 | Review/approve Reports Center as-of/fetch-time storage and historical selection contract; confirm UI/runtime behavior | Approved contract + UI/runtime confirmation for UNK-004 | `BI-37`, `FR-REP-02`, `TSK-024` |
+| P0 | Review/approve Reports Center as-of/fetch-time storage and historical selection contract; review automated UI/runtime evidence and record named sign-off | Approved contract + named human review of recorded runtime evidence for UNK-004 | `BI-37`, `FR-REP-02`, `TSK-024` |
 | P0 | Approve dividend batch/key/date-integrity contract and run safe isolated duplicate-key verification | Approved contract + controlled test/design note for UNK-005/DA-21 | `DA-21`, `FR-DIV-01`, `TSK-019` |
 | P1 | Sample adjustment/basis evidence for representative securities/events | Analysis note/update to UNK-001/002 | `FA-U01/U03`, `TSK-021` |
 | P1 | Complete provider/secret inventory templates with owners, evidence and decisions | Stakeholder/legal/owner completion of drafted templates | `DEC-001`, `TSK-004/005` |

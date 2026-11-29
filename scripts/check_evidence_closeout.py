@@ -44,6 +44,7 @@ ALLOWED_KINDS = {
     "code_scaffolding",
     "code_scaffolding",
     "ci_gate",
+    "ui_runtime_evidence",
 }
 ALLOWED_CLAIM_SCOPES = {
     "workspace_status",
@@ -56,6 +57,7 @@ ALLOWED_CLAIM_SCOPES = {
     "local_test_result",
     "draft_scaffolding",
     "ci_gate",
+    "runtime_observation",
 }
 REQUIRED_KINDS = {
     "status_snapshot",

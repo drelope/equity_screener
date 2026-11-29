@@ -1,11 +1,11 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-29T02:29:31Z",
+  "generated_at_utc": "2026-11-29T03:23:25Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
-    "remaining EX/DEC/UNK approvals pending",
+    "remaining EX/DEC/UNK approvals pending, including named UNK-004 human sign-off",
     "candidate migrations not promoted to sql/migrations",
     "holdout/cost/benchmark/promotion evidence incomplete",
     "remaining EX/DEC/UNK closure evidence pending",
@@ -15,7 +15,7 @@
     {
       "id": "status",
       "path": "docs/speckit-recovery/08-implementation-validation/STATUS-2026-11-16.md",
-      "sha256": "2f039d314ec3f203420b140586827e6dc0bb8dbaed15e7c17337efea401c36eb",
+      "sha256": "cf6c910e0ee2f63a1b29f37918c5e23dd7e509d771ee5783465d4876c61928ea",
       "kind": "status_snapshot",
       "claim_scope": "workspace_status",
       "purpose": "Current workspace execution status and non-claims",
@@ -25,7 +25,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "5dd08060917e2263a127aea7521cc05ee5041d6a201734cdfb8f54b032e560a3",
+      "sha256": "1a0cfbbf930a8718addc130e3e38c57fdab8a99f3b4d137ef53ad41b02fb6335",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -35,7 +35,7 @@
     {
       "id": "rtm",
       "path": "docs/speckit-recovery/08-implementation-validation/rtm-update-draft.md",
-      "sha256": "f2331e1227bf42d9075c9018086d5e110908f41e3ce580df67c7a536b19a3c43",
+      "sha256": "090a72cb751dda01d0333d2b6c1dfc40035157fcd43ae8746aecbdb408aab42c",
       "kind": "rtm",
       "claim_scope": "execution_record",
       "purpose": "Requirement-to-evidence trace draft",
@@ -158,7 +158,7 @@
       "sha256": "bd9639b163eb1a5875e6e2e6d38d3fc36d24e502e2be9f49b6832dc34087355b",
       "kind": "candidate_rehearsal",
       "claim_scope": "isolated_rehearsal",
-      "purpose": "V0107\u2013V0110 apply/verify/rollback evidence",
+      "purpose": "V0107–V0110 apply/verify/rollback evidence",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     },
@@ -228,7 +228,7 @@
       "sha256": "fc8bcf4ee9a9d4ae026b2046c3a7bfcaf8c5b11410115d7599483e495a919554",
       "kind": "candidate_rehearsal",
       "claim_scope": "isolated_rehearsal",
-      "purpose": "Full V0107\u2013V0113 apply/rollback evidence",
+      "purpose": "Full V0107–V0113 apply/rollback evidence",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     },
@@ -305,7 +305,7 @@
     {
       "id": "evidence-gate",
       "path": "scripts/check_evidence_closeout.py",
-      "sha256": "f77fb61f8b01a1364a3b08f1f04821544a778412564f4b33252480b9b940c1f9",
+      "sha256": "6ae0e12193904077d27694460aca876f1228b8d32315087f9da240d42171a583",
       "kind": "ci_gate",
       "claim_scope": "ci_gate",
       "purpose": "Non-promotion evidence closeout checker",
@@ -515,7 +515,7 @@
     {
       "id": "us5-verification",
       "path": "docs/speckit-recovery/08-implementation-validation/us5-verification-2026-11-18.md",
-      "sha256": "30a6bffa46a6471ae8b86f47f78f3c89b3800b7e307f53459b457c815f347a41",
+      "sha256": "3adf76ea92bc32415f14e80fc8dffcbdcf5cd2f96c4251286c7eee10086f5aa7",
       "kind": "migration_plan",
       "claim_scope": "workspace_status",
       "purpose": "US5 report provenance verification",
@@ -525,10 +525,10 @@
     {
       "id": "unk004-checklist",
       "path": "docs/speckit-recovery/06-execution-prep/unk004-ui-verification-checklist.md",
-      "sha256": "a51c98f158121c24d2034c6f1eaa349f697d2988baeff3e54608309cd576001f",
+      "sha256": "e8c3fbf9dfc1b4feabc7caf5e03efb0f0c84a3a52230d4620faef230dd872dd8",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
-      "purpose": "UNK-004 UI verification checklist with static evidence",
+      "purpose": "UNK-004 UI verification checklist with static and automated browser evidence",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     },
@@ -545,7 +545,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "703703cc9cb4c49c83c957698bc5ca8d73884adf0b636d0a507ab45b454009a2",
+      "sha256": "9c48a51806059357ea45b74442acec62af0fee1f43dc91dedc2f920b320b5b21",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -575,7 +575,7 @@
     {
       "id": "governance-draft",
       "path": "GOVERNANCE.md",
-      "sha256": "169c2311463e0bdf6f34a6e9b4bd7f6dfbde4b3a2b2776b9f8b33b3dbf1b9862",
+      "sha256": "7fb147b33b1388aa5b779f36ddcd465325d41f052d70b857320e79d360fa2dfb",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft governance structure with owner placeholders",
@@ -585,7 +585,7 @@
     {
       "id": "m1-review-checklist",
       "path": "docs/M1_REVIEW_CHECKLIST.md",
-      "sha256": "bfdbf3a6f3d525135650281298e5bb56aa7b690598f95cce0c4e13f0765578e2",
+      "sha256": "bf123f36f9640d0afc797755d54a110dd0cd0cd14e5a5f493b6078a28e99d0e9",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft time-separated M1 self-review checklist",
@@ -639,6 +639,66 @@
       "kind": "container_rehearsal",
       "claim_scope": "isolated_rehearsal",
       "purpose": "Owner-approved amended lock second-platform linux/arm64 container build parity proof",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "unk004-ui-runtime",
+      "path": "docs/speckit-recovery/08-implementation-validation/unk004-ui-runtime-verification-2026-11-29.json",
+      "sha256": "4bf822c4ede393822d61c6d271f2cbf0ee9ddfc3ce84dffaef644843f8e0df9c",
+      "kind": "ui_runtime_evidence",
+      "claim_scope": "runtime_observation",
+      "purpose": "Automated headless AppTest and Chromium/Playwright Reports Center runtime verification record",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "unk004-headless-probe",
+      "path": "docs/speckit-recovery/08-implementation-validation/unk004-headless-probe-2026-11-29.log",
+      "sha256": "89e900948e6a9b970b8cad698db5f7f473e2275035632502fbb9a0f33300057e",
+      "kind": "ui_runtime_evidence",
+      "claim_scope": "runtime_observation",
+      "purpose": "Headless Streamlit AppTest render log for Reports Center provenance and as-of selector",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "unk004-browser-observations",
+      "path": "docs/speckit-recovery/08-implementation-validation/unk004-browser-observations-2026-11-29.json",
+      "sha256": "0379e03658205b58b63ffb98f5366852b39035bad46e58fb41d3566f313ac490",
+      "kind": "ui_runtime_evidence",
+      "claim_scope": "runtime_observation",
+      "purpose": "Raw Chromium/Playwright observations for Reports Center latest and historical states",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "unk004-latest-screenshot",
+      "path": "docs/speckit-recovery/08-implementation-validation/unk004-reports-center-latest-2026-11-29.png",
+      "sha256": "2abde0f314d0a37cf5f82fbe37793f5cee5ef97d5bd97c9360b291df040d30e8",
+      "kind": "ui_runtime_evidence",
+      "claim_scope": "runtime_observation",
+      "purpose": "Screenshot of latest-context Reports Center provenance and caveats",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "unk004-historical-screenshot",
+      "path": "docs/speckit-recovery/08-implementation-validation/unk004-reports-center-historical-warning-2026-11-29.png",
+      "sha256": "718646a2e08ac48818d6295087a709efd621ce54d35e8bddce33908119e468a0",
+      "kind": "ui_runtime_evidence",
+      "claim_scope": "runtime_observation",
+      "purpose": "Screenshot of historical as-of fail-closed warning in Reports Center",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "unk004-download-report",
+      "path": "docs/speckit-recovery/08-implementation-validation/unk004-morning-note-2026-11-01-20261129T032243Z.md",
+      "sha256": "65c170effa28512831615829adb84485ae5435d22129e847390b742cf0d358ff",
+      "kind": "ui_runtime_evidence",
+      "claim_scope": "runtime_observation",
+      "purpose": "Downloaded morning note retaining resolved/generated/formed/latest-context/run provenance",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     }
