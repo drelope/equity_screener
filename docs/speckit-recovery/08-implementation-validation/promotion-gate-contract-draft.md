@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Date | 2026-11-16 |
-| Status | **Draft/scaffolding only** — `DEC-002/003/004/005` pending approval |
+| Status | **Draft/scaffolding only** — `DEC-002/003/005` approved as proposed on 2026-11-29T07:33:46Z with closure evidence pending; `DEC-004` pending approval |
 | Scope | `FR-EVAL-02/03/04/05`, `FR-BT-03/04/05`, `AC-P0-10`, `TSK-002/003`, `P0-TSK-007/010` |
 
 ## Objective

@@ -2,7 +2,7 @@
   "schema": "promotion_approval_package_draft/v1",
   "id": "V0110-V0111-PROMOTION-PACKAGE-2026-11-29",
   "status": "prepared_not_approved",
-  "generated_at_utc": "2026-11-29T07:12:28Z",
+  "generated_at_utc": "2026-11-29T07:33:46Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "migration_application": "not_applied",
@@ -51,18 +51,18 @@
     },
     {
       "gate": "DEC-002",
-      "status": "pending",
-      "evidence": "Frozen holdout ownership/storage/access/evaluation approval not recorded"
+      "status": "approved_as_proposed_evidence_due",
+      "evidence": "drelope / project owner approved the proposed holdout/access protocol on 2026-11-29T07:33:46Z; closure evidence remains due 2026-12-15"
     },
     {
       "gate": "DEC-003",
-      "status": "pending",
-      "evidence": "Acceptance-policy versioning authority and change-control approval not recorded"
+      "status": "approved_as_proposed_evidence_due",
+      "evidence": "drelope / project owner approved proposed acceptance-policy versioning and post-hoc invalidation on 2026-11-29T07:33:46Z; closure evidence remains due 2026-12-15"
     },
     {
       "gate": "DEC-005",
-      "status": "pending",
-      "evidence": "ML promotion gate ownership and evidence package approval not recorded"
+      "status": "approved_as_proposed_evidence_due",
+      "evidence": "drelope / project owner approved retaining rule_scoring_v1 as production default until explicit promotion on 2026-11-29T07:33:46Z; evidence package remains due"
     },
     {
       "gate": "role_grant_policy",
@@ -164,7 +164,7 @@
     "incident_log_table_approved": false
   },
   "migration_checklist": [
-    "Confirm M1 and DEC-002/003/005 approval records are named, dated, and linked before any promotion request",
+    "Confirm M1 and DEC-002/003/005 decision records are named, dated, and linked; confirm DEC-002/003/005 closure evidence is complete before any promotion request",
     "Re-run check_migration_candidates.py and verify candidate hashes match this package",
     "Re-run check_manifest_ledger_policy.py --require-approved only after policy approval; current expected result is exit 1",
     "Rehearse V0110 then V0111 apply, verify object creation, and rollback on a disposable database with no shared/production writes",
@@ -204,7 +204,7 @@
       "name": null,
       "date": null,
       "decision": "pending",
-      "scope": "DEC-002/003/005 closure, retention period, legal hold, promotion evidence boundary"
+      "scope": "DEC-002/003/005 closure evidence, retention period, legal hold, promotion evidence boundary"
     }
   ],
   "residual_risks": [
@@ -212,7 +212,7 @@
     "No approved deployment role mapping or role/grant SQL candidate exists; V0112/V0113 remain speculative",
     "Retention minimum is unset; no retention job, legal-hold mechanism, or purge procedure is implemented",
     "Break-glass incident process is drafted but not operational",
-    "DEC-002/003/005 remain pending; M1 approval alone is insufficient for promotion",
+    "DEC-002/003/005 decisions are approved as proposed but closure evidence remains pending; M1 and decision outcomes alone are insufficient for promotion",
     "Production API/pipeline wiring and real provider/MCP integration remain out of scope",
     "V0110 rollback is destructive and requires manual schema_migrations cleanup"
   ],
@@ -220,7 +220,7 @@
     "This package is prepared only; it is not approval, enforcement, or promotion readiness",
     "No candidate migration was copied to sql/migrations or applied to any shared/production database",
     "No role, grant, retention job, legal hold, or incident log was created",
-    "No DEC-002/003/005 decision was fabricated",
+    "No DEC-002/003/005 closure evidence was fabricated beyond the recorded owner decision approval",
     "No AC-P0-07 or AC-P0-08 closure, release, tag, cutover, or performance claim is made"
   ]
 }

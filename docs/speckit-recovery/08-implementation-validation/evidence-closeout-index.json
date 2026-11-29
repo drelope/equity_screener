@@ -1,19 +1,19 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-29T07:12:28Z",
+  "generated_at_utc": "2026-11-29T07:33:46Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
-    "remaining EX/DEC/UNK approvals pending except UNK-004 named sign-off and fail-closed historical decision",
+    "remaining EX/DEC/UNK approvals and closure evidence pending except UNK-004 named sign-off and fail-closed historical decision, and DEC-002/003/005 decision outcomes approved as proposed with closure evidence pending",
     "isolated candidate DB/CLI validation is not production API/pipeline evidence",
     "candidate migrations not promoted to sql/migrations",
     "holdout/cost/benchmark/promotion evidence incomplete",
-    "remaining EX/DEC/UNK closure evidence pending except UNK-004 sign-off/decision",
+    "remaining EX/DEC/UNK closure evidence pending except UNK-004 sign-off/decision; DEC-002/003/005 outcomes approved as proposed but closure evidence is still pending",
     "no owner/DBA sign-off for shared deployment",
     "isolated offline provider adapters are not live API/provider integration evidence",
     "MCP server integration is not implemented",
-    "V0110/V0111 promotion approval package is prepared but pending named sign-offs"
+    "V0110/V0111 promotion approval package is prepared but pending DEC closure evidence and named sign-offs"
   ],
   "artifacts": [
     {
@@ -29,7 +29,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "ea8f90b94e2091d3fc5b8b426a24d18fb80d6224d400c6734fb46bbceea349db",
+      "sha256": "1c29f7e9bbe1078d9035377134027b749b906f320bed2ac0ab5a961c37ba97d5",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -59,7 +59,7 @@
     {
       "id": "governance-policy-template",
       "path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-template.json",
-      "sha256": "ac91a7a0def880ae684dc1ac615089f94fd25b13daa619ac64d7f97c891efdbc",
+      "sha256": "888075cf869f937906e5dcddecdcb2eae5228541f41c1eb92b121ab7d2db709d",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft role/grant/retention/incident invariants",
@@ -69,7 +69,7 @@
     {
       "id": "governance-policy-draft",
       "path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-draft.md",
-      "sha256": "12c1814c168f0e7ddc6a45ac683eb12f265c35c59ef3b8bee7e471746dc02f63",
+      "sha256": "9b888f2f9a50df7977d1ec36a0cd453e4f796009261aeb72607449e89e49566a",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Governance policy rationale and approval checklist",
@@ -99,7 +99,7 @@
     {
       "id": "promotion-contract",
       "path": "docs/speckit-recovery/08-implementation-validation/promotion-gate-contract-draft.md",
-      "sha256": "21838a4886b225acd6702066266bb9b506745c97b08b19168a7ee92965a4ad60",
+      "sha256": "3138c86b19135cb66798fb7fc2e8924469db396e42e0f8ebf40fe5f504a15a23",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Promotion evidence contract and explicit non-claim",
@@ -549,7 +549,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "e549dad98b43e32b97e6f4aa12a0b92261f4e2850ca7de3785dfacfbea91d913",
+      "sha256": "2d2e2a1d9298c31b612e043095bc3dababb724796ed81d41f3f0ac30fddf8c74",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -729,7 +729,7 @@
     {
       "id": "v0110-v0111-promotion-package-json",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.json",
-      "sha256": "6738466d61649bde778e26e7d6b7494713ec7076a313744bec1e535631ccbfb3",
+      "sha256": "a941642edbe7b31b561dc1e1036cc0662826f95e3096dd7e3bb8c5c4b25b38be",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Machine-readable V0110/V0111 promotion approval package draft",
@@ -739,10 +739,20 @@
     {
       "id": "v0110-v0111-promotion-package-md",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.md",
-      "sha256": "3089979cdd0cbe20afe29c0787c79ba393c0201e19c1269b3babdca884171f20",
+      "sha256": "3bf78f0d453cbc7c6e6ca957884004eb7dd32c1e0f8c50267af8d52cf841509e",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Human-readable V0110/V0111 promotion approval package draft",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "dec-002-003-005-owner-decision",
+      "path": "docs/speckit-recovery/06-execution-prep/dec-002-003-005-owner-decision-2026-11-29.md",
+      "sha256": "873027e7e52b79f314fbbf0229c830f583d3b5064c42bb51b4114f946064c3a5",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Named owner approval of DEC-002/003/005 outcomes with closure evidence pending",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     }

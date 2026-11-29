@@ -47,7 +47,7 @@ database role model yet.
 
 ## Recorded M1 decisions (2026-11-18)
 
-M1 recorded DEC-002/003/005 outcomes with evidence due 2026-12-15. The following interim controls apply until evidence closes:
+M1 recorded DEC-002/003/005 outcomes with evidence due 2026-12-15; `drelope / project owner` approved the proposed outcomes on 2026-11-29T07:33:46Z. The following interim controls apply until evidence closes:
 
 - Acceptance policy must be versioned and post-hoc changes invalidate earlier evidence.
 - Frozen holdout ownership and access protocol must be named before promotion-grade evaluation.
