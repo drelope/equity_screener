@@ -2,7 +2,7 @@
   "schema": "promotion_approval_package_draft/v1",
   "id": "V0110-V0111-PROMOTION-PACKAGE-2026-11-29",
   "status": "prepared_not_approved",
-  "generated_at_utc": "2026-11-29T09:10:20Z",
+  "generated_at_utc": "2026-11-29T09:42:14Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "migration_application": "not_applied",
@@ -255,13 +255,21 @@
       "limitation": "Decision approval only; numeric assumptions, benchmark construction, metrics, and closure evidence remain pending"
     }
   ],
+  "separation_waiver": {
+    "status": "waiver_recorded_not_independent_review",
+    "decision_by": "drelope / project owner",
+    "decision_date": "2026-11-29T09:42:14Z",
+    "scope": "Documentation sign-off separation only",
+    "evidence": "06-execution-prep/single-signer-separation-waiver-owner-decision-2026-11-29.md",
+    "effect": "Accepts the single-signer multi-role sign-off without claiming independent review, separation of duties, implementation, closure evidence, or promotion readiness"
+  },
   "residual_risks": [
     "Superusers can disable V0111 triggers; role and incident controls are not implemented",
     "Direct role mapping, V0112 role/grant candidate, and V0113 governance-events candidate are approved as proposed but not applied",
     "Retention minimum and controls are approved as proposed; no retention job, legal-hold mechanism, or purge procedure is implemented",
     "Break-glass incident runbook and V0113 candidate are approved as proposed but no incident log or operational response is implemented",
     "DEC-002/003/005 decisions are approved as proposed but closure evidence remains pending; M1 and decision outcomes alone are insufficient for promotion",
-    "All named sign-offs were self-declared by drelope across independent-looking roles; independent separation of duties is not evidenced",
+    "All named sign-offs were self-declared by drelope across independent-looking roles; the owner waiver accepts the documentation limitation but independent separation remains unevidenced",
     "DEC-004 outcome is approved as proposed without cost assumptions, benchmark construction, gross/net metrics, or closure evidence",
     "Production API/pipeline wiring and real provider/MCP integration remain out of scope",
     "V0110 rollback is destructive and requires manual schema_migrations cleanup"
@@ -271,7 +279,7 @@
     "No candidate migration was copied to sql/migrations or applied to any shared/production database",
     "No role, grant, retention job, legal hold, or incident log was created",
     "No DEC-002/003/004/005 closure evidence was fabricated beyond recorded outcome approvals",
-    "Self-declared multi-role sign-off does not claim independent review or separation of duties",
+    "Self-declared multi-role sign-off and owner waiver do not claim independent review, separation of duties, implementation, closure evidence, or promotion readiness",
     "No AC-P0-07 or AC-P0-08 closure, release, tag, cutover, or performance claim is made"
   ]
 }

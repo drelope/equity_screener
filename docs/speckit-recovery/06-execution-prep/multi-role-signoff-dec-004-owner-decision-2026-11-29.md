@@ -29,7 +29,7 @@ The proposed outcome is approved: published backtests must disclose gross and ne
 
 ## Limitations And Gate Conditions
 
-- All six capacities were signed by the same person; this is recorded as an explicit self-declared multi-role sign-off, not as independent separation of duties.
+- All six capacities were signed by the same person; this is recorded as an explicit self-declared multi-role sign-off, not as independent separation of duties. `drelope / project owner` accepted the documentation limitation through the waiver recorded in `single-signer-separation-waiver-owner-decision-2026-11-29.md` at 2026-11-29T09:42:14Z.
 - `manifest-ledger-governance-policy-template.json` remains `draft_not_approved`; `check_manifest_ledger_policy.py --require-approved` must still exit `1`.
 - `check_evidence_closeout.py --require-promotion-grade` must still fail by design.
 - DEC-002/003/004/005 closure evidence remains pending; approval of outcomes and sign-off capacity is not closure evidence.

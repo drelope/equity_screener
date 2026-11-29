@@ -4,7 +4,7 @@
 |---|---|
 | Package ID | `V0110-V0111-PROMOTION-PACKAGE-2026-11-29` |
 | Status | **prepared_not_approved** |
-| Generated | 2026-11-29T09:10:20Z |
+| Generated | 2026-11-29T09:42:14Z |
 | Promotion claim | **No** |
 | Promotion grade | **No** |
 | Migration application | **not_applied** |
@@ -81,7 +81,7 @@ Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_a
 | Retention minimum and controls approved as proposed | No retention job, legal-hold mechanism, or purge procedure is implemented |
 | Break-glass runbook and V0113 approved as proposed | No incident log or operational response implemented |
 | DEC-002/003/005 decisions approved as proposed; closure evidence pending | M1 and decision outcomes alone are insufficient for promotion |
-| All named sign-offs self-declared by drelope across independent-looking roles | Independent separation of duties is not evidenced |
+| All named sign-offs self-declared by drelope across independent-looking roles | Owner waiver records acceptance for documentation only; independent separation of duties is not evidenced |
 | DEC-004 outcome approved as proposed | Numeric cost assumptions, benchmark construction, gross/net metrics, and closure evidence remain pending |
 | Production integration out of scope | Real provider/MCP and production API/pipeline wiring remain separate gates |
 | V0110 rollback destructive | Requires manual `schema_migrations` cleanup and evidence retention |
@@ -97,7 +97,7 @@ Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_a
 | Project owner / final AC | drelope | 2026-11-29T09:10:20Z | Signed with multi-role limitation | Final AC review sign-off; no AC-P0-07/AC-P0-08 closure while evidence gates remain open |
 | DEC-004 Quant approver | drelope | 2026-11-29T09:10:20Z | Approved as proposed, not implemented | Gross/net, costs, cash treatment, and exposure-matched benchmark outcome |
 
-All six capacities were explicitly self-declared by `drelope`; this is recorded as a multi-role sign-off, not as independent separation of duties.
+All six capacities were explicitly self-declared by `drelope`; this is recorded as a multi-role sign-off, not as independent separation of duties. `drelope / project owner` accepted the documentation limitation through a formal waiver at `2026-11-29T09:42:14Z`; see `single-signer-separation-waiver-owner-decision-2026-11-29.md`. The waiver does not create independent review, implementation evidence, closure evidence, or promotion readiness.
 
 ## Non-Claims
 
@@ -105,5 +105,5 @@ All six capacities were explicitly self-declared by `drelope`; this is recorded 
 - No candidate migration was copied to `sql/migrations/` or applied to any shared/production database.
 - No role, grant, retention job, legal hold, or incident log was created.
 - No DEC-002/003/004/005 closure evidence was fabricated beyond recorded outcome approvals.
-- Self-declared multi-role sign-off does not claim independent review or separation of duties.
+- Self-declared multi-role sign-off and owner waiver do not claim independent review, separation of duties, implementation, closure evidence, or promotion readiness.
 - No AC-P0-07 or AC-P0-08 closure, release, tag, cutover, or performance claim is made.
