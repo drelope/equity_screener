@@ -1,7 +1,7 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-29T07:33:46Z",
+  "generated_at_utc": "2026-11-29T07:59:33Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
@@ -13,7 +13,7 @@
     "no owner/DBA sign-off for shared deployment",
     "isolated offline provider adapters are not live API/provider integration evidence",
     "MCP server integration is not implemented",
-    "V0110/V0111 promotion approval package is prepared but pending DEC closure evidence and named sign-offs"
+    "V0110/V0111 promotion approval package is prepared but pending DEC closure evidence, role/grant application, and named sign-offs"
   ],
   "artifacts": [
     {
@@ -29,7 +29,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "1c29f7e9bbe1078d9035377134027b749b906f320bed2ac0ab5a961c37ba97d5",
+      "sha256": "5f77afa1603d31ae778d34a5618f6e8a9d9e9f9cc3d3e764e43dfa1e6c321a91",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -59,7 +59,7 @@
     {
       "id": "governance-policy-template",
       "path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-template.json",
-      "sha256": "888075cf869f937906e5dcddecdcb2eae5228541f41c1eb92b121ab7d2db709d",
+      "sha256": "4cdf4c219cda06235ed8f05eb362a361ad17c2598e97f51879ad2283b671b1cb",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft role/grant/retention/incident invariants",
@@ -69,7 +69,7 @@
     {
       "id": "governance-policy-draft",
       "path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-draft.md",
-      "sha256": "9b888f2f9a50df7977d1ec36a0cd453e4f796009261aeb72607449e89e49566a",
+      "sha256": "79472b147fc005ab833d9e8e18964dbe968bf36ab4ea1f155729f920004da354",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Governance policy rationale and approval checklist",
@@ -549,7 +549,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "2d2e2a1d9298c31b612e043095bc3dababb724796ed81d41f3f0ac30fddf8c74",
+      "sha256": "82cb409f325390b747a215ed85b61c83a9bd600439a3701727890af82a3ee9e4",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -729,7 +729,7 @@
     {
       "id": "v0110-v0111-promotion-package-json",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.json",
-      "sha256": "a941642edbe7b31b561dc1e1036cc0662826f95e3096dd7e3bb8c5c4b25b38be",
+      "sha256": "a762cdfac3e7033ce2df9b244954c442e1f78ca162ac94da1a73ffb4a719e15f",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Machine-readable V0110/V0111 promotion approval package draft",
@@ -739,7 +739,7 @@
     {
       "id": "v0110-v0111-promotion-package-md",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.md",
-      "sha256": "3bf78f0d453cbc7c6e6ca957884004eb7dd32c1e0f8c50267af8d52cf841509e",
+      "sha256": "c2195d9e9e1fd79c18fe8902582b7ca98ec3ea0705bb32b250b390ae430e0fda",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Human-readable V0110/V0111 promotion approval package draft",
@@ -753,6 +753,16 @@
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Named owner approval of DEC-002/003/005 outcomes with closure evidence pending",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "role-grant-policy-owner-decision",
+      "path": "docs/speckit-recovery/06-execution-prep/role-grant-policy-owner-decision-2026-11-29.md",
+      "sha256": "fb0288b619a75ef2d065ec3c4ee7a9a5fb420118f454dc02688cb1365aa36d6f",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Named owner/DBA approval of direct role mapping and V0112 candidate as proposed, not applied",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     }

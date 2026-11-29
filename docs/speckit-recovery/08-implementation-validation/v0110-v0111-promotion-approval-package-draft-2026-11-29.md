@@ -29,7 +29,7 @@ V0110 creates `audit.run_manifests` and `audit.run_outputs`. V0111 depends on V0
 | DEC-002 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; holdout/access protocol outcome approved; closure evidence due 2026-12-15 |
 | DEC-003 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; policy versioning/post-hoc invalidation outcome approved; closure evidence due 2026-12-15 |
 | DEC-005 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; `rule_scoring_v1` remains default until explicit promotion; evidence package pending |
-| Role/grant policy | Draft, not approved | `manifest-ledger-governance-policy-template.json` remains `draft_not_approved` |
+| Role/grant policy | Approved as proposed, not applied | `drelope / project owner` and DBA approved direct role mapping and V0112 candidate on 2026-11-29T07:59:33Z; policy template remains `draft_not_approved` pending retention and incident gates |
 | Retention policy | Unset | `retention.minimum_days` is `null`; no purge job is authorized |
 | Incident response | Draft, not implemented | Break-glass runbook drafted; no incident log or operational procedure implemented |
 | Candidate isolation | Pass | `check_migration_candidates.py` reports candidates consistent and NOT approved/applied |
@@ -44,7 +44,7 @@ V0110 creates `audit.run_manifests` and `audit.run_outputs`. V0111 depends on V0
 | `dba_admin` | Owner operations, including controlled trigger disable | routine `UPDATE`/`DELETE` grants |
 | `PUBLIC` | None | All privileges |
 
-Deployment role names and owners are unmapped. No role/grant SQL candidate is approved; V0112/V0113 remain speculative.
+Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_auditor`, and `dba_admin`; approval by `drelope / project owner` and DBA is recorded in `../06-execution-prep/role-grant-policy-owner-decision-2026-11-29.md`. V0112 is approved as proposed and V0113 remains a prepared candidate; none was applied.
 
 ## Retention and Incident Controls
 
@@ -62,7 +62,7 @@ Deployment role names and owners are unmapped. No role/grant SQL candidate is ap
 3. Re-run `python3 scripts/check_manifest_ledger_policy.py --require-approved` only after policy approval; current expected result is exit 1.
 4. Rehearse V0110 then V0111 apply, verify object creation, and rollback on a disposable database with no shared/production writes.
 5. Verify rollback paths and hashes before promotion; V0110 rollback is destructive and requires manual ledger cleanup.
-6. Record deployment role-to-policy-role mapping and approve role/grant SQL before any grants candidate is promoted.
+6. Confirm the approved direct role mapping and V0112 candidate remain not applied before any promotion request.
 7. Set and approve `retention.minimum_days`, legal-hold procedure, and export-then-drop purge procedure.
 8. Approve the incident runbook with dual-control break-glass and retained evidence.
 9. Obtain all named sign-offs below.
@@ -75,7 +75,7 @@ Deployment role names and owners are unmapped. No role/grant SQL candidate is ap
 | Risk | Boundary |
 |---|---|
 | Superusers can disable V0111 triggers | Role and incident controls are not implemented |
-| No approved deployment role mapping or role/grant SQL candidate | V0112/V0113 remain speculative |
+| Direct role mapping and V0112 candidate approved as proposed but not applied | V0113 remains a prepared governance-events candidate; no role or grant was created |
 | Retention minimum unset | No retention job, legal-hold mechanism, or purge procedure implemented |
 | Break-glass process drafted only | No incident log or operational runbook implemented |
 | DEC-002/003/005 decisions approved as proposed; closure evidence pending | M1 and decision outcomes alone are insufficient for promotion |

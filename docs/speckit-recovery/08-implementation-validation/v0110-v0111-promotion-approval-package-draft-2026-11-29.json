@@ -2,7 +2,7 @@
   "schema": "promotion_approval_package_draft/v1",
   "id": "V0110-V0111-PROMOTION-PACKAGE-2026-11-29",
   "status": "prepared_not_approved",
-  "generated_at_utc": "2026-11-29T07:33:46Z",
+  "generated_at_utc": "2026-11-29T07:59:33Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "migration_application": "not_applied",
@@ -66,8 +66,8 @@
     },
     {
       "gate": "role_grant_policy",
-      "status": "draft_not_approved",
-      "evidence": "manifest-ledger-governance-policy-template.json remains draft_not_approved"
+      "status": "approved_as_proposed_not_applied",
+      "evidence": "drelope / project owner and DBA approved direct role mapping and the V0112 role/grant candidate as proposed on 2026-11-29T07:59:33Z; no role or grant was applied; manifest-ledger-governance-policy-template.json remains draft_not_approved pending retention and incident gates"
     },
     {
       "gate": "retention_policy",
@@ -86,7 +86,17 @@
     }
   ],
   "roles_grants": {
-    "status": "proposed_not_applied",
+    "status": "approved_as_proposed_not_applied",
+    "deployment_role_mapping": {
+      "manifest_writer": "manifest_writer",
+      "manifest_reader": "manifest_reader",
+      "ledger_auditor": "ledger_auditor",
+      "dba_admin": "dba_admin",
+      "approver": "drelope / project owner and DBA",
+      "decision_date": "2026-11-29T07:59:33Z",
+      "evidence": "06-execution-prep/role-grant-policy-owner-decision-2026-11-29.md",
+      "application_status": "not_applied"
+    },
     "public_privileges": [],
     "roles": {
       "manifest_writer": {
@@ -169,7 +179,7 @@
     "Re-run check_manifest_ledger_policy.py --require-approved only after policy approval; current expected result is exit 1",
     "Rehearse V0110 then V0111 apply, verify object creation, and rollback on a disposable database with no shared/production writes",
     "Verify rollback paths and hashes before promotion; V0110 rollback is destructive and requires manual ledger cleanup",
-    "Record deployment role-to-policy-role mapping and approve role/grant SQL before any grants candidate is promoted",
+    "Confirm the approved direct role mapping and V0112 candidate remain not applied before any promotion request",
     "Set and approve retention.minimum_days, legal-hold procedure, and export-then-drop purge procedure",
     "Approve incident runbook with dual-control break-glass and retained evidence",
     "Obtain named DBA/Platform/Security/Governance sign-off in the sign-off table",
@@ -209,7 +219,7 @@
   ],
   "residual_risks": [
     "Superusers can disable V0111 triggers; role and incident controls are not implemented",
-    "No approved deployment role mapping or role/grant SQL candidate exists; V0112/V0113 remain speculative",
+    "Direct role mapping and V0112 role/grant candidate are approved as proposed but not applied; V0113 remains a prepared governance-events candidate",
     "Retention minimum is unset; no retention job, legal-hold mechanism, or purge procedure is implemented",
     "Break-glass incident process is drafted but not operational",
     "DEC-002/003/005 decisions are approved as proposed but closure evidence remains pending; M1 and decision outcomes alone are insufficient for promotion",
