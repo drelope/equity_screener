@@ -1,7 +1,7 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-28T00:00:00+00:00",
+  "generated_at_utc": "2026-11-29T01:05:01Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
@@ -9,14 +9,14 @@
     "candidate migrations not promoted to sql/migrations",
     "holdout/cost/benchmark/promotion evidence incomplete",
     "remaining EX/DEC/UNK closure evidence pending",
-    "container build proof failed and second-platform parity unavailable",
+    "second-platform clean-build parity unavailable",
     "no owner/DBA sign-off for shared deployment"
   ],
   "artifacts": [
     {
       "id": "status",
       "path": "docs/speckit-recovery/08-implementation-validation/STATUS-2026-11-16.md",
-      "sha256": "72286c808a3487f40bd75f0f1df4d3eee8dd15c1952a6d7935b7533318ef0db3",
+      "sha256": "2c21bd38751b5e1693061bc070889919fb31d7959f9e737f61cb87a64707ab24",
       "kind": "status_snapshot",
       "claim_scope": "workspace_status",
       "purpose": "Current workspace execution status and non-claims",
@@ -26,7 +26,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "431709aa8abbd135f804977d35dcc01bb947e7dd64686b403363bd8866526f20",
+      "sha256": "9a32f165d6b0029e45c965fdf381b80d14cebfb3671763b933c8ea48d6362a5d",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -36,7 +36,7 @@
     {
       "id": "rtm",
       "path": "docs/speckit-recovery/08-implementation-validation/rtm-update-draft.md",
-      "sha256": "f85d4d50278db7d7865176a531e9973ee2ea82c55e03309e3a475dab9dbe6122",
+      "sha256": "832717cdf60927712f8de125554ea49807d90586bfc55def72bcb1904d77e4e3",
       "kind": "rtm",
       "claim_scope": "execution_record",
       "purpose": "Requirement-to-evidence trace draft",
@@ -106,7 +106,7 @@
     {
       "id": "reproducibility-policy",
       "path": "docs/speckit-recovery/08-implementation-validation/reproducibility-lock-policy-draft.md",
-      "sha256": "762b06e19b49d6e4468673d9c7d64c8628b2f4c577a95307c14e6a19ff9bb647",
+      "sha256": "5614df095e36ea6b7bf7d87965c44b670a5e7345d62643b99c91263dc927cb29",
       "kind": "reproducibility_policy",
       "claim_scope": "draft_policy",
       "purpose": "DEC-008-approved lock/runtime policy with non-promotion scope",
@@ -326,7 +326,7 @@
     {
       "id": "reproducibility-enforcement-checker",
       "path": "scripts/check_reproducibility_enforcement.py",
-      "sha256": "4c144b7ce5b4af094f6fd1cc0a43acc76c1645ad959d8966d2c70d5329f7c396",
+      "sha256": "7129873177bf97f10e31ff4882ea3c56d723c47d717577f5982672f37802ae53",
       "kind": "ci_gate",
       "claim_scope": "ci_gate",
       "purpose": "RM-06 draft lock-enforcement gap reporter",
@@ -336,7 +336,7 @@
     {
       "id": "reproducibility-enforcement-tests",
       "path": "tests/test_check_reproducibility_enforcement.py",
-      "sha256": "1444f6072d8826204e4aa9dede73f21f20f98f5acf5bf8fc24f3d04f367b0321",
+      "sha256": "9406d5381784b4596996d2e6a04f1fa75bee93c24fd44fe6181c1222cff3af71",
       "kind": "ci_gate",
       "claim_scope": "ci_gate",
       "purpose": "Tests for the RM-06 gap reporter",
@@ -486,7 +486,7 @@
     {
       "id": "us4-verification",
       "path": "docs/speckit-recovery/08-implementation-validation/us4-verification-2026-11-18.md",
-      "sha256": "bf0f6247ad6b1c020f553f396a2f00d024c9dcac6f2d96a1b4ee498d0d48a68a",
+      "sha256": "e14c2494c096e8b5c7d975cf424e7364eff13bbea45a6fbb718982c0bea270a9",
       "kind": "migration_plan",
       "claim_scope": "workspace_status",
       "purpose": "US4 reproducibility verification",
@@ -506,7 +506,7 @@
     {
       "id": "clean-env-parity-tests",
       "path": "tests/test_clean_environment_parity.py",
-      "sha256": "4ac5f553e4b234cf230ea9d36a2e1a5f45bb5dbd7e6da5a08b7c107b6e2a5d6d",
+      "sha256": "d43481e8536e82198a7328caeabfc1b678a2a24752d957974bef57c76ca6a90c",
       "kind": "ci_gate",
       "claim_scope": "ci_gate",
       "purpose": "Tests for clean-environment parity checker",
@@ -546,7 +546,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "f7f37c911c3b68deb78cf066735f7d594f8dd4d63e7813fa405b2add59d08057",
+      "sha256": "a1fe8051e7c13fceccbfe2038687994e9d679e9d29a1fdf52af9a97aaae6b61e",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -576,7 +576,7 @@
     {
       "id": "governance-draft",
       "path": "GOVERNANCE.md",
-      "sha256": "0614760bb6a5b6a65726998e336433b59d02489e20da1caab96f27a1d9feb8a8",
+      "sha256": "e46340e21c3ad31219233e02a9eb54001b618f984aa0f62092721da2f96492b3",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft governance structure with owner placeholders",
@@ -620,6 +620,16 @@
       "kind": "container_rehearsal",
       "claim_scope": "isolated_rehearsal",
       "purpose": "Failed container build/install proof and unavailable second-platform parity",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "container-build-fix",
+      "path": "docs/speckit-recovery/08-implementation-validation/container-build-proof-fix-2026-11-28.json",
+      "sha256": "54115511a3ad9e40a309ae582bd7d0ac3b3a52dc804f9ec44434f3f4c5a5c009",
+      "kind": "container_rehearsal",
+      "claim_scope": "isolated_rehearsal",
+      "purpose": "Owner-approved amended lock and strengthened Dockerfile native container build proof",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     }

@@ -69,7 +69,12 @@ def test_approval_record_gaps_are_reported():
             "Approved as proposed\ndrelope / project owner\n2026-11-28\n"
             "https://github.com/drelope/equity_screener/actions/runs/46196055241\n"
             "ddf3817433d3241763322849b551274d397be74f\n"
-            "exact pins plus lock-file SHA-256\nNo promotion claim",
+            "exact pins plus lock-file SHA-256\n"
+            "Owner-approved lock amendment\n"
+            "224 entries each\n"
+            "fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa\n"
+            "2026-11-29\n"
+            "No promotion claim",
         )
         == []
     )

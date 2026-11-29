@@ -99,6 +99,10 @@ def check_policy(text: str) -> list[str]:
         "https://github.com/drelope/equity_screener/actions/runs/46196055241",
         "ddf3817433d3241763322849b551274d397be74f",
         "exact pins plus lock-file SHA-256",
+        "Owner-approved lock amendment",
+        "224 entries each",
+        "fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa",
+        "2026-11-29",
         "No promotion claim",
     )
     for marker in required:

@@ -4,8 +4,8 @@ from scripts.check_clean_environment_parity import PROJECT_ROOT, check_parity
 def test_real_repo_parity_passes():
     report = check_parity(PROJECT_ROOT)
     assert report["status"] == "pass_local_parity"
-    assert report["runtime_pins"] == 220
-    assert report["dev_pins"] == 220
+    assert report["runtime_pins"] == 224
+    assert report["dev_pins"] == 224
     assert report["issues"] == []
     assert report["strategy"] == "exact_pins_plus_lock_sha256"
 
