@@ -4,7 +4,7 @@
 |---|---|
 | Package ID | `V0110-V0111-PROMOTION-PACKAGE-2026-11-29` |
 | Status | **prepared_not_approved** |
-| Generated | 2026-11-29T07:12:28Z |
+| Generated | 2026-11-29T09:10:20Z |
 | Promotion claim | **No** |
 | Promotion grade | **No** |
 | Migration application | **not_applied** |
@@ -28,8 +28,9 @@ V0110 creates `audit.run_manifests` and `audit.run_outputs`. V0111 depends on V0
 | M1 | Approved | `drelope`, 2026-11-27, SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa` |
 | DEC-002 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; holdout/access protocol outcome approved; closure evidence due 2026-12-15 |
 | DEC-003 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; policy versioning/post-hoc invalidation outcome approved; closure evidence due 2026-12-15 |
+| DEC-004 | Approved as proposed, not implemented | `drelope` as DEC-004 Quant approver, 2026-11-29T09:10:20Z; gross/net, cost/cash, and exposure-matched benchmark outcome approved; assumptions, metrics, and closure evidence pending |
 | DEC-005 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; `rule_scoring_v1` remains default until explicit promotion; evidence package pending |
-| Role/grant policy | Approved as proposed, not applied | `drelope / project owner` and DBA approved direct role mapping and V0112 candidate on 2026-11-29T07:59:33Z; policy template remains `draft_not_approved` pending full approval evidence |
+| Role/grant policy | Approved as proposed, not applied | `drelope / project owner` and DBA approved direct role mapping and V0112 candidate on 2026-11-29T07:59:33Z; policy template remains `draft_not_approved` pending implementation and independent approval evidence |
 | Retention policy | Approved as proposed, not implemented | `drelope / project owner` approved `minimum_days=2555`, legal hold, and export-then-drop purge with approval and dual control on 2026-11-29T08:18:33Z; no retention job or purge is authorized |
 | Incident response | Approved as proposed, not implemented | `drelope / project owner` approved the break-glass runbook and V0113 governance-event candidate on 2026-11-29T08:38:24Z; no incident log or operational procedure is implemented |
 | Candidate isolation | Pass | `check_migration_candidates.py` reports candidates consistent and NOT approved/applied |
@@ -66,7 +67,7 @@ Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_a
 6. Confirm the approved direct role mapping and V0112 candidate remain not applied before any promotion request.
 7. Confirm the approved retention minimum, legal-hold decision, and export-then-drop purge controls remain unimplemented before any promotion request.
 8. Confirm the approved incident runbook and V0113 candidate remain not implemented/applied before any promotion request.
-9. Obtain all named sign-offs below.
+9. Confirm recorded sign-offs and any required independent separation evidence below.
 10. Only after all gates pass, copy candidates into `sql/migrations/` under a separately authorized promotion change. This package does not do so.
 11. After promotion, verify migration ledger rows, trigger behavior, role boundaries, and read-only integrity checks.
 12. Do not claim AC-P0-07/AC-P0-08 closure without final named AC review.
@@ -80,6 +81,8 @@ Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_a
 | Retention minimum and controls approved as proposed | No retention job, legal-hold mechanism, or purge procedure is implemented |
 | Break-glass runbook and V0113 approved as proposed | No incident log or operational response implemented |
 | DEC-002/003/005 decisions approved as proposed; closure evidence pending | M1 and decision outcomes alone are insufficient for promotion |
+| All named sign-offs self-declared by drelope across independent-looking roles | Independent separation of duties is not evidenced |
+| DEC-004 outcome approved as proposed | Numeric cost assumptions, benchmark construction, gross/net metrics, and closure evidence remain pending |
 | Production integration out of scope | Real provider/MCP and production API/pipeline wiring remain separate gates |
 | V0110 rollback destructive | Requires manual `schema_migrations` cleanup and evidence retention |
 
@@ -87,15 +90,20 @@ Deployment roles map directly to `manifest_writer`, `manifest_reader`, `ledger_a
 
 | Role | Name | Date | Decision | Scope |
 |---|---|---|---|---|
-| DBA | Pending | Pending | Pending | Object ownership, grants rehearsal, rollback safety, trigger bypass control |
-| Platform/DevOps | Pending | Pending | Pending | Migration sequencing, deployment window, monitoring, backup/restore readiness |
-| Security | Pending | Pending | Pending | Role separation, PUBLIC privileges, break-glass control, audit evidence |
-| Governance/Quant | Pending | Pending | Pending | DEC-002/003/005 closure evidence, retention period, legal hold, promotion evidence boundary |
+| DBA | drelope | 2026-11-29T09:10:20Z | Signed with multi-role limitation | Object ownership, grants rehearsal, rollback safety, trigger bypass control |
+| Platform/DevOps | drelope | 2026-11-29T09:10:20Z | Signed with multi-role limitation | Migration sequencing, deployment window, monitoring, backup/restore readiness |
+| Security | drelope | 2026-11-29T09:10:20Z | Signed with multi-role limitation | Role separation, PUBLIC privileges, break-glass control, audit evidence |
+| Governance/Quant | drelope | 2026-11-29T09:10:20Z | Signed with multi-role limitation | DEC-002/003/005 closure evidence, retention period, legal hold, promotion evidence boundary |
+| Project owner / final AC | drelope | 2026-11-29T09:10:20Z | Signed with multi-role limitation | Final AC review sign-off; no AC-P0-07/AC-P0-08 closure while evidence gates remain open |
+| DEC-004 Quant approver | drelope | 2026-11-29T09:10:20Z | Approved as proposed, not implemented | Gross/net, costs, cash treatment, and exposure-matched benchmark outcome |
+
+All six capacities were explicitly self-declared by `drelope`; this is recorded as a multi-role sign-off, not as independent separation of duties.
 
 ## Non-Claims
 
 - This package is prepared only; it is not approval, enforcement, or promotion readiness.
 - No candidate migration was copied to `sql/migrations/` or applied to any shared/production database.
 - No role, grant, retention job, legal hold, or incident log was created.
-- No DEC-002/003/005 closure evidence was fabricated beyond the recorded owner decision approval.
+- No DEC-002/003/004/005 closure evidence was fabricated beyond recorded outcome approvals.
+- Self-declared multi-role sign-off does not claim independent review or separation of duties.
 - No AC-P0-07 or AC-P0-08 closure, release, tag, cutover, or performance claim is made.
