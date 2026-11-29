@@ -4,7 +4,7 @@
 
 **Scope**: T030–T035 (P2)
 
-**Status**: Approved DEC-008 lock enforcement and regression gates verified; AC-P0-09 remains externally unproven for cross-platform clean builds
+**Status**: Approved DEC-008 lock enforcement and regression gates verified; container build proof failed and second-platform parity is unavailable, so AC-P0-09 remains blocked
 
 ## T030 — DEC-008 ratification
 
@@ -30,8 +30,8 @@ A `p0-regression-gates` CI job runs PIT/determinism guards, artifact-contract/pr
 
 ## T035 — Clean-environment parity
 
-`scripts/check_clean_environment_parity.py` verifies both lock files parse, have matching pin sets (220 each), and produce stable lock identity metadata. Local result: `pass_local_parity`.
+`scripts/check_clean_environment_parity.py` verifies both lock files parse, have matching pin sets (220 each), and produce stable lock identity metadata. Local result: `pass_local_parity`. A fresh native `docker build` from subject commit `f83a8d1` installed all 220 lock pins successfully but failed at the OpenBB prebuild step (`Failed to import extensions. Are any installed?`); `docker buildx` is unavailable, so no second-platform clean build was exercised. Evidence: `container-build-proof-attempt-2026-11-28.json`.
 
 ## US4 checkpoint
 
-Approved local runtime identity, CI/Docker enforcement, and blocking gates are verified. Cross-platform clean-build parity and full AC-P0-09 closure remain external evidence requirements.
+Approved local runtime identity, CI/Docker lock enforcement, and blocking gates are verified. The container build proof failed at OpenBB prebuild and cross-platform clean-build parity was not exercised; full AC-P0-09 closure remains blocked.

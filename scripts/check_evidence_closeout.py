@@ -34,6 +34,7 @@ ALLOWED_KINDS = {
     "policy_draft",
     "candidate_manifest",
     "candidate_rehearsal",
+    "container_rehearsal",
     "backfill_readiness",
     "synthetic_rehearsal",
     "governance_policy",
