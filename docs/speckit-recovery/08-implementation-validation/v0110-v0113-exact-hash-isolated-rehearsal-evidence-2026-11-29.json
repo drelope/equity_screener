@@ -1,0 +1,296 @@
+{
+  "schema": "v0110_v0113_exact_hash_isolated_rehearsal/v1",
+  "id": "V0110-V0113-EXACT-HASH-ISOLATED-REHEARSAL-2026-11-29",
+  "status": "isolated_rehearsal_passed_not_execution_authorization",
+  "generated_at_utc": "2026-11-29T19:14:55Z",
+  "subject_commit": "e7f222cad474915ca7403f181e2a84ea9f8b3f84",
+  "purpose": "Refresh V0110-V0113 rehearsal evidence under the exact candidate and rollback hashes recorded in the gated implementation packet.",
+  "scope": "disposable_local_docker_postgres_only",
+  "promotion_claim": false,
+  "promotion_grade": false,
+  "implementation_authorized": false,
+  "production_or_shared_db_write_authorized": false,
+  "boundary": {
+    "candidate_promotion": "not_performed",
+    "shared_or_production_database": "not_touched",
+    "migration_directory_changes": "none",
+    "roles_grants_retention_incident_controls": "disposable rehearsal only; nothing applied to a shared or production target",
+    "provider_credentials_live_calls_mcp_transport": "not_used",
+    "secret_values_in_evidence": false,
+    "dsn_commands": "sanitized with placeholder tokens"
+  },
+  "targets": [
+    {
+      "id": "apply_rollback",
+      "container": "p0-g5-rollback-20261129",
+      "image": "postgres:17-alpine",
+      "host": "127.0.0.1",
+      "port": 55450,
+      "database": "rehearsal",
+      "isolation": "disposable_local_docker",
+      "lifecycle": "created_and_removed",
+      "shared_or_production_writes": false
+    },
+    {
+      "id": "behavior_persistence",
+      "container": "p0-g5-evidence-final-20261129",
+      "image": "postgres:17-alpine",
+      "host": "127.0.0.1",
+      "port": 55453,
+      "database": "rehearsal",
+      "isolation": "disposable_local_docker",
+      "lifecycle": "created_and_removed",
+      "shared_or_production_writes": false
+    }
+  ],
+  "superseded_disposable_attempts": [
+    {
+      "ports": [55451, 55452],
+      "reason": "Probe runner validation and persistence ordering checks; not used as recorded evidence",
+      "containers_removed": true
+    }
+  ],
+  "prerequisites": {
+    "roles_created_on_disposable_clusters": [
+      {"name": "manifest_writer", "options": "NOLOGIN NOINHERIT"},
+      {"name": "manifest_reader", "options": "NOLOGIN NOINHERIT"},
+      {"name": "ledger_auditor", "options": "NOLOGIN NOINHERIT"}
+    ],
+    "role_creation_scope": "disposable cluster only; V0112 requires these roles and does not create or drop them"
+  },
+  "candidate_hashes": [
+    {
+      "version": "V0110",
+      "file": "V0110_rm04_run_manifest_ledger.sql",
+      "sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+      "statements": 7
+    },
+    {
+      "version": "V0111",
+      "file": "V0111_rm04_manifest_immutability.sql",
+      "sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51",
+      "statements": 5
+    },
+    {
+      "version": "V0112",
+      "file": "V0112_rm04_ledger_role_grants.sql",
+      "sha256": "5d7ca4dfb544009580ae15cca9e1b2f8abfa6a68884ba313051bab55798b6956",
+      "statements": 13
+    },
+    {
+      "version": "V0113",
+      "file": "V0113_rm04_ledger_governance_events.sql",
+      "sha256": "f9b26f525da884988efe2496d77e09fe23d7d1b19772af6da9afb888b18fd196",
+      "statements": 7
+    }
+  ],
+  "rollback_hashes": [
+    {
+      "version": "V0110",
+      "file": "V0110_rollback.sql",
+      "sha256": "89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935",
+      "statements": 4
+    },
+    {
+      "version": "V0111",
+      "file": "V0111_rollback.sql",
+      "sha256": "c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d",
+      "statements": 5
+    },
+    {
+      "version": "V0112",
+      "file": "V0112_rollback.sql",
+      "sha256": "bfe7dd20430341b38d7f5b5cf0a6e4d0a355cee13a3be1e162b844ff232a75b3",
+      "statements": 6
+    },
+    {
+      "version": "V0113",
+      "file": "V0113_rollback.sql",
+      "sha256": "519d231321e792a7bd7470cd2149b5e75e52a2f88c2f0f44c8bcfcc6e7633e86",
+      "statements": 5
+    }
+  ],
+  "static_preflight": {
+    "command": "python3 scripts/check_migration_candidates.py",
+    "result": "Candidates: 7; existing max V106; PASS (candidates consistent; NOT approved/applied)",
+    "exit_code": 0
+  },
+  "rehearsal_apply_verify_rollback": {
+    "command": "python3 scripts/rehearse_p0_full.py --dsn <DISPOSABLE_DSN> --draft V0110_rm04_run_manifest_ledger.sql --draft V0111_rm04_manifest_immutability.sql --draft V0112_rm04_ledger_role_grants.sql --draft V0113_rm04_ledger_governance_events.sql --drafts-dir docs/speckit-recovery/08-implementation-validation/sql-candidates --apply --verify --rollback --i-understand-disposable-target --out <EVIDENCE_JSON>",
+    "exit_code": 0,
+    "status": "applied_and_rolled_back",
+    "schema_statements": 273,
+    "init_inline_migrations": 35,
+    "versioned_migrations_available": 104,
+    "applied_drafts": [
+      "V0110_rm04_run_manifest_ledger.sql",
+      "V0111_rm04_manifest_immutability.sql",
+      "V0112_rm04_ledger_role_grants.sql",
+      "V0113_rm04_ledger_governance_events.sql"
+    ],
+    "rollbacks_applied_reverse_order": [
+      "V0113_rollback.sql",
+      "V0112_rollback.sql",
+      "V0111_rollback.sql",
+      "V0110_rollback.sql"
+    ],
+    "verification_after_apply": {
+      "audit.run_manifests": true,
+      "audit.run_outputs": true,
+      "audit.run_manifests_append_only": true,
+      "audit.run_outputs_append_only": true,
+      "V0112.manifest_writer.insert": true,
+      "V0112.manifest_reader.select": true,
+      "V0112.ledger_auditor.schema_migrations.select": true,
+      "audit.ledger_governance_events": true,
+      "audit.ledger_governance_events_append_only": true,
+      "public.schema_migrations": true
+    },
+    "verification_after_rollback": {
+      "audit.run_manifests": false,
+      "audit.run_outputs": false,
+      "audit.run_manifests_append_only": false,
+      "audit.run_outputs_append_only": false,
+      "V0112.manifest_writer.insert": false,
+      "V0112.manifest_reader.select": false,
+      "V0112.ledger_auditor.schema_migrations.select": false,
+      "audit.ledger_governance_events": false,
+      "audit.ledger_governance_events_append_only": false,
+      "public.schema_migrations": true
+    },
+    "out_of_scope_baseline_objects": "RM-01/02/03 baseline objects were not in this candidate scope and are not treated as rollback residue"
+  },
+  "applied_probe_target": {
+    "apply_command": "python3 scripts/rehearse_p0_full.py --dsn <DISPOSABLE_DSN> --draft V0110_rm04_run_manifest_ledger.sql --draft V0111_rm04_manifest_immutability.sql --draft V0112_rm04_ledger_role_grants.sql --draft V0113_rm04_ledger_governance_events.sql --drafts-dir docs/speckit-recovery/08-implementation-validation/sql-candidates --apply --verify --i-understand-disposable-target --out <EVIDENCE_JSON>",
+    "exit_code": 0,
+    "candidate_object_verification_all_true": true
+  },
+  "acl_privileges": {
+    "manifest_writer.run_manifests_insert": true,
+    "manifest_writer.run_manifests_update": false,
+    "manifest_writer.run_manifests_delete": false,
+    "manifest_reader.run_outputs_select": true,
+    "manifest_reader.run_manifests_insert": false,
+    "ledger_auditor.schema_migrations_select": true,
+    "public.run_manifests_select": false
+  },
+  "negative_role_probes": [
+    {"probe": "manifest_writer UPDATE run_manifests", "exit_code": 1, "sqlstate": "42501", "passed": true},
+    {"probe": "manifest_reader INSERT run_manifests", "exit_code": 1, "sqlstate": "42501", "passed": true},
+    {"probe": "ledger_auditor UPDATE schema_migrations", "exit_code": 1, "sqlstate": "42501", "passed": true}
+  ],
+  "run_keyed_persistence": {
+    "run_id": "p0-g5-exact-hash-20261129",
+    "manifest_hash": "de8b0c7c959afb999c68c1421cb816e52b6566d090c4fd2f433482fffbb9d122",
+    "outputs_requested": 3,
+    "dry_run_exit_code": 0,
+    "first_persist": {
+      "exit_code": 0,
+      "manifest_inserted": true,
+      "outputs_inserted": 3,
+      "read_only": false
+    },
+    "idempotent_rerun": {
+      "exit_code": 0,
+      "manifest_inserted": false,
+      "outputs_inserted": 0,
+      "read_only": false
+    },
+    "conflict_probe": {
+      "exit_code": 1,
+      "error": "run_id 'p0-g5-exact-hash-20261129' already exists with a different manifest_hash"
+    },
+    "read_back": {
+      "exit_code": 0,
+      "run_id": "p0-g5-exact-hash-20261129",
+      "manifest_hash_matches_persisted_hash": true,
+      "output_count": 3,
+      "output_kinds": ["score", "report", "ai_analysis"],
+      "read_only": true
+    },
+    "commands": [
+      "python3 scripts/persist_run_manifest.py --manifest <MANIFEST_JSON> --outputs <OUTPUTS_JSON> --dsn <DISPOSABLE_DSN> --dry-run --json",
+      "python3 scripts/persist_run_manifest.py --manifest <MANIFEST_JSON> --outputs <OUTPUTS_JSON> --dsn <DISPOSABLE_DSN> --persist --i-understand-ledger-write --recorded-by <RECORDER> --json",
+      "python3 scripts/show_run_ledger.py --run-id p0-g5-exact-hash-20261129 --dsn <DISPOSABLE_DSN> --json"
+    ]
+  },
+  "integrity": {
+    "before_append_only_probes": {
+      "exit_code": 0,
+      "run_count": 1,
+      "output_count": 3,
+      "issues": [],
+      "passed": true,
+      "read_only": true
+    },
+    "after_append_only_probes": {
+      "exit_code": 0,
+      "run_count": 1,
+      "output_count": 3,
+      "issues": [],
+      "passed": true,
+      "read_only": true
+    },
+    "command": "python3 scripts/check_manifest_ledger_integrity.py --dsn <DISPOSABLE_DSN> --json"
+  },
+  "append_only_probes": [
+    {"probe": "run_manifests UPDATE", "exit_code": 1, "sqlstate": "23000", "passed": true},
+    {"probe": "run_manifests DELETE", "exit_code": 1, "sqlstate": "23000", "passed": true},
+    {"probe": "run_outputs UPDATE", "exit_code": 1, "sqlstate": "23000", "passed": true},
+    {"probe": "run_outputs DELETE", "exit_code": 1, "sqlstate": "23000", "passed": true}
+  ],
+  "governance_event_probes": [
+    {"probe": "valid incident_opened", "exit_code": 0, "passed": true},
+    {"probe": "legal_hold_applied with approver equal to actor", "exit_code": 1, "sqlstate": "23514", "passed": true},
+    {"probe": "legal_hold_applied without dual_control", "exit_code": 1, "sqlstate": "23514", "passed": true},
+    {"probe": "valid legal_hold_applied with distinct approver and dual_control", "exit_code": 0, "passed": true},
+    {"probe": "purge_completed without export_ref", "exit_code": 1, "sqlstate": "23514", "passed": true},
+    {"probe": "valid purge_completed with export_ref", "exit_code": 0, "passed": true},
+    {"probe": "governance event UPDATE", "exit_code": 1, "sqlstate": "23000", "passed": true},
+    {"probe": "governance event DELETE", "exit_code": 1, "sqlstate": "23000", "passed": true}
+  ],
+  "final_row_counts": {
+    "audit.run_manifests": 1,
+    "audit.run_outputs": 3,
+    "audit.ledger_governance_events": 3
+  },
+  "probe_summary": {
+    "checks": 32,
+    "failed": 0,
+    "containers_removed": true
+  },
+  "fail_closed_checks": [
+    {
+      "command": "python3 scripts/check_manifest_ledger_policy.py --require-approved",
+      "exit_code": 1,
+      "output": "FAIL: --require-approved: policy is not approved",
+      "passed": true
+    },
+    {
+      "command": "python3 scripts/check_evidence_closeout.py --require-promotion-grade",
+      "exit_code": 1,
+      "output": "FAIL: promotion-grade closeout is not implemented; approvals and external acceptance evidence are required",
+      "passed": true
+    }
+  ],
+  "gate_disposition": {
+    "G4": "isolated_rehearsal_environment_verified; backup/restore and explicit target evidence for any non-isolated change remain pending",
+    "G5": "exact_hash_isolated_rehearsal_passed; this is rehearsal evidence only and does not authorize implementation",
+    "G1_G2_G3_G6_G7_G8_G9_G10_G11": "unchanged and still pending"
+  },
+  "claims": [
+    "V0110-V0113 apply, object verification, behavior probes, and reverse rollback passed under the exact recorded hashes on disposable databases",
+    "V0112 ACL checks and negative role probes passed on the disposable target",
+    "V0111 append-only triggers rejected direct UPDATE and DELETE with SQLSTATE 23000",
+    "V0113 constraints rejected approver overlap, missing dual control, and purge without export; valid events were appended and mutation was rejected with SQLSTATE 23000",
+    "Run-keyed persistence was idempotent for an identical payload, refused a hash conflict, read back matching hash and three outputs, and passed integrity before and after mutation probes"
+  ],
+  "non_claims": [
+    "No candidate was copied to sql/migrations or applied to a shared, staging, or production database",
+    "No role, grant, retention job, legal hold, purge, or incident control was applied outside disposable rehearsal containers",
+    "No implementation authorization, migration promotion, release, tag, cutover, performance claim, AC closure, or promotion-grade evidence was created",
+    "DEC-002/003/004/005 closure evidence, policy approval, named execution authorization, retention implementation, incident implementation, and production run-keyed integration remain pending"
+  ],
+  "claim_scope": "isolated_candidate_db_and_cli_rehearsal_only",
+  "status_note": "isolated_rehearsal_passed is not implementation authorization and is not promotion readiness"
+}

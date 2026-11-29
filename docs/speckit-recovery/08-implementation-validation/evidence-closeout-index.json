@@ -1,7 +1,7 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-29T17:08:52Z",
+  "generated_at_utc": "2026-11-29T19:14:55Z",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
@@ -14,7 +14,8 @@
     "isolated offline provider adapters are not live API/provider integration evidence",
     "MCP server integration is not implemented",
     "V0110/V0111 promotion approval package has self-declared multi-role sign-offs and an owner documentation waiver but remains pending implemented separation, DEC closure evidence, role/grant application, retention implementation, incident implementation, and production run-keyed integration evidence; runbook and V0113 are approved as proposed only",
-    "V0110/V0111 gated implementation authorization packet is draft_not_authorized_for_execution; its gate matrix is preparation only and supplies no execution authorization, implementation evidence, DEC closure evidence, AC closure, or promotion readiness"
+    "V0110/V0111 gated implementation authorization packet is draft_not_authorized_for_execution; its gate matrix is preparation only and supplies no execution authorization, implementation evidence, DEC closure evidence, AC closure, or promotion readiness",
+    "Exact-hash V0110-V0113 isolated rehearsal evidence passed in disposable containers only and does not close G1-G3 or G6-G11, create execution authorization, or make the packet promotion grade"
   ],
   "artifacts": [
     {
@@ -30,7 +31,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "7a63b22dc544ed1eda46d6331e2e340485c4ea8e03b7af0138d94cf944ddb8c6",
+      "sha256": "8378d6f23a5aa81273dc65fab6379745a10429306f70c1ef24754837dbbcc3a4",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -550,7 +551,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "a1272253e9c0559870d6cb19473cc3497c1d57e2df60b27945fef4d860ed2110",
+      "sha256": "3633d995aeabab37638ea60208e96e910b59e88b211a1425249f5706c92466f1",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -820,7 +821,7 @@
     {
       "id": "v0110-v0111-gated-implementation-packet-json",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.json",
-      "sha256": "7a176fe654a4fa2431eb8181e84500c62817365d95df072a69efe3d5d99daacb",
+      "sha256": "13fff85a07f66fb685f389de59f8e7f5f3efbdf8f96838103ee0c892842be40e",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Machine-readable gated implementation authorization packet draft with no execution authorization",
@@ -830,10 +831,20 @@
     {
       "id": "v0110-v0111-gated-implementation-packet-md",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.md",
-      "sha256": "59f91b027a86bd69809cdee0775d61908421c6762a72e86d1b8cba75c7ad6db1",
+      "sha256": "6ef49e449b26d471c9660a202c905c132ee6e5b329739d9133eb6a6b2444c0da",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Human-readable gated implementation authorization packet draft with gates, evidence envelope, stop conditions, and rollback boundaries",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "v0110-v0113-exact-hash-isolated-rehearsal",
+      "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0113-exact-hash-isolated-rehearsal-evidence-2026-11-29.json",
+      "sha256": "5de522895c654a35f277798e442d7436b1401acd3c0f96ee6991414113c1e6c4",
+      "kind": "candidate_rehearsal",
+      "claim_scope": "isolated_rehearsal",
+      "purpose": "Exact-hash V0110-V0113 disposable apply/verify/rollback, ACL, behavior, persistence, conflict, read-back, and integrity evidence with explicit non-authorization boundary",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     }

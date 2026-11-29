@@ -5,6 +5,7 @@
 | Packet ID | `V0110-V0111-GATED-IMPLEMENTATION-PACKET-2026-11-29` |
 | Status | **draft_not_authorized_for_execution** |
 | Generated | 2026-11-29T17:08:52Z |
+| Updated | 2026-11-29T19:14:55Z |
 | Promotion claim | **No** |
 | Promotion grade | **No** |
 | Implementation authorized | **No** |
@@ -44,7 +45,7 @@ Conditional future apply order: V0110, V0111, V0112, V0113. Conditional rollback
 | G2 Policy approval | Governance policy reaches an explicitly approved state and `--require-approved` succeeds | `draft_not_approved`; required flag fails as designed | Approved policy hash, authority, date, and successful read-only policy check |
 | G3 Execution authorization | Named authorization for each action, target, and environment; executor and approver recorded | No implementation authorization recorded; single-signer waiver is documentation only | Action ID, named executor, named approver, date, scope, and accepted residual risk; do not reuse the documentation waiver as proof of independent operation |
 | G4 Environment safety | Disposable database for rehearsal; backup/restore evidence and explicit target identity for any non-isolated change | Isolated rehearsals only; no shared/production target authorized | Sanitized host/database, driver, backup ID, tested restore evidence, and safety-check output |
-| G5 Rehearsal | Apply, verify, behavior probes, and rollback pass on a disposable database before any promotion | Earlier isolated evidence exists; rerun under the exact candidate hashes and target is required before execution | Rehearsal JSON, integrity/read-back output, append-only SQLSTATE `23000` probes, rollback verification |
+| G5 Rehearsal | Apply, verify, behavior probes, and rollback pass on a disposable database before any promotion | Exact-hash isolated rehearsal evidence refreshed; execution authorization still pending | `v0110-v0113-exact-hash-isolated-rehearsal-evidence-2026-11-29.json`; replay only under a separately named execution authorization |
 | G6 Migration promotion | Separate authorization copies candidates into `sql/migrations/`; migration ledger rows are verified after apply | Not performed | Promotion commit SHA, migration ledger rows, object verification, and CI evidence |
 | G7 Roles/grants | DBA provisions `manifest_writer`, `manifest_reader`, and `ledger_auditor` as `NOLOGIN NOINHERIT`; V0112 applied only after V0110/V0111; `PUBLIC` has no ledger privileges | Approved as proposed; not applied | `pg_roles` output, ACL verification, negative write probes, and V0112 apply evidence |
 | G8 Retention/legal hold | Approved minimum of 2555 days, legal-hold state, export-before-purge, named approval, and dual control implemented and tested | Approved as proposed; no job, hold, or purge implemented | Retention config hash, hold records, export reference, dual-control records, and negative purge probes |
@@ -175,6 +176,7 @@ Stop immediately and record the failed gate if any of the following occurs:
 - `incident-response-owner-decision-2026-11-29.md` and `incident-response-runbook-draft-2026-11-29.md`
 - `single-signer-separation-waiver-owner-decision-2026-11-29.md`
 - `provider-integration-isolated-evidence-2026-11-29.json`
+- `v0110-v0113-exact-hash-isolated-rehearsal-evidence-2026-11-29.json`
 - `p0-acceptance-evidence-tracker.md`
 - `execution-log.md`
 - `evidence-closeout-index.json`
