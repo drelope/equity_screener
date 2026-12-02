@@ -1,6 +1,6 @@
 {
   "schema": "manifest_ledger_governance/v1",
-  "status": "draft_not_approved",
+  "status": "approved",
   "policy_version": "0.1-draft",
   "deployment_role_mapping": {
     "status": "approved_as_proposed_not_applied",
@@ -160,5 +160,11 @@
     "DEC-002": "drelope / project owner / 2026-11-29T07:33:46Z / approved_as_proposed; closure evidence pending",
     "DEC-003": "drelope / project owner / 2026-11-29T07:33:46Z / approved_as_proposed; closure evidence pending",
     "DEC-005": "drelope / project owner / 2026-11-29T07:33:46Z / approved_as_proposed; closure evidence pending"
+  },
+  "approval": {
+    "approved_at": "2026-12-01T00:00:00Z",
+    "approved_by": "drelope",
+    "approver_role": "project owner",
+    "approval_gate": "G2"
   }
 }
