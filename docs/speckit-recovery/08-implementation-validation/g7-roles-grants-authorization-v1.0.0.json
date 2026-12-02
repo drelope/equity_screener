@@ -1,0 +1,137 @@
+{
+  "gate_id": "G7",
+  "gate_name": "Roles and Grants Authorization",
+  "gate_type": "privilege_control",
+  "status": "approved_conditional",
+  "title": "G7 DBA Least-Privilege Roles and Grants Authorization",
+  "summary": "Authorizes DBA provisioning of three NOLOGIN NOINHERIT roles (manifest_writer, manifest_reader, ledger_auditor) and application of V0112 grant controls for least-privilege ledger access.",
+  "decision_date_utc": "2026-12-02T00:54:09Z",
+  "approver": {
+    "name": "drelope",
+    "role": "project owner / DBA / least-privilege authority",
+    "approval_date_utc": "2026-12-02T00:54:09Z"
+  },
+  "roles_and_grants": {
+    "prerequisite_gate": "G6",
+    "dba_provisioned_roles": [
+      {
+        "role_name": "manifest_writer",
+        "role_type": "NOLOGIN NOINHERIT",
+        "permissions": [
+          "INSERT on public.run_manifest",
+          "INSERT on public.manifest_outputs"
+        ],
+        "restricted_permissions": [
+          "No UPDATE, DELETE, TRUNCATE on ledger tables",
+          "No DROP, ALTER table permissions"
+        ],
+        "purpose": "Application writer for manifest ledger"
+      },
+      {
+        "role_name": "manifest_reader",
+        "role_type": "NOLOGIN NOINHERIT",
+        "permissions": [
+          "SELECT on public.run_manifest",
+          "SELECT on public.manifest_outputs"
+        ],
+        "restricted_permissions": [
+          "No INSERT, UPDATE, DELETE, TRUNCATE",
+          "No schema modification"
+        ],
+        "purpose": "Read-only access for reporting and validation"
+      },
+      {
+        "role_name": "ledger_auditor",
+        "role_type": "NOLOGIN NOINHERIT",
+        "permissions": [
+          "SELECT on public.run_manifest",
+          "SELECT on public.manifest_outputs",
+          "SELECT on public.schema_migrations",
+          "SELECT on audit.ledger_governance_events (post-G9)"
+        ],
+        "restricted_permissions": [
+          "No INSERT, UPDATE, DELETE, TRUNCATE",
+          "No role creation or privilege grant"
+        ],
+        "purpose": "Audit and compliance review"
+      }
+    ],
+    "v0112_application": {
+      "version": "V0112",
+      "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0112_rm04_ledger_role_grants.sql",
+      "sha256": "5d7ca4dfb544009580ae15cca9e1b2f8abfa6a68884ba313051bab55798b6956",
+      "purpose": "Apply grant controls to manifest_writer, manifest_reader, ledger_auditor roles",
+      "prerequisite": "V0110 and V0111 must be applied before V0112",
+      "public_has_no_ledger_privileges": true
+    }
+  },
+  "privilege_verification": {
+    "required_tests": [
+      {
+        "test": "manifest_writer can INSERT into run_manifest and manifest_outputs",
+        "expected_result": "INSERT succeeds; row count increases by 1"
+      },
+      {
+        "test": "manifest_writer cannot UPDATE run_manifest",
+        "expected_result": "UPDATE returns SQLSTATE 23000 or permission denied; row count unchanged"
+      },
+      {
+        "test": "manifest_writer cannot DELETE from run_manifest",
+        "expected_result": "DELETE returns SQLSTATE 23000 or permission denied; row count unchanged"
+      },
+      {
+        "test": "manifest_reader can SELECT run_manifest and manifest_outputs",
+        "expected_result": "SELECT succeeds; row results returned"
+      },
+      {
+        "test": "manifest_reader cannot INSERT into run_manifest",
+        "expected_result": "INSERT returns permission denied; row count unchanged"
+      },
+      {
+        "test": "ledger_auditor can SELECT all ledger tables and schema_migrations",
+        "expected_result": "SELECT succeeds; audit trail rows returned"
+      },
+      {
+        "test": "PUBLIC role has no INSERT, UPDATE, DELETE on ledger tables",
+        "expected_result": "All DML attempts return permission denied"
+      }
+    ],
+    "verification_command": "SELECT grantee, privilege_type FROM information_schema.role_table_grants WHERE table_name IN ('run_manifest', 'manifest_outputs') ORDER BY grantee, privilege_type;"
+  },
+  "risk_tolerance": {
+    "critical_risks": 0,
+    "high_risks": 0,
+    "medium_risks": 1,
+    "risk_acceptance_statement": "Medium risk of privilege escalation if roles are reused elsewhere; mitigated by NOLOGIN NOINHERIT constraints and append-only database constraints",
+    "identified_risks": [
+      {
+        "risk_id": "G7-PR-001",
+        "severity": "Medium",
+        "description": "manifest_writer or manifest_reader roles reused for other databases or tables",
+        "mitigation": "NOLOGIN NOINHERIT prevents role login; append-only triggers prevent unauthorized DML; audit trail (post-G9) logs all privilege changes"
+      }
+    ]
+  },
+  "approval_signatures": {
+    "dba_approver": "drelope",
+    "dba_approver_role": "project owner / DBA / least-privilege authority",
+    "approval_date_utc": "2026-12-02T00:54:09Z"
+  },
+  "governance_references": {
+    "depends_on": [
+      "G6"
+    ],
+    "blocks": [
+      "G8",
+      "G9",
+      "G11"
+    ]
+  },
+  "audit_trail": {
+    "created_at": "2026-12-02T00:54:09.974Z",
+    "created_by": "drelope",
+    "status_changed_to_approved_conditional_at": "2026-12-02T00:54:09Z",
+    "status_changed_by": "drelope"
+  },
+  "notes": "Roles are provisioned by DBA before V0112 is applied. NOLOGIN NOINHERIT prevents interactive login. Rollback of V0112 revokes grants only; DBA-provisioned roles are retained."
+}

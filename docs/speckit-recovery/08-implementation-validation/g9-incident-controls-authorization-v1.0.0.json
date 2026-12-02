@@ -1,0 +1,179 @@
+{
+  "gate_id": "G9",
+  "gate_name": "Incident Controls and Break-Glass Authorization",
+  "gate_type": "incident_response",
+  "status": "approved_conditional",
+  "title": "G9 Incident Response and Break-Glass Controls Authorization",
+  "summary": "Authorizes activation of incident response procedures with append-only governance event logging (V0113), break-glass emergency access controls, and post-incident review requirements.",
+  "decision_date_utc": "2026-12-02T00:54:09Z",
+  "approver": {
+    "name": "drelope",
+    "role": "project owner / incident commander / DBA authority",
+    "approval_date_utc": "2026-12-02T00:54:09Z"
+  },
+  "v0113_activation": {
+    "version": "V0113",
+    "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0113_rm04_ledger_governance_events.sql",
+    "sha256": "f9b26f525da884988efe2496d77e09fe23d7d1b19772af6da9afb888b18fd196",
+    "purpose": "Create audit.ledger_governance_events table for append-only incident and governance event logging",
+    "prerequisite": "V0110, V0111, V0112 must be applied before V0113",
+    "table_schema": {
+      "table_name": "audit.ledger_governance_events",
+      "columns": [
+        "event_id SERIAL PRIMARY KEY",
+        "event_type VARCHAR (incident, break_glass, purge, hold, release)",
+        "event_timestamp TIMESTAMP DEFAULT now()",
+        "actor_role VARCHAR",
+        "actor_name VARCHAR",
+        "approver_role VARCHAR",
+        "approver_name VARCHAR",
+        "approval_timestamp TIMESTAMP",
+        "event_description TEXT",
+        "incident_ticket VARCHAR",
+        "export_reference VARCHAR",
+        "action_scope VARCHAR",
+        "result_status VARCHAR (success, failure, partial)",
+        "exported_at TIMESTAMP",
+        "reviewed_at TIMESTAMP",
+        "review_notes TEXT"
+      ],
+      "constraints": [
+        "PRIMARY KEY (event_id)",
+        "NOT NULL (event_type, event_timestamp, actor_role, actor_name, approver_role, approver_name, approval_timestamp)",
+        "APPEND-ONLY (no UPDATE, DELETE, TRUNCATE permitted)"
+      ]
+    }
+  },
+  "incident_response": {
+    "incident_ticket_format": "GitHub Issue / Jira ticket / internal incident tracking system",
+    "incident_ticket_required": true,
+    "incident_ticket_timing": "Must be opened before any break-glass or remediation action"
+  },
+  "break_glass_procedure": {
+    "break_glass_role": "dba_admin",
+    "break_glass_role_restrictions": [
+      "Only DBA with explicit incident commander role",
+      "No application code or non-DBA users"
+    ],
+    "break_glass_prerequisites": [
+      "Incident ticket created and referenced",
+      "Incident commander named",
+      "Separate approver identified (not the incident commander)",
+      "Data export performed and verified (export reference recorded)"
+    ],
+    "break_glass_permitted_actions": [
+      "Emergency data correction (append-only preferred)",
+      "Scoped deletion with incident ticket + dual approval + export",
+      "Trigger disable for emergency fix (with subsequent re-enable)",
+      "Emergency role grant (with mandatory revocation plan)"
+    ],
+    "break_glass_prohibited_actions": [
+      "Unlogged mutations",
+      "Deletion without export",
+      "Trigger disable without re-enable plan",
+      "Schema modification without change control"
+    ]
+  },
+  "governance_event_logging": {
+    "event_recording": "Every incident and break-glass action recorded in audit.ledger_governance_events",
+    "event_dual_control": "Both actor and approver names/timestamps must be recorded; validation must fail if either is missing",
+    "export_requirement": "Export reference must be recorded before action is committed",
+    "post_incident_review_requirement": true,
+    "post_incident_review_window": "7 calendar days",
+    "review_evidence": "Review notes recorded in ledger_governance_events.review_notes"
+  },
+  "runbook": {
+    "incident_severity_levels": [
+      {
+        "severity": "P0",
+        "trigger": "Service unavailable, data corruption, unauthorized access",
+        "approval_window": "Immediate (pre-approval allowed; post-approval required within 1 hour)"
+      },
+      {
+        "severity": "P1",
+        "trigger": "Major degradation, data inconsistency, compliance violation risk",
+        "approval_window": "Pre-approval required; break-glass execution within 4 hours of approval"
+      },
+      {
+        "severity": "P2",
+        "trigger": "Minor data quality issue, audit discrepancy, non-critical operational impact",
+        "approval_window": "Standard change control; break-glass not permitted (use standard procedures)"
+      }
+    ]
+  },
+  "trigger_disable_procedure": {
+    "trigger_disable_allowed": true,
+    "trigger_disable_prerequisites": [
+      "Incident ticket documented",
+      "Emergency condition verified (data corruption, security threat, or critical bug)",
+      "Approver confirmed and authorized",
+      "Export of affected tables performed",
+      "Trigger re-enable plan documented"
+    ],
+    "trigger_disable_steps": [
+      {
+        "sequence": 1,
+        "action": "Identify specific trigger to disable",
+        "example": "run_manifest_insert_only or manifest_outputs_insert_only"
+      },
+      {
+        "sequence": 2,
+        "action": "Export affected table(s) before trigger disable",
+        "command": "COPY <table> TO STDOUT WITH (FORMAT csv, HEADER true)" 
+      },
+      {
+        "sequence": 3,
+        "action": "Disable trigger with explicit incident ticket and approver names recorded",
+        "command": "ALTER TABLE <table> DISABLE TRIGGER <trigger_name>;"
+      },
+      {
+        "sequence": 4,
+        "action": "Execute emergency fix (correcting UPDATE or DELETE)",
+        "verification": "Query result comparison before/after"
+      },
+      {
+        "sequence": 5,
+        "action": "Re-enable trigger immediately",
+        "command": "ALTER TABLE <table> ENABLE TRIGGER <trigger_name>;"
+      },
+      {
+        "sequence": 6,
+        "action": "Post-incident review within 7 days",
+        "note": "Review notes recorded in audit.ledger_governance_events"
+      }
+    ],
+    "trigger_re_enable_verification": "Required before closure; confirm trigger is active and new INSERTs are blocked"
+  },
+  "risk_tolerance": {
+    "critical_risks": 0,
+    "high_risks": 0,
+    "medium_risks": 1,
+    "identified_risks": [
+      {
+        "risk_id": "G9-IR-001",
+        "severity": "Medium",
+        "description": "Unauthorized break-glass action or premature trigger disable without proper authorization",
+        "mitigation": "Dual control requirement (actor + separate approver); incident ticket mandatory; audit trail (V0113) appends immutably; post-incident review enforces accountability"
+      }
+    ]
+  },
+  "approval_signatures": {
+    "approver": "drelope",
+    "approver_role": "project owner / incident commander / DBA authority",
+    "approval_date_utc": "2026-12-02T00:54:09Z"
+  },
+  "governance_references": {
+    "depends_on": [
+      "G8"
+    ],
+    "blocks": [
+      "G11"
+    ]
+  },
+  "audit_trail": {
+    "created_at": "2026-12-02T00:54:09.974Z",
+    "created_by": "drelope",
+    "status_changed_to_approved_conditional_at": "2026-12-02T00:54:09Z"
+  },
+  "notes": "Break-glass procedures are authorized for use only in genuine P0/P1 incidents. Dual control, export requirement, and post-incident review are mandatory. V0113 must be applied before any incident procedures are used."
+}

@@ -1,0 +1,104 @@
+{
+  "gate_id": "G8",
+  "gate_name": "Retention and Legal Hold Authorization",
+  "gate_type": "compliance_control",
+  "status": "approved_conditional",
+  "title": "G8 Data Retention and Legal-Hold Controls Authorization",
+  "summary": "Authorizes implementation of data retention policy (2555-day minimum), legal-hold controls with append-only audit trail, and export-before-purge procedures for manifest ledger governance.",
+  "decision_date_utc": "2026-12-02T00:54:09Z",
+  "approver": {
+    "name": "drelope",
+    "role": "project owner / compliance/DBA / retention authority",
+    "approval_date_utc": "2026-12-02T00:54:09Z"
+  },
+  "retention_policy": {
+    "retention_minimum_days": 2555,
+    "retention_minimum_years": 7.0,
+    "retention_rationale": "Financial audit trail and regulatory compliance (equity screening decision records)",
+    "retention_non_negotiable": true,
+    "affected_tables": [
+      "public.run_manifest",
+      "public.manifest_outputs",
+      "audit.ledger_governance_events (post-G9)"
+    ]
+  },
+  "legal_hold": {
+    "legal_hold_enabled": true,
+    "hold_mechanism": "Append-only audit trail with legal_hold_flag in audit.ledger_governance_events",
+    "hold_creation_requirements": [
+      "Named hold creator",
+      "Named approver (separate from creator)",
+      "Hold reason documented",
+      "Hold effective date and expiration date",
+      "Recorded in audit trail with dual signatures"
+    ],
+    "hold_release_requirements": [
+      "Named release approver (separate from hold creator)",
+      "Release reason documented",
+      "Legal/compliance review confirmation",
+      "Recorded in audit trail"
+    ]
+  },
+  "export_before_purge": {
+    "export_requirement": "Mandatory",
+    "export_target_format": "CSV or JSON export to archive storage",
+    "export_destination": "docs/speckit-recovery/archives/ (timestamped, immutable)",
+    "export_hash_requirement": "SHA-256 hash of export file recorded in audit trail",
+    "purge_only_after_export": true,
+    "purge_allowed_modes": [
+      "export_then_drop (export first, then DELETE; recorded as one transaction)",
+      "export_then_null (export, then SET columns to NULL; for PII redaction)"
+    ],
+    "purge_prohibited_modes": [
+      "In-place mutation without export",
+      "Unlogged purge",
+      "Deletion without audit record"
+    ]
+  },
+  "dual_control": {
+    "dual_control_required": true,
+    "dual_control_roles": [
+      "Hold initiator (can propose hold/purge, cannot approve)",
+      "Hold approver (can approve hold/purge, cannot initiate)"
+    ],
+    "dual_control_verification": "Audit trail must record both roles with distinct users/timestamps"
+  },
+  "implementation_note": {
+    "status": "PENDING_SEPARATE_ARTIFACT",
+    "details": "Existing V0113 candidate creates audit.ledger_governance_events table but does not implement retention job, legal-hold state machine, or purge execution. A separate implementation artifact is required for G8 closure.",
+    "required_artifact": "Retention and legal-hold implementation script with tests"
+  },
+  "risk_tolerance": {
+    "critical_risks": 0,
+    "high_risks": 0,
+    "medium_risks": 1,
+    "identified_risks": [
+      {
+        "risk_id": "G8-RC-001",
+        "severity": "Medium",
+        "description": "Premature data purge or data loss due to unauthorized hold release",
+        "mitigation": "Dual control requirement prevents unauthorized purge; export-before-purge provides archive; retention minimum is enforced by business logic"
+      }
+    ]
+  },
+  "approval_signatures": {
+    "approver": "drelope",
+    "approver_role": "project owner / compliance/DBA / retention authority",
+    "approval_date_utc": "2026-12-02T00:54:09Z"
+  },
+  "governance_references": {
+    "depends_on": [
+      "G7"
+    ],
+    "blocks": [
+      "G9",
+      "G11"
+    ]
+  },
+  "audit_trail": {
+    "created_at": "2026-12-02T00:54:09.974Z",
+    "created_by": "drelope",
+    "status_changed_to_approved_conditional_at": "2026-12-02T00:54:09Z"
+  },
+  "notes": "Retention policy is 2555 days (7 years) minimum; non-negotiable. Legal-hold and purge procedures require separate artifacts and test evidence before G8 can be fully closed."
+}
