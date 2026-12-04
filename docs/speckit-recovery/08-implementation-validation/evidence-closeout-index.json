@@ -1,7 +1,8 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-29T19:14:55Z",
+  "generated_at_utc": "2026-12-03T23:50:00Z",
+  "validation_note": "G2 policy authorization completed from the existing signed approval record and approved policy; scripts/check_evidence_closeout.py now validates the approved policy plus G2 authorization evidence. Promotion remains explicitly out of scope.",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
@@ -14,14 +15,14 @@
     "isolated offline provider adapters are not live API/provider integration evidence",
     "MCP server integration is not implemented",
     "V0110/V0111 promotion approval package has self-declared multi-role sign-offs and an owner documentation waiver but remains pending implemented separation, DEC closure evidence, role/grant application, retention implementation, incident implementation, and production run-keyed integration evidence; runbook and V0113 are approved as proposed only",
-    "V0110/V0111 gated implementation authorization packet is draft_not_authorized_for_execution; its gate matrix is preparation only and supplies no execution authorization, implementation evidence, DEC closure evidence, AC closure, or promotion readiness",
-    "Exact-hash V0110-V0113 isolated rehearsal evidence passed in disposable containers only and does not close G1-G3 or G6-G11, create execution authorization, or make the packet promotion grade"
+    "Exact-hash V0110-V0113 isolated rehearsal evidence passed in disposable containers only and does not close G1-G3 or G6-G11, create execution authorization, or make the packet promotion grade",
+    "V0110/V0111 gated packet reconciled as staging-only runbook under approved G3 v1.0.0; this does not authorize promotion, production/shared writes, G6-G11, V0112/V0113, roles/grants, retention, incident controls, production integration, AC closure, or performance claims"
   ],
   "artifacts": [
     {
       "id": "status",
       "path": "docs/speckit-recovery/08-implementation-validation/STATUS-2026-11-16.md",
-      "sha256": "1c0795ed5838822f2b8cbe38f6486434de071977e61d7170de3b2eab25d25ed5",
+      "sha256": "62d86fb6f6abd05b40cb2fe776b2fcd5bf69eda93b57591fdf917a38a7041f91",
       "kind": "status_snapshot",
       "claim_scope": "workspace_status",
       "purpose": "Current workspace execution status and non-claims",
@@ -31,7 +32,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "8378d6f23a5aa81273dc65fab6379745a10429306f70c1ef24754837dbbcc3a4",
+      "sha256": "9721b6a199a9be59a3a5d54bcdde5e5cca027a71c54ea180116d47cf3ff4f488",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -61,7 +62,7 @@
     {
       "id": "governance-policy-template",
       "path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-template.json",
-      "sha256": "82627857db27b6e242655177cf932f243cd0bd632b81b45ffa62e025518d0a43",
+      "sha256": "8c60056718d75af158234a13bbd45224a3fb9beaba1d5a71c68e7f377d7b8e3f",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft role/grant/retention/incident invariants",
@@ -71,7 +72,7 @@
     {
       "id": "governance-policy-draft",
       "path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-draft.md",
-      "sha256": "02786c10e2cfb4c4842c5c7486be8e34fe03f31a3308c34784c178df3af20c44",
+      "sha256": "71ee8197d527d6d1c7ce1e8bbdd1e22e0b462c53bb900853044bc624e48a353e",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Governance policy rationale and approval checklist",
@@ -81,7 +82,7 @@
     {
       "id": "ledger-persistence-draft",
       "path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-persistence-draft.md",
-      "sha256": "6122db1d1860500d07c98d61428a1302aacefe0431f0f33bbf8b27155a0b9cec",
+      "sha256": "d7cedb189d7abeb5d43eb97c1ceab064b4d335e19dc5cacabff9d1abf594d21a",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "Opt-in ledger persistence design and read/integrity paths",
@@ -164,7 +165,7 @@
       "sha256": "bd9639b163eb1a5875e6e2e6d38d3fc36d24e502e2be9f49b6832dc34087355b",
       "kind": "candidate_rehearsal",
       "claim_scope": "isolated_rehearsal",
-      "purpose": "V0107–V0110 apply/verify/rollback evidence",
+      "purpose": "V0107\u2013V0110 apply/verify/rollback evidence",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     },
@@ -234,7 +235,7 @@
       "sha256": "fc8bcf4ee9a9d4ae026b2046c3a7bfcaf8c5b11410115d7599483e495a919554",
       "kind": "candidate_rehearsal",
       "claim_scope": "isolated_rehearsal",
-      "purpose": "Full V0107–V0113 apply/rollback evidence",
+      "purpose": "Full V0107\u2013V0113 apply/rollback evidence",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     },
@@ -311,7 +312,7 @@
     {
       "id": "evidence-gate",
       "path": "scripts/check_evidence_closeout.py",
-      "sha256": "6ae0e12193904077d27694460aca876f1228b8d32315087f9da240d42171a583",
+      "sha256": "ce0889213edbff649dc809eec02f1be36c31db145b4cd8dcb39e35313067678e",
       "kind": "ci_gate",
       "claim_scope": "ci_gate",
       "purpose": "Non-promotion evidence closeout checker",
@@ -551,7 +552,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "3633d995aeabab37638ea60208e96e910b59e88b211a1425249f5706c92466f1",
+      "sha256": "515d78ef4bcca35c695d44b2d6e635346abf227dfda72011b1f8b865331b94c0",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -731,7 +732,7 @@
     {
       "id": "v0110-v0111-promotion-package-json",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.json",
-      "sha256": "3e46777bd942199db6ea3aa356d6549643b7102317052d45c984ae0281f78b89",
+      "sha256": "1c102792d791e22e4d72571e613c7d160d5f6b040512fdd483e16cf35cde82d5",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Machine-readable V0110/V0111 promotion approval package draft",
@@ -741,7 +742,7 @@
     {
       "id": "v0110-v0111-promotion-package-md",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.md",
-      "sha256": "b51a7c9a3088056cb4bdc1a6eac0bbd474892f808a4636eba53dcada523424f9",
+      "sha256": "f4486f92fb8039e60efb16a5341ff8a986a5c4929e4c68f22efe40e0d05e4dc1",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Human-readable V0110/V0111 promotion approval package draft",
@@ -791,7 +792,7 @@
     {
       "id": "incident-response-runbook",
       "path": "docs/speckit-recovery/08-implementation-validation/incident-response-runbook-draft-2026-11-29.md",
-      "sha256": "e29043a76fb727ecf34aba5aec92e4b3c437f0e319bfcb7dc6414cc227b498cd",
+      "sha256": "b49f01005e4db16a2c7138a4f59c45bb70d8c5a2f902a3b88f197f5b9d6637ba",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Approved-as-proposed break-glass response path with dual control, export-before-mutation, and retained evidence",
@@ -821,22 +822,22 @@
     {
       "id": "v0110-v0111-gated-implementation-packet-json",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.json",
-      "sha256": "13fff85a07f66fb685f389de59f8e7f5f3efbdf8f96838103ee0c892842be40e",
+      "sha256": "9b2da79994214a0820d0eb3fa04ecd4a72cc5f66f8d343856243c7e635a4f97b",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
-      "purpose": "Machine-readable gated implementation authorization packet draft with no execution authorization",
+      "purpose": "Machine-readable gated implementation authorization packet reconciled staging-only V0110/V0111 runbook under G3 v1.0.0 with no promotion/production authorization",
       "promotion_claim": false,
-      "status": "draft_not_promotion_grade"
+      "status": "active_non_promotion"
     },
     {
       "id": "v0110-v0111-gated-implementation-packet-md",
       "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.md",
-      "sha256": "6ef49e449b26d471c9660a202c905c132ee6e5b329739d9133eb6a6b2444c0da",
+      "sha256": "b3870652f4915639621544d2a5e8c84691a330c22b19796d897a88cfe0b73da5",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
-      "purpose": "Human-readable gated implementation authorization packet draft with gates, evidence envelope, stop conditions, and rollback boundaries",
+      "purpose": "Human-readable gated implementation authorization packet reconciled as a staging-only V0110/V0111 runbook under G3 v1.0.0, with gates, evidence envelope, stop conditions, and rollback boundaries",
       "promotion_claim": false,
-      "status": "draft_not_promotion_grade"
+      "status": "active_non_promotion"
     },
     {
       "id": "v0110-v0113-exact-hash-isolated-rehearsal",
@@ -847,6 +848,16 @@
       "purpose": "Exact-hash V0110-V0113 disposable apply/verify/rollback, ACL, behavior, persistence, conflict, read-back, and integrity evidence with explicit non-authorization boundary",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "g3-implementation-execution-authorization-v1-0-0",
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json",
+      "sha256": "d25bbc731ae7b91310b1d8ba4a48db1f047464f8c6f6d9e03a41c480732a903d",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Approved G3 execution authorization limited to staging-only V0110/V0111 with named executor/approver, hashes, scope, and stop conditions",
+      "promotion_claim": false,
+      "status": "active_non_promotion"
     }
   ]
 }

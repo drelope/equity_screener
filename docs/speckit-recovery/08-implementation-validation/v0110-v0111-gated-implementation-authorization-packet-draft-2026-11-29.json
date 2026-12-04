@@ -1,13 +1,13 @@
 {
   "schema": "implementation_authorization_packet_draft/v1",
   "id": "V0110-V0111-GATED-IMPLEMENTATION-PACKET-2026-11-29",
-  "status": "draft_not_authorized_for_execution",
+  "status": "superseded_for_staging_v0110_v0111_execution",
   "generated_at_utc": "2026-11-29T17:08:52Z",
-  "updated_at_utc": "2026-11-29T19:14:55Z",
+  "updated_at_utc": "2026-12-02T00:54:09Z",
   "purpose": "Define gates, evidence, and stop conditions for future implementation only",
   "promotion_claim": false,
   "promotion_grade": false,
-  "implementation_authorized": false,
+  "implementation_authorized": true,
   "production_or_shared_db_write_authorized": false,
   "candidates": [
     {
@@ -74,15 +74,16 @@
       "id": "G2",
       "name": "policy_approval",
       "requirement": "Governance policy is explicitly approved and require-approved check succeeds",
-      "current_status": "draft_not_approved",
-      "evidence_required": "Approved policy hash, authority, date, and successful read-only policy check"
+      "current_status": "approved_2026-12-01_signed_approval_and_require_approved_exit_0_recorded_2026-12-03",
+      "evidence_required": "Approved policy hash, authority, date, and successful read-only policy check recorded in g2-approved-policy-authorization.json and g2-policy-require-approved-check-2026-12-03.json"
     },
     {
       "id": "G3",
       "name": "execution_authorization",
       "requirement": "Each future action has named executor, named approver, date, scope, and target",
-      "current_status": "not_authorized",
-      "evidence_required": "Scope-limited authorization record; documentation waiver is not execution authorization"
+      "current_status": "approved_staging_only_v0110_v0111",
+      "evidence_required": "Recorded in g3-implementation-execution-authorization-v1.0.0.json; scope limited to staging V0110/V0111; G2 approved; staging prerequisites and residual risk noted",
+      "evidence_record": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json"
     },
     {
       "id": "G4",
@@ -95,8 +96,8 @@
       "id": "G5",
       "name": "rehearsal",
       "requirement": "Apply, verify, behavior probes, and rollback pass under exact candidate hashes",
-      "current_status": "exact_hash_isolated_rehearsal_evidence_refreshed_authorization_still_pending",
-      "evidence_required": "Recorded in v0110-v0113-exact-hash-isolated-rehearsal-evidence-2026-11-29.json; replay only under a separately named execution authorization"
+      "current_status": "exact_hash_isolated_rehearsal_evidence_refreshed_execution_authorized_for_staging_v0110_v0111_only",
+      "evidence_required": "v0110-v0113-exact-hash-isolated-rehearsal-evidence-2026-11-29.json; execution only within G3 v1.0.0 staging scope"
     },
     {
       "id": "G6",
@@ -154,7 +155,7 @@
     "git -c core.whitespace=cr-at-eol diff --check"
   ],
   "expected_fail_closed_results": {
-    "check_manifest_ledger_policy_require_approved": "exit 1 until policy approval",
+    "check_manifest_ledger_policy_require_approved": "exit 0; G2 approval recorded 2026-12-03 from signed approval and approved policy",
     "check_evidence_closeout_require_promotion_grade": "fail by design until acceptance evidence exists"
   },
   "evidence_envelope_fields": [
@@ -183,7 +184,7 @@
     "candidate or rollback drift",
     "missing named closure, approval, or authorization evidence",
     "documentation waiver used as execution authorization",
-    "governance policy still draft_not_approved or require-approved failure",
+    "G2 policy authorization missing/not approved or require-approved failure",
     "shared/production target or unapproved DSN override",
     "missing backup or tested restore evidence",
     "non-green CI on the exact implementation commit",
@@ -218,11 +219,42 @@
     "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md"
   ],
   "non_claims": [
-    "This packet is prepared only and does not authorize execution",
-    "No candidate was copied to sql/migrations or applied",
-    "No role, grant, retention job, legal hold, purge, incident log, or trigger bypass was created",
-    "No shared/production database write, provider credential, live provider call, MCP server, or production API/pipeline write is authorized",
-    "The owner waiver is documentation-only and does not create independent review or control operation",
-    "No AC-P0-07 or AC-P0-08 closure, release, tag, cutover, or performance claim is made"
-  ]
+    "This packet is superseded as a draft-not-authorized record only for staging-only V0110/V0111 execution explicitly authorized by G3 v1.0.0",
+    "No production/shared DB write, migration promotion, release, tag, cutover, or performance claim is authorized",
+    "No V0112/V0113 role/grant/retention/incident execution is authorized by G3 v1.0.0",
+    "No AC-P0-07 or AC-P0-08 closure or promotion-grade evidence is claimed",
+    "G1/G6-G11 gates remain pending except as narrowly recorded; G2 policy approval is complete; G3 v1.0.0 covers staging V0110/V0111 only and its staging prerequisites remain separate"
+  ],
+  "authorized_scope": {
+    "scope": "staging_only_v0110_v0111_execution",
+    "authorized_by": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json",
+    "authorization_status": "approved",
+    "authorization_date_utc": "2026-12-02T00:54:09Z",
+    "named_executor": "drelope",
+    "named_approver": "drelope",
+    "environment_class": "staging",
+    "target_database": "equity_screener_staging",
+    "target_host_sanitized": "staging-postgres-db.internal",
+    "authorized_versions": [
+      "V0110",
+      "V0111"
+    ],
+    "authorized_candidate_hashes": {
+      "V0110": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+      "V0111": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51"
+    },
+    "restrictions": [
+      "No production/shared database writes",
+      "No V0112/V0113 apply, role/grant, retention/legal-hold, or incident-control execution without separate authorization",
+      "No migration promotion/release/tag/cutover",
+      "No promotion, AC closure, or performance claim",
+      "Any scope/hash/target/environment deviation is a stop condition"
+    ]
+  },
+  "supersession": {
+    "superseded_draft_status": "draft_not_authorized_for_execution",
+    "superseded_by": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json",
+    "superseded_at_utc": "2026-12-02T00:54:09Z",
+    "reason": "Narrow staging-only V0110/V0111 execution authorization recorded; packet retained as runbook/status artifact with fail-closed boundaries."
+  }
 }

@@ -177,8 +177,8 @@ def check_live_draft_state(root: Path) -> list[str]:
             root
             / "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-template.json",
             "status",
-            "draft_not_approved",
-            "ledger governance policy must remain draft_not_approved",
+            "approved",
+            "ledger governance policy must be approved after G2 completion",
             False,
         ),
     ]
@@ -191,6 +191,37 @@ def check_live_draft_state(root: Path) -> list[str]:
         value = data.get(field)
         if (must_not_equal and value == forbidden) or (not must_not_equal and value != forbidden):
             errs.append(message)
+
+    g2_path = (
+        root
+        / "docs/speckit-recovery/08-implementation-validation/g2-approved-policy-authorization.json"
+    )
+    try:
+        g2 = load_index(g2_path)
+    except Exception as exc:  # noqa: BLE001
+        errs.append(f"unreadable {g2_path.name}: {exc}")
+    else:
+        if g2.get("status") != "approved":
+            errs.append("G2 policy authorization must be approved")
+        if g2.get("evidence_sufficient") is not True:
+            errs.append("G2 policy authorization must have sufficient evidence")
+        if g2.get("authorization_granted") is not True:
+            errs.append("G2 policy authorization must grant authorization")
+        subject = g2.get("subject_policy")
+        if not isinstance(subject, dict):
+            errs.append("G2 policy authorization subject_policy must be an object")
+        else:
+            if subject.get("policy_status_observed") != "approved":
+                errs.append("G2 policy authorization must observe approved policy status")
+            if subject.get("require_approved_check_exit_code") != 0:
+                errs.append(
+                    "G2 policy authorization must record a successful --require-approved check"
+                )
+            policy_path = _relative_path(root, subject.get("policy_file_path"))
+            if policy_path is None or not policy_path.is_file():
+                errs.append("G2 policy authorization policy file is missing")
+            elif subject.get("policy_file_sha256") != sha256_file(policy_path):
+                errs.append("G2 policy authorization policy file hash mismatch")
 
     contract = (
         root / "docs/speckit-recovery/08-implementation-validation/promotion-gate-contract-draft.md"

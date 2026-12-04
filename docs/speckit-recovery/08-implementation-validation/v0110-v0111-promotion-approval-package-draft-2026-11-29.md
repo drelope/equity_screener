@@ -10,9 +10,9 @@
 | Migration application | **not_applied** |
 | Implementation authorized | **No** |
 | Machine-readable package | `v0110-v0111-promotion-approval-package-draft-2026-11-29.json` |
-| Gated implementation packet | `v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.md` and `.json` |
+| Gated implementation packet | `v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.md` and `.json` (reconciled runbook; active G3: `g3-implementation-execution-authorization-v1.0.0.json`, staging-only V0110/V0111) |
 
-This package prepares evidence and approval material for the V0110/V0111 promotion change. It does not approve, apply, copy to `sql/migrations/`, or make the candidates promotion-ready. The linked gated implementation packet defines the future authorization gates, evidence envelope, stop conditions, and rollback boundaries; it also records that no implementation or production/shared DB write is authorized.
+This package prepares evidence and approval material for the V0110/V0111 promotion change. It does not approve, apply, copy to `sql/migrations/`, or make the candidates promotion-ready. The linked gated implementation packet defines the authorization gates, evidence envelope, stop conditions, and rollback boundaries and was reconciled on 2026-12-02T00:54:09Z to active G3 v1.0.0. G3 v1.0.0 authorizes staging-only V0110/V0111 execution only; production/shared DB writes, promotion, release, tag, cutover, AC closure, V0112/V0113, roles/grants, retention, incident controls, and production integration remain unauthorized by this package.
 
 ## Candidate Identification
 
@@ -32,7 +32,7 @@ V0110 creates `audit.run_manifests` and `audit.run_outputs`. V0111 depends on V0
 | DEC-003 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; policy versioning/post-hoc invalidation outcome approved; closure evidence due 2026-12-15 |
 | DEC-004 | Approved as proposed, not implemented | `drelope` as DEC-004 Quant approver, 2026-11-29T09:10:20Z; gross/net, cost/cash, and exposure-matched benchmark outcome approved; assumptions, metrics, and closure evidence pending |
 | DEC-005 | Approved as proposed; evidence due | `drelope / project owner`, 2026-11-29T07:33:46Z; `rule_scoring_v1` remains default until explicit promotion; evidence package pending |
-| Role/grant policy | Approved as proposed, not applied | `drelope / project owner` and DBA approved direct role mapping and V0112 candidate on 2026-11-29T07:59:33Z; policy template remains `draft_not_approved` pending implementation and independent approval evidence |
+| Role/grant policy | Approved policy; implementation not applied | `drelope / project owner` and DBA approved direct role mapping and V0112 candidate on 2026-11-29T07:59:33Z; G2 policy authorization completed 2026-12-03; no role or grant has been applied |
 | Retention policy | Approved as proposed, not implemented | `drelope / project owner` approved `minimum_days=2555`, legal hold, and export-then-drop purge with approval and dual control on 2026-11-29T08:18:33Z; no retention job or purge is authorized |
 | Incident response | Approved as proposed, not implemented | `drelope / project owner` approved the break-glass runbook and V0113 governance-event candidate on 2026-11-29T08:38:24Z; no incident log or operational procedure is implemented |
 | Candidate isolation | Pass | `check_migration_candidates.py` reports candidates consistent and NOT approved/applied |
@@ -109,5 +109,5 @@ All six capacities were explicitly self-declared by `drelope`; this is recorded 
 - No role, grant, retention job, legal hold, or incident log was created.
 - No DEC-002/003/004/005 closure evidence was fabricated beyond recorded outcome approvals.
 - Self-declared multi-role sign-off and owner waiver do not claim independent review, separation of duties, implementation, closure evidence, or promotion readiness.
-- The gated implementation packet is a preparation artifact only; it does not authorize execution, promotion, a shared/production write, provider credential use, MCP transport, or AC closure.
+- The gated implementation packet was reconciled as a staging-only V0110/V0111 runbook under G3 v1.0.0; it does not authorize promotion, a shared/production write, provider credential use, MCP transport, or AC closure.
 - No AC-P0-07 or AC-P0-08 closure, release, tag, cutover, or performance claim is made.

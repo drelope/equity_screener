@@ -90,4 +90,4 @@ It is **not** approval, enforcement, or operational evidence.
 - V0112/V0113 candidate SQL exists and direct role mapping is approved as proposed; no candidate was applied.
 - No retention job, legal-hold mechanism, purge procedure, or incident log table.
 - No shared/production database test of role boundaries; isolated rehearsals only.
-- No full policy approval record; `status` remains `draft_not_approved`.
+- G2 policy authorization completed 2026-12-03; the governance policy template is approved. Role/grant, retention, and incident implementation remain not applied.

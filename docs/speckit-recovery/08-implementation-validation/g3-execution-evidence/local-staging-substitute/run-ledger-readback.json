@@ -1,0 +1,121 @@
+{
+  "manifest": {
+    "code_dirty": true,
+    "code_sha": "65c07def52da84e6e8141a2ed7d2e51554f38089",
+    "created_at_utc": "2026-12-03 23:30:32+00:00",
+    "environment": {
+      "container": "stage_postgres",
+      "dependency_lock_hashes": {
+        "lock_strategy": "exact_pins_plus_lock_sha256",
+        "lock_strategy_version": "1.0.0",
+        "platform_machine": "x86_64",
+        "platform_python": "3.12.11",
+        "platform_system": "Linux",
+        "requirements-dev.lock.txt": "fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa",
+        "requirements.lock.txt": "fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa"
+      },
+      "image": "postgres:17.11",
+      "not_staging": true,
+      "scope": "local_staging_substitute",
+      "staging_target_touched": false
+    },
+    "git_branch": null,
+    "input_refs": {
+      "V0110_sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+      "V0111_sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51"
+    },
+    "manifest_hash": "0df8e344e4c814f78df74d88d2e7cddc2172a55da64d2d513f253770ba689e22",
+    "manifest_json": {
+      "acceptance_policy": {
+        "hash": null,
+        "id": null,
+        "version": null
+      },
+      "code": {
+        "dirty": true,
+        "sha": "65c07def52da84e6e8141a2ed7d2e51554f38089"
+      },
+      "config": {},
+      "created_at_utc": "2026-12-03T23:30:32Z",
+      "environment": {
+        "container": "stage_postgres",
+        "dependency_lock_hashes": {
+          "lock_strategy": "exact_pins_plus_lock_sha256",
+          "lock_strategy_version": "1.0.0",
+          "platform_machine": "x86_64",
+          "platform_python": "3.12.11",
+          "platform_system": "Linux",
+          "requirements-dev.lock.txt": "fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa",
+          "requirements.lock.txt": "fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa"
+        },
+        "image": "postgres:17.11",
+        "not_staging": true,
+        "scope": "local_staging_substitute",
+        "staging_target_touched": false
+      },
+      "hashes": {
+        "config_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "environment_hash": "b02f3021bd0172ade67a570bb6af54ed3aef3320f5a7a3d06a41a4186b3ad26d",
+        "inputs_hash": "d72e2ec47af43d650d14f3ec6be57a5bf76f3394757f2078d378f03aa9e4dfe0",
+        "manifest_core_hash": "46a0f7c9b4bece7b9450ff1142d1456188a92eb35d68c91e50f3c63030ee5c9e",
+        "parameters_hash": "38b94f9e1d4f47a98662720898f5ee5c95edb0dadcc0127b5835ba3cfd50e3e4"
+      },
+      "inputs": {
+        "V0110_sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+        "V0111_sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51"
+      },
+      "notes": null,
+      "outputs": {
+        "ledger": "local-stage://g3-local-staging-substitute-20261203/output-1"
+      },
+      "parameters": {
+        "candidate": "V0110/V0111",
+        "rehearsal": false,
+        "substitute": true
+      },
+      "resolved_as_of": null,
+      "run_id": "g3-local-staging-substitute-20261203",
+      "run_type": "g3_local_staging_substitute",
+      "status": "created"
+    },
+    "output_refs": {
+      "ledger": "local-stage://g3-local-staging-substitute-20261203/output-1"
+    },
+    "parameters": {
+      "candidate": "V0110/V0111",
+      "rehearsal": false,
+      "substitute": true
+    },
+    "recorded_at": "2026-12-03 23:30:37.352968+00:00",
+    "recorded_by": "g3-local-staging-substitute",
+    "resolved_as_of": null,
+    "run_id": "g3-local-staging-substitute-20261203",
+    "run_type": "g3_local_staging_substitute",
+    "status": "created"
+  },
+  "output_count": 1,
+  "outputs": [
+    {
+      "content_hash": "3e236a417fca70a6eb1cd4182802262f5bf6d784a3fbb647bc8b31873bc730a0",
+      "created_at_utc": "2026-12-03 23:30:37+00:00",
+      "entity_id": null,
+      "entity_type": null,
+      "metadata": {
+        "local_substitute": true,
+        "promotion_claim": false
+      },
+      "output_id": 1,
+      "output_kind": "local_substitute_output",
+      "recorded_at": "2026-12-03 23:30:37.352968+00:00",
+      "run_id": "g3-local-staging-substitute-20261203",
+      "storage_ref": "local-stage://g3-local-staging-substitute-20261203/output-1"
+    }
+  ],
+  "read_only": true,
+  "run_id": "g3-local-staging-substitute-20261203",
+  "target": {
+    "database": "equity_screener_staging",
+    "driver": "postgresql+psycopg",
+    "host": "127.0.0.1"
+  }
+}

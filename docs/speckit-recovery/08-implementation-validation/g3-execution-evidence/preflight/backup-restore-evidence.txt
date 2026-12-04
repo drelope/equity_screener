@@ -1,0 +1,3 @@
+backup_restore_evidence_candidates:
+docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/backup-restore-evidence.txt
+result: no staging backup/restore evidence found

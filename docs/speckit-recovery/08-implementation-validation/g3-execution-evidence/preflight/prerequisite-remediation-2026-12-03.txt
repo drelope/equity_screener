@@ -1,0 +1,23 @@
+timestamp_utc=2026-12-03T14:02:54Z
+action=remediated_execution_client_tooling_without_sudo
+wrapper_script=/home/drelo/.local/bin/pg-docker
+image=postgres:17.11
+wrappers=psql,pg_isready,pg_dump,pg_restore
+wrapper_paths=/home/drelo/.local/bin/psql,/home/drelo/.local/bin/pg_isready,/home/drelo/.local/bin/pg_dump,/home/drelo/.local/bin/pg_restore
+psql_version=psql (PostgreSQL) 17.11 (Debian 17.11-1.pgdg13+2)
+pg_isready_version=pg_isready (PostgreSQL) 17.11 (Debian 17.11-1.pgdg13+2)
+pg_dump_version=pg_dump (PostgreSQL) 17.11 (Debian 17.11-1.pgdg13+2)
+pg_restore_version=pg_restore (PostgreSQL) 17.11 (Debian 17.11-1.pgdg13+2)
+dns_wsl=getent hosts staging-postgres-db.internal -> DNS_UNRESOLVED
+dns_docker_host_network=getent hosts staging-postgres-db.internal -> DNS_UNRESOLVED
+dns_windows_powershell=Resolve-DnsName staging-postgres-db.internal -> no result
+windows_hosts_entries=no staging/postgres/equity entries
+repo_env_keys_with_db_or_staging=DATABASE_URL,POSTGRES_PASSWORD
+windows_env_keys_with_db_or_staging=none
+database_url_target=scheme=postgresql+psycopg host=localhost port=5432 database=dividend user=dividend
+staging_dsn=NOT_PROVIDED
+staging_host_ip=NOT_PROVIDED
+backup_restore_staging_evidence=NOT_PROVIDED
+frozen_holdout=NOT_PROVIDED
+evaluation_cost_scripts=NOT_PROVIDED
+conclusion=psql-family client tooling is now available via Docker wrapper; staging DNS/DSN, backup/restore evidence, frozen holdout, and evaluation/cost scripts remain blockers; no G3 mutation attempted

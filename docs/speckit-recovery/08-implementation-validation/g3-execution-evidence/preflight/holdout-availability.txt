@@ -1,0 +1,6 @@
+holdout_id=HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02
+missing data/holdouts
+missing data/holdouts/frozen
+missing data/holdouts/frozen/holdout-eval-v1-final-2026-12-02
+dec002_snapshot_hash:
+sha256:pending_initial_freeze_computation

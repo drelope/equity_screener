@@ -1,0 +1,330 @@
+{
+  "schema": "g3_execution_evidence/v1",
+  "gate_id": "G3",
+  "authority_ref": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json",
+  "authority_status": "approved",
+  "authority_decision_date_utc": "2026-12-02T00:54:09Z",
+  "run_timestamp_utc": "2026-12-03T06:08:44Z",
+  "executor": "drelope",
+  "approver": "drelope",
+  "environment_class": "staging",
+  "target_host_sanitized": "staging-postgres-db.internal",
+  "target_database": "equity_screener_staging",
+  "authorized_versions": [
+    "V0110",
+    "V0111"
+  ],
+  "hash_verification": {
+    "V0110": {
+      "authorized": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+      "actual": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+      "match": true
+    },
+    "V0111": {
+      "authorized": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51",
+      "actual": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51",
+      "match": true
+    },
+    "V0110_rollback": {
+      "authorized": "89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935",
+      "actual": "89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935",
+      "match": true
+    },
+    "V0111_rollback": {
+      "authorized": "c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d",
+      "actual": "c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d",
+      "match": true
+    }
+  },
+  "preflight": {
+    "status": "fail",
+    "checks": {
+      "authority_scope": "pass",
+      "exact_hashes": "pass",
+      "check_migration_candidates": "pass_exit_0",
+      "check_manifest_ledger_policy": "pass_exit_0_status_approved",
+      "staging_target_and_tooling": "fail_target_unresolved_tooling_available_via_docker_wrapper",
+      "backup_restore": "fail_no_evidence",
+      "frozen_holdout": "fail_missing_path_pending_snapshot_hash",
+      "required_evaluation_scripts": "fail_missing",
+      "local_postgres_is_g3_target": "false_dividend_at_localhost_is_not_equity_screener_staging_at_staging-postgres-db.internal",
+      "check_evidence_closeout": "pass_exit_0_g2_policy_authorization_completed",
+      "g2_policy_authorization": "pass_approved_signed_approval_require_approved_exit_0"
+    },
+    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight",
+    "rerun_evidence": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/preflight-rerun-2026-12-03T234123Z.txt"
+  },
+  "apply": {
+    "status": "not_run",
+    "reason": "preflight blocked before mutation",
+    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/apply"
+  },
+  "verification": {
+    "status": "not_run",
+    "reason": "no applied schema; preflight blocked",
+    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification"
+  },
+  "holdout_evaluation": {
+    "status": "not_run",
+    "holdout_id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
+    "holdout_snapshot_hash": "sha256:pending_initial_freeze_computation",
+    "policy_id": "AP-P0-001",
+    "policy_version": "1.0.0",
+    "reason": "holdout path missing and evaluation script absent",
+    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation"
+  },
+  "cost_benchmark_evidence": {
+    "status": "not_run",
+    "reason": "generate_cost_benchmark_evidence.py missing and holdout unavailable",
+    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation"
+  },
+  "ledger_integrity": {
+    "status": "not_run",
+    "reason": "no staging connection, applied ledger, or run_id"
+  },
+  "rollback": {
+    "required": false,
+    "status": "not_required",
+    "reason": "no migration applied"
+  },
+  "stop_conditions_triggered": [
+    "G3 staging target could not be proven reachable/isolated: staging-postgres-db.internal DNS resolution failed",
+    "Execution client tooling was unavailable at original preflight; remediated via Docker psql wrapper but staging target remains unresolved",
+    "Staging backup/restore capability not confirmed",
+    "Frozen holdout inaccessible and DEC-002 snapshot hash pending",
+    "Required evaluation/cost scripts missing"
+  ],
+  "blockers": [
+    "staging-postgres-db.internal does not resolve from this environment",
+    "psql-family tools are available via Docker wrapper; staging DNS, DSN, and target proof still missing",
+    "no staging backup/restore evidence",
+    "data/holdouts/frozen/holdout-eval-v1-final-2026-12-02/ missing",
+    "DEC-002 snapshot_hash remains sha256:pending_initial_freeze_computation",
+    "scripts/evaluate_rule_scoring_v1.py missing",
+    "scripts/generate_cost_benchmark_evidence.py missing",
+    "local Docker PostgreSQL is dividend@localhost, not the authorized equity_screener_staging@staging-postgres-db.internal target",
+    "local stage_postgres substitute passed but does not satisfy the original staging-postgres-db.internal G3 target"
+  ],
+  "deviations": [
+    {
+      "timestamp_utc": "2026-12-03T23:29:19Z",
+      "description": "User approved creating a local stage_postgres as a local staging substitute and running the V0110/V0111 sequence against it. This is an explicit local amendment, not execution on the original staging target.",
+      "authorization_ref": "docs/speckit-recovery/08-implementation-validation/g3-local-staging-substitute-authorization-2026-12-03.json",
+      "evidence_ref": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-staging-substitute/local-staging-substitute-record.json",
+      "impact": "non-G3, non-promotion; original G3 staging target remains untouched and the original G3 outcome remains blocked"
+    }
+  ],
+  "remediation": [
+    {
+      "timestamp_utc": "2026-12-03T14:02:54Z",
+      "action": "Installed Docker-backed psql, pg_isready, pg_dump, and pg_restore wrappers under /home/drelo/.local/bin without sudo",
+      "evidence": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/prerequisite-remediation-2026-12-03.txt",
+      "result": "client tooling blocker resolved; staging DNS, DSN, target proof, backup/restore, holdout, and evaluation/cost scripts remain blockers"
+    },
+    {
+      "timestamp_utc": "2026-12-03T23:41:23Z",
+      "action": "Completed G2 policy authorization from the existing signed approval record, approved governance policy, and a successful --require-approved policy check; updated the closeout gate to validate the approved policy and G2 authorization evidence.",
+      "evidence": "docs/speckit-recovery/08-implementation-validation/g2-approved-policy-authorization.json, docs/speckit-recovery/08-implementation-validation/g2-policy-require-approved-check-2026-12-03.json, scripts/check_evidence_closeout.py",
+      "result": "check_evidence_closeout exit 0; G2 approved; original G3 staging prerequisites remain blocked"
+    }
+  ],
+  "promotion_claim": false,
+  "outcome": "blocked",
+  "artifacts": [
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/apply/NOT_RUN.md",
+      "sha256": "9a9927f28056c3f12f3b4bd64908ed63ef0abd33454858cdba6e4057edbb9a35",
+      "size_bytes": 503
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/NOT_RUN.md",
+      "sha256": "ab868ce03cd72b200e15373176f80fb48aa444b2d83ceea3d49640840c13b227",
+      "size_bytes": 467
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/authority-and-hashes.txt",
+      "sha256": "291d0b7a36d1df56bc695d1bdcf8b41ac0dae29159197a0b82c49af878c33519",
+      "size_bytes": 1462
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/backup-restore-evidence.txt",
+      "sha256": "32b49bfa6070ed05a3ef0abb4910408618f30a33c7b4fc8f36583f3a2a1587d6",
+      "size_bytes": 196
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/check_manifest_ledger_policy.json",
+      "sha256": "69c76571ba5f3e13f1584071594685d5d69f717e99d7c0e11ded2b683a5a3110",
+      "size_bytes": 319
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/check_migration_candidates.json",
+      "sha256": "a18c3bebe4c56c047b0663904a5791ced54bade4d0f46b4766adacc5fad55a20",
+      "size_bytes": 1667
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/holdout-availability.txt",
+      "sha256": "3687fe2453308019eee1a3b6d4efbf33fcda6ed5fb3dd8b2b4eee376e5f0fc67",
+      "size_bytes": 228
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/preflight-summary.md",
+      "sha256": "f2f5abd577c03ad68a6e8530caadb7d4ad8613a5c5572bc8e9256649dc45e947",
+      "size_bytes": 3030
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/required-scripts.txt",
+      "sha256": "c04f3bc7af86289a17b2ea6ad0781bc7aaf468fd442d99dbe3a5fb0dc0896a67",
+      "size_bytes": 268
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/run_timestamp_utc.txt",
+      "sha256": "60bcaae4a02ec17e578fb6c4cbeee295b04af98bc20dbd43beccc7b99e1bb94b",
+      "size_bytes": 21
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/target-and-tooling.txt",
+      "sha256": "f3e68b6c806610d15d5f7db1476d197d4781c7e5ad8fb5bd8cf24eb3a2168f28",
+      "size_bytes": 293
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/rollback/NOT_RUN.md",
+      "sha256": "8192d045b32bf888ae14c980aa6cebbc53300fef8a8a44fabf40c558bbb5f14d",
+      "size_bytes": 335
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification/NOT_RUN.md",
+      "sha256": "2764af1fb92e13ec566eb0cae1afdd6b6a33b2e982c7cd8d1cc6b68ac4c4f7c1",
+      "size_bytes": 353
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/prerequisite-remediation-2026-12-03.txt",
+      "sha256": "ac0dc1cf71f7bd0153aa94dda04d36fe19f8bcc55a84cda097bc5f1555052668",
+      "size_bytes": 1492
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/preflight-rerun-2026-12-03T230026Z.txt",
+      "sha256": "9b7f85b3ab73bc3ce2089cc8f22a760438b1ef6e1f1521edbbb38a0f85e1a985",
+      "size_bytes": 1479
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-rehearsal/g3-local-rehearsal-record.json",
+      "sha256": "d830ef5e3082feddd2c76dc0ce0f49174de8c52723f59c016b6c4c9011839503",
+      "size_bytes": 13134
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-rehearsal/manifest-ledger-integrity.json",
+      "sha256": "768237a046e369e5c7b62d119b29bbf80db404e2ddfb781132ea11343e09d6ae",
+      "size_bytes": 394
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-rehearsal/run-ledger-readback.json",
+      "sha256": "fb31583cc4e87b363e51d509db462adde23ee49ff67acbe446c320e0dadbde73",
+      "size_bytes": 4276
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-local-staging-substitute-authorization-2026-12-03.json",
+      "sha256": "3790bb1c45b31da415770cddc903fd1e019b739d027c077fced4e08293bc4100",
+      "size_bytes": 2476
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-staging-substitute/local-staging-substitute-record.json",
+      "sha256": "96bc242fd336b33dbf7a52c989cf810d59db10055fca0f0239cb518c625d19f4",
+      "size_bytes": 18185
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-staging-substitute/pre-migration-local-substitute.dump",
+      "sha256": "e156acc02e90f25e6c0c756a7b2950167499c326c208a0f35cfebbc053be6efc",
+      "size_bytes": 1120
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-staging-substitute/manifest-ledger-integrity.json",
+      "sha256": "8fe5bcd787d9c1baf70bf963959668a2064a4c3540034ff5a0ad7f28c97b5bbb",
+      "size_bytes": 417
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-staging-substitute/run-ledger-readback.json",
+      "sha256": "5913b7b007fe4e8efcbbcd22b723f80675e9f371836c0ee3f7ff94e1c18229c5",
+      "size_bytes": 4546
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g2-approved-policy-authorization.json",
+      "sha256": "9701ff8f26a1a75a762f86d77cb2e47a66aae5d603caf89f28438ef9fe981467",
+      "size_bytes": 5626
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g2-approved-policy-authorization.md",
+      "sha256": "e047921c92ed6447addd6f736d1fa5f5d6a12516fce9d683535305230549c23c",
+      "size_bytes": 6379
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g2-approval.json",
+      "sha256": "98fc7bf5d9a06859b8036a7421856c996ca8463c99df375bce38ddaef6666f96",
+      "size_bytes": 2613
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g2-policy-require-approved-check-2026-12-03.json",
+      "sha256": "ef05cc91a3428bf00d5bead2b3c1d5710e45d28c22d94fa8812cabe18db0b984",
+      "size_bytes": 577
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/preflight-rerun-2026-12-03T234123Z.txt",
+      "sha256": "693b02dcc161b90c8ec0cf7fbfe862e1e4e4f05a84d3e31da15299771eaef631",
+      "size_bytes": 4367
+    }
+  ],
+  "non_claims": [
+    "No migration was applied to the original G3 staging target",
+    "No schema/trigger/immutability verification was performed on the original G3 staging target; local substitute verification is disclosed separately",
+    "No staging backup/restore evidence was produced; local substitute backup/restore is disclosed separately",
+    "No holdout evaluation was performed",
+    "No cost/benchmark results were produced",
+    "No ledger integrity evidence was produced for the original staging target",
+    "No production/promotion/AC/G6-G11 is claimed"
+  ],
+  "preflight_rerun_timestamp_utc": "2026-12-03T23:41:23Z",
+  "local_rehearsal": {
+    "status": "pass",
+    "scope": "disposable_local_docker_only",
+    "not_g3_execution": true,
+    "staging_target_touched": false,
+    "promotion_claim": false,
+    "promotion_grade": false,
+    "started_at_utc": "2026-12-03T23:17:11Z",
+    "finished_at_utc": "2026-12-03T23:17:31Z",
+    "record": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-rehearsal/g3-local-rehearsal-record.json",
+    "summary": "V0110/V0111 applied on a disposable local PostgreSQL container; manifest insert, integrity check, run-ledger readback, append-only UPDATE/DELETE probes (SQLSTATE 23000), and reverse rollback all passed. Staging was not touched."
+  },
+  "local_staging_substitute": {
+    "authorization_ref": "docs/speckit-recovery/08-implementation-validation/g3-local-staging-substitute-authorization-2026-12-03.json",
+    "status": "pass",
+    "environment_class": "local_staging_substitute",
+    "not_g3_execution": true,
+    "staging_target_touched": false,
+    "promotion_claim": false,
+    "promotion_grade": false,
+    "started_at_utc": "2026-12-03T23:30:32Z",
+    "finished_at_utc": "2026-12-03T23:30:53Z",
+    "target": {
+      "container": "stage_postgres",
+      "image": "postgres:17.11",
+      "host": "127.0.0.1",
+      "port": 55432,
+      "database": "equity_screener_staging",
+      "auth": "trust_on_loopback_only"
+    },
+    "record": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-staging-substitute/local-staging-substitute-record.json",
+    "summary": "Local stage_postgres substitute: pre-migration backup/restore passed, V0110/V0111 applied with exact hashes, tables/triggers verified, manifest insert and integrity/readback passed, all UPDATE/DELETE probes blocked with SQLSTATE 23000. Original G3 staging target remains untouched and blocked."
+  },
+  "g2_policy_authorization": {
+    "status": "approved",
+    "record": "docs/speckit-recovery/08-implementation-validation/g2-approved-policy-authorization.json",
+    "signed_approval": "docs/speckit-recovery/08-implementation-validation/g2-approved-policy-authorization.md",
+    "gate_record": "docs/speckit-recovery/08-implementation-validation/g2-approval.json",
+    "require_approved_check": "docs/speckit-recovery/08-implementation-validation/g2-policy-require-approved-check-2026-12-03.json",
+    "approved_at_utc": "2026-12-01T00:00:00Z",
+    "completed_at_utc": "2026-12-03T23:38:00Z",
+    "require_approved_exit_code": 0,
+    "evidence_sufficient": true,
+    "authorization_granted": true
+  }
+}

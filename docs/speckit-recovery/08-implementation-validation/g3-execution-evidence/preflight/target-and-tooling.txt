@@ -1,0 +1,8 @@
+timestamp_utc=2026-12-03T06:08:44Z
+psql=MISSING
+pg_isready=MISSING
+getent_staging_host:
+DNS_RESOLUTION_FAILED
+local_database_url_target:
+scheme=postgresql+psycopg host=localhost port=5432 database=dividend user=dividend
+socket_getaddrinfo_failed: gaierror [Errno -2] Name or service not known

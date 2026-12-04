@@ -1,0 +1,19 @@
+{
+  "issues": [],
+  "output_count": 1,
+  "passed": true,
+  "read_only": true,
+  "run_count": 1,
+  "runs": [
+    {
+      "hash_ok": true,
+      "manifest_hash": "743bed574c8daca42e2b8ed9875f015b14f7092f26cfc094bfbd05ce38101aab",
+      "run_id": "g3-local-rehearsal-20261203"
+    }
+  ],
+  "target": {
+    "database": "rehearsal",
+    "driver": "postgresql+psycopg",
+    "host": "127.0.0.1"
+  }
+}

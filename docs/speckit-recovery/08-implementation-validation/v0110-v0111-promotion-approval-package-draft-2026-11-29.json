@@ -10,8 +10,13 @@
   "implementation_authorization_packet": {
     "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.md",
     "machine_readable_path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.json",
-    "status": "draft_not_authorized_for_execution",
-    "generated_at_utc": "2026-11-29T17:08:52Z"
+    "status": "superseded_for_staging_v0110_v0111_execution_runbook",
+    "generated_at_utc": "2026-11-29T17:08:52Z",
+    "reconciled_at_utc": "2026-12-02T00:54:09Z",
+    "active_g3_authorization": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json",
+    "scope": "staging_only_v0110_v0111_execution",
+    "promotion_authorized": false,
+    "production_write_authorized": false
   },
   "candidates": [
     {
@@ -79,7 +84,7 @@
     {
       "gate": "role_grant_policy",
       "status": "approved_as_proposed_not_applied",
-      "evidence": "drelope / project owner and DBA approved direct role mapping and the V0112 role/grant candidate as proposed on 2026-11-29T07:59:33Z; no role or grant was applied; manifest-ledger-governance-policy-template.json remains draft_not_approved pending implementation and independent approval evidence"
+      "evidence": "drelope / project owner and DBA approved direct role mapping and the V0112 role/grant candidate as proposed on 2026-11-29T07:59:33Z; no role or grant was applied; G2 policy authorization completed 2026-12-03; no role or grant was applied"
     },
     {
       "gate": "retention_policy",

@@ -38,5 +38,5 @@ Open an incident when an append-only ledger row is demonstrably incorrect, a leg
 - V0113 remains `approved_as_proposed_not_applied`; no table, trigger, or grant was created by this approval.
 - No candidate was copied to `sql/migrations/`, and no migration was applied.
 - No incident, legal hold, purge, export job, or production database write is authorized by this record.
-- `manifest-ledger-governance-policy-template.json` remains `draft_not_approved`.
-- `check_manifest_ledger_policy.py --require-approved` and `check_evidence_closeout.py --require-promotion-grade` must still fail closed.
+- G2 policy authorization completed 2026-12-03; `manifest-ledger-governance-policy-template.json` is approved. Incident-response implementation remains not applied.
+- `check_manifest_ledger_policy.py --require-approved` passes; `check_evidence_closeout.py --require-promotion-grade` must still fail closed.

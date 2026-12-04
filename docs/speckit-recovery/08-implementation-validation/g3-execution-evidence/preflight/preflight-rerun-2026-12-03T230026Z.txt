@@ -1,0 +1,20 @@
+timestamp_utc=2026-12-03T23:00:26Z
+purpose=G3 preflight rerun after README review and local PostgreSQL discovery
+scope=read-only checks; no migration or database mutation
+dns_staging_host=DNS_UNRESOLVED (getent hosts staging-postgres-db.internal)
+staging_dsn=NOT_PROVIDED
+psql=AVAILABLE via /home/drelo/.local/bin/psql wrapper (PostgreSQL 17.11)
+pg_isready=AVAILABLE via /home/drelo/.local/bin/pg_isready wrapper (PostgreSQL 17.11)
+local_postgres_container=dividend_equity_crispdm-postgres-1 (postgres:17.11, 127.0.0.1:5432)
+local_postgres_identity=current_database=dividend server_addr=172.18.0.5/32 server_port=5432
+local_staging_database_present=NO (equity_screener_staging not found on local dividend instance)
+local_database_is_g3_target=NO (README local warehouse is dividend@localhost, not equity_screener_staging@staging-postgres-db.internal)
+frozen_holdout=MISSING data/holdouts/frozen/holdout-eval-v1-final-2026-12-02/
+dec002_snapshot_hash=sha256:pending_initial_freeze_computation
+evaluation_script=MISSING scripts/evaluate_rule_scoring_v1.py
+cost_benchmark_script=MISSING scripts/generate_cost_benchmark_evidence.py
+staging_backup_restore_evidence=MISSING (only the G3 preflight note exists)
+check_migration_candidates=pass exit 0 issues []
+check_manifest_ledger_policy=pass exit 0 status approved
+check_evidence_closeout=fail exit 1: ledger governance policy must remain draft_not_approved; promotion_grade=false
+result=BLOCKED; every G3 gate did not pass; no apply
