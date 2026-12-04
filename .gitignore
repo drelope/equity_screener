@@ -58,3 +58,4 @@ pytest.log
 security.log
 pytest.log
 security.log
+ci.log
