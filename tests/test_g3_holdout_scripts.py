@@ -193,3 +193,63 @@ def test_cost_cli_requires_methodology_args(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path)])
     with pytest.raises(SystemExit):
         cb.main()
+
+
+# ---- freeze_holdout ----------------------------------------------------------
+import freeze_holdout as fh  # noqa: E402
+
+
+def _source(tmp_path, **kw):
+    d = make_holdout(tmp_path, **kw)
+    return d / "holdout.csv"
+
+
+def test_freeze_dry_run_changes_nothing(tmp_path, monkeypatch):
+    src = _source(tmp_path)
+    dest, rep = tmp_path / "frozen", tmp_path / "r.json"
+    monkeypatch.setattr(
+        sys, "argv", ["x", "--source", str(src), "--dest", str(dest), "--report", str(rep)]
+    )
+    assert fh.main() == 0
+    assert not dest.exists()
+    r = json.loads(rep.read_text())
+    assert (
+        r["mode"] == "dry_run" and r["plan"]["record_count"] == 120 and r["dec002_edited"] is False
+    )
+
+
+def test_freeze_execute_is_readonly_and_verifies(tmp_path, monkeypatch):
+    src = _source(tmp_path)
+    dest, rep = tmp_path / "frozen", tmp_path / "r.json"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["x", "--source", str(src), "--dest", str(dest), "--report", str(rep), "--execute"],
+    )
+    try:
+        assert fh.main() == 0
+        snap = json.loads(rep.read_text())["frozen"]["snapshot_hash"]
+        rec = copy.deepcopy(DEC002)
+        rec["holdout_dataset"]["snapshot_hash"] = snap
+        assert g3.verify_holdout(rec, dest)["blockers"] == []
+        # a second execute must refuse to overwrite
+        assert fh.main() == 2
+    finally:
+        dest.chmod(0o755)
+
+
+def test_freeze_rejects_invalid_source_and_report_inside_dest(tmp_path, monkeypatch):
+    src = _source(tmp_path, nan=True)
+    dest = tmp_path / "frozen"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["x", "--source", str(src), "--dest", str(dest), "--report", str(tmp_path / "r.json")],
+    )
+    assert fh.main() == 2
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["x", "--source", str(src), "--dest", str(dest), "--report", str(dest / "r.json")],
+    )
+    assert fh.main() == 2

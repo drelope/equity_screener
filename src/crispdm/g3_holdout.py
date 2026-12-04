@@ -98,7 +98,11 @@ def verify_holdout(record: dict, directory: Path) -> dict:
 
 
 def load_holdout(directory: Path) -> pd.DataFrame:
-    df = pd.read_csv(directory / HOLDOUT_FILE)
+    return load_holdout_file(directory / HOLDOUT_FILE)
+
+
+def load_holdout_file(path: Path) -> pd.DataFrame:
+    df = pd.read_csv(path)
     missing = [c for c in REQUIRED_COLUMNS if c not in df.columns]
     if missing:
         raise ValueError(f"holdout.csv missing columns: {missing}")
