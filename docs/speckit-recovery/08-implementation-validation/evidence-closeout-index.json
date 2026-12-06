@@ -32,7 +32,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "05ac7bfc8372c5b685a35c0e9cc106a52b6fc136f23eb567dbc161e5177c121d",
+      "sha256": "b2e621d58e254dabe970aa1d1bb30118427c694a25dd0b53bf9fa98f7de6d5a6",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -552,7 +552,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "c1516c11155c7fbcc12f0a98d416d36617ace648dca2b5c5fefb4631966d74d9",
+      "sha256": "0d87624812989cce91ff8c8e37e64be0e4e8d02be6c2be7bbe39c16ac53bdfa2",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
