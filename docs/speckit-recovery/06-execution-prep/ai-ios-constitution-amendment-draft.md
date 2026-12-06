@@ -7,7 +7,7 @@
 | Named authority | PENDING_OWNER_INPUT |
 | Date | PENDING_OWNER_INPUT |
 | Process | `.specify/memory/constitution.md` section 5 (named authority, date, rationale, affected rule IDs, migration plan; log in `m1-decision-log-template.md`) |
-| Affected rule IDs | PENDING (new group AI-xx; to be mapped against existing GP-/CM- rules by the owner) |
+| Affected rule IDs | Proposed mapping (PENDING OWNER CONFIRMATION): new group AI-xx; AI-01 -> AU-01..AU-05,AU-11,RP-07..RP-09,GP-03,ES-06; AI-02 -> DC-01,GP-03,Governance 1/3/10; AI-03 -> CM-07,CM-09,ES-10,Governance 10; AI-04 -> CM-01,CM-02,DG-06,DEC-002; AI-05 -> AU-06,AU-07,DC-11,GP-05. Owner must confirm before ratification. |
 
 ## Rationale
 
