@@ -1,0 +1,38 @@
+{
+  "run_id": "g3-holdout-eval-2026-12-05",
+  "run_type": "g3_holdout_evaluation",
+  "created_at_utc": "2026-12-05T13:30:00+00:00",
+  "resolved_as_of": "2025-10-31",
+  "status": "success",
+  "code": {
+    "sha": "working-tree",
+    "dirty": true,
+    "branch": "main"
+  },
+  "parameters": {
+    "gate": "G3",
+    "holdout_id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
+    "holdout_snapshot_hash": "sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d",
+    "acceptance_policy_id": "AP-P0-001",
+    "acceptance_policy_version": "1.0.0",
+    "top_n_rule": "top-n-derivation-v1",
+    "window_days": 1,
+    "fed_funds_rate": 0.0389,
+    "leverage": 0.0,
+    "benchmark_symbol": "^SP500TR"
+  },
+  "inputs": {
+    "holdout_storage": "data/holdouts/frozen/holdout-eval-v1-final-2026-12-02",
+    "benchmark_csv": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/benchmark-return-holdout-window.csv"
+  },
+  "outputs": {
+    "holdout_evaluation_record": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/holdout-evaluation-record.json",
+    "cost_benchmark_record": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/cost-benchmark-evidence-record.json"
+  },
+  "environment": {
+    "python": "3.12.11",
+    "database": "equity_screener_staging",
+    "isolation": "local Docker stage_postgres, loopback only"
+  },
+  "promotion_claim": false
+}

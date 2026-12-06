@@ -1,0 +1,116 @@
+{
+  "manifest": {
+    "code_dirty": true,
+    "code_sha": "65c07def52da84e6e8141a2ed7d2e51554f38089",
+    "created_at_utc": "2026-12-03 23:17:11+00:00",
+    "environment": {
+      "container": "g3-local-rehearsal-20261203",
+      "dependency_lock_hashes": {
+        "lock_strategy": "exact_pins_plus_lock_sha256",
+        "lock_strategy_version": "1.0.0",
+        "platform_machine": "x86_64",
+        "platform_python": "3.12.11",
+        "platform_system": "Linux",
+        "requirements-dev.lock.txt": "fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa",
+        "requirements.lock.txt": "fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa"
+      },
+      "image": "postgres:17.11",
+      "not_staging": true,
+      "scope": "disposable_local_docker"
+    },
+    "git_branch": null,
+    "input_refs": {
+      "V0110_sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+      "V0111_sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51"
+    },
+    "manifest_hash": "743bed574c8daca42e2b8ed9875f015b14f7092f26cfc094bfbd05ce38101aab",
+    "manifest_json": {
+      "acceptance_policy": {
+        "hash": null,
+        "id": null,
+        "version": null
+      },
+      "code": {
+        "dirty": true,
+        "sha": "65c07def52da84e6e8141a2ed7d2e51554f38089"
+      },
+      "config": {},
+      "created_at_utc": "2026-12-03T23:17:11Z",
+      "environment": {
+        "container": "g3-local-rehearsal-20261203",
+        "dependency_lock_hashes": {
+          "lock_strategy": "exact_pins_plus_lock_sha256",
+          "lock_strategy_version": "1.0.0",
+          "platform_machine": "x86_64",
+          "platform_python": "3.12.11",
+          "platform_system": "Linux",
+          "requirements-dev.lock.txt": "fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa",
+          "requirements.lock.txt": "fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa"
+        },
+        "image": "postgres:17.11",
+        "not_staging": true,
+        "scope": "disposable_local_docker"
+      },
+      "hashes": {
+        "config_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "environment_hash": "3d5d18dea04ab68d7963f95d251c15095171af9a1e0b0beeca27a7e3dfafc119",
+        "inputs_hash": "d72e2ec47af43d650d14f3ec6be57a5bf76f3394757f2078d378f03aa9e4dfe0",
+        "manifest_core_hash": "6a88cf503dd1a63c54094be9d8de943a629f9f88c464333b468be639a8e5c0df",
+        "parameters_hash": "4c7551a3ceea1197a6ed03bb2594f261e1646f7b46ec396555885e1d8a57397c"
+      },
+      "inputs": {
+        "V0110_sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+        "V0111_sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51"
+      },
+      "notes": null,
+      "outputs": {
+        "ledger": "rehearsal://g3-local-rehearsal-20261203/output-1"
+      },
+      "parameters": {
+        "candidate": "V0110/V0111",
+        "rehearsal": true
+      },
+      "resolved_as_of": null,
+      "run_id": "g3-local-rehearsal-20261203",
+      "run_type": "g3_local_rehearsal",
+      "status": "created"
+    },
+    "output_refs": {
+      "ledger": "rehearsal://g3-local-rehearsal-20261203/output-1"
+    },
+    "parameters": {
+      "candidate": "V0110/V0111",
+      "rehearsal": true
+    },
+    "recorded_at": "2026-12-03 23:17:17.911094+00:00",
+    "recorded_by": "g3-local-rehearsal",
+    "resolved_as_of": null,
+    "run_id": "g3-local-rehearsal-20261203",
+    "run_type": "g3_local_rehearsal",
+    "status": "created"
+  },
+  "output_count": 1,
+  "outputs": [
+    {
+      "content_hash": "4a170f4b74fe3fe5ee729aa119566a8dd80330db5df474d30d855c90bd9c8b51",
+      "created_at_utc": "2026-12-03 23:17:17+00:00",
+      "entity_id": null,
+      "entity_type": null,
+      "metadata": {
+        "rehearsal": true
+      },
+      "output_id": 1,
+      "output_kind": "rehearsal_output",
+      "recorded_at": "2026-12-03 23:17:17.911094+00:00",
+      "run_id": "g3-local-rehearsal-20261203",
+      "storage_ref": "rehearsal://g3-local-rehearsal-20261203/output-1"
+    }
+  ],
+  "read_only": true,
+  "run_id": "g3-local-rehearsal-20261203",
+  "target": {
+    "database": "rehearsal",
+    "driver": "postgresql+psycopg",
+    "host": "127.0.0.1"
+  }
+}

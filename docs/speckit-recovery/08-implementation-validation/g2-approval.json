@@ -1,0 +1,72 @@
+{
+  "gate_id": "G2",
+  "gate_name": "Governance Approval",
+  "status": "approved",
+  "approval_date_utc": "2026-12-01T00:00:00Z",
+  "approver": {
+    "name": "drelope",
+    "role": "project owner",
+    "approval_date_utc": "2026-12-01T00:00:00Z"
+  },
+  "affected_decision": {
+    "decision_id": "DEC-003",
+    "policy_id": "AP-P0-001",
+    "policy_version": "1.0.0",
+    "policy_artifact": "docs/speckit-recovery/08-implementation-validation/dec-003-acceptance-policy-ap-p0-001-v1.0.0.json"
+  },
+  "approval_scope": {
+    "authorized_activities": [
+      "Implementation of rule_scoring_v1 as production default",
+      "Deployment via approved CI/CD gates",
+      "Monitoring and diagnostics per DEC-003 requirements",
+      "Rollback capability as defined in DEC-003 blocking checks"
+    ],
+    "out_of_scope": [
+      "Changes to core scoring algorithm without new decision cycle",
+      "Deployment bypassing required gates",
+      "Decisions affecting other production systems without separate approval",
+      "Schedule or resource commitments beyond defined scope"
+    ]
+  },
+  "residual_risk_disposition": {
+    "critical_vulnerabilities_max": 0,
+    "high_severity_vulnerabilities_max": 0,
+    "medium_severity_residual_risks_max": 5,
+    "risk_ownership_requirement": "Each medium-severity residual risk SHALL have assigned owner, mitigation plan, monitoring mechanism, and review date",
+    "monitoring_points": [
+      "G3 approval",
+      "First production release",
+      "Post-implementation review",
+      "Following any P0/P1 incident"
+    ],
+    "change_control_reference": "docs/speckit-recovery/change-log.md",
+    "acceptance_authority": [
+      "Architecture Review Board",
+      "Technical Design Authority",
+      "Delegated authority"
+    ],
+    "verification_requirement": "Acceptance limits verified before G3 progression"
+  },
+  "governance_dependencies": {
+    "depends_on": [
+      "DEC-001",
+      "DEC-002",
+      "DEC-003"
+    ],
+    "enables": [
+      "G3"
+    ],
+    "blocks": []
+  },
+  "approval_artifacts": {
+    "decision_record": "docs/speckit-recovery/08-implementation-validation/dec-003-acceptance-policy-ap-p0-001-v1.0.0.json",
+    "governance_policy": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-template.json",
+    "approval_record": "docs/speckit-recovery/08-implementation-validation/g2-approved-policy-authorization.md"
+  },
+  "audit_trail": {
+    "created_at": "2026-12-02T06:25:26.854455Z",
+    "created_by": "drelope",
+    "status_changed_to_approved_at": "2026-12-01T00:00:00Z",
+    "status_changed_by": "drelope"
+  }
+}

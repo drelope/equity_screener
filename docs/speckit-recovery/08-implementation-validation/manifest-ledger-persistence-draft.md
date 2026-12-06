@@ -94,7 +94,7 @@ enforcement.
 Role/grant, retention, and incident-response invariants are drafted in
 `manifest-ledger-governance-policy-draft.md` and validated by
 `scripts/check_manifest_ledger_policy.py`. The draft passes structural/safety checks;
-`--require-approved` fails because approvals/retention are pending. No grants,
+`--require-approved` passes after G2 policy authorization on 2026-12-03. No grants,
 retention jobs, or incident tables are implemented.
 
 ## Not Done / Blocked

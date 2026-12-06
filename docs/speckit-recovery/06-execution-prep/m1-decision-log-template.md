@@ -45,13 +45,13 @@
 | ID | Decision outcome | Owner | Due date | Evidence/reference | Status |
 |---|---|---|---|---|---|
 | DEC-001 | Defer; inventory due 2026-12-31; blocks distribution claims | Data Governance + Legal | 2026-12-31 | `provider-terms-inventory-template.md` | Proposed deferral; pending approval |
-| DEC-002 | Quant Research Lead owns frozen holdout/access/freeze protocol | Quant Research Lead | 2026-12-15 | `promotion-policy-template.json` | Proposed outcome; pending approval |
-| DEC-003 | Versioned policy; post-hoc changes invalidate evidence | Quant Research + Governance | 2026-12-15 | `promotion-policy-template.json` | Proposed outcome; pending approval |
-| DEC-004 | Gross/net, costs, cash treatment, exposure-matched benchmark required | Quant Research Lead | 2026-12-15 | `promotion-gate-contract-draft.md` | Proposed outcome; pending approval |
-| DEC-005 | `rule_scoring_v1` remains production default until explicit promotion | Model Owner/Quant Lead | 2026-11-18 | `constitution-disposition-and-exceptions.md` | Pending approval |
+| DEC-002 | Quant Research Lead owns frozen holdout/access/freeze protocol | Quant Research Lead | 2026-12-15 | `promotion-policy-template.json`; `dec-002-003-005-owner-decision-2026-11-29.md` | Approved as proposed by `drelope / project owner` on 2026-11-29T07:33:46Z; closure evidence pending |
+| DEC-003 | Versioned policy; post-hoc changes invalidate evidence | Quant Research + Governance | 2026-12-15 | `promotion-policy-template.json`; `dec-002-003-005-owner-decision-2026-11-29.md` | Approved as proposed by `drelope / project owner` on 2026-11-29T07:33:46Z; closure evidence pending |
+| DEC-004 | Gross/net, costs, cash treatment, exposure-matched benchmark required | Quant Research Lead; approved by `drelope` | 2026-12-15 | `promotion-gate-contract-draft.md`, `multi-role-signoff-dec-004-owner-decision-2026-11-29.md` | Approved as proposed by `drelope` on 2026-11-29T09:10:20Z; closure evidence pending |
+| DEC-005 | `rule_scoring_v1` remains production default until explicit promotion | Model Owner/Quant Lead | 2026-12-15 intake scope | `constitution-disposition-and-exceptions.md`; `dec-002-003-005-owner-decision-2026-11-29.md` | Approved as proposed by `drelope / project owner` on 2026-11-29T07:33:46Z; closure evidence pending |
 | DEC-006 | Defer Streamlit DB boundary decision | Architecture/Security Lead | 2026-12-31 | `decision-unknown-tracker.md` | Proposed deferral; pending approval |
 | DEC-007 | `sql/schema.sql` is runtime canonical; mark silver schema non-runtime | Data/Engineering Lead | 2026-12-15 | `decision-unknown-tracker.md` | Proposed outcome; pending approval |
-| DEC-008 | Approve lock/hash strategy with local/CI/Docker enforcement | Platform/DevOps Lead | 2026-12-15 | `reproducibility-lock-policy-draft.md` | Proposed outcome; pending approval |
+| DEC-008 | Approve lock/hash strategy with local/CI/Docker enforcement | Platform/DevOps Lead; approved by drelope / project owner | 2026-11-28; amendment 2026-11-29 | `reproducibility-lock-policy-draft.md`; main CI run `https://github.com/drelope/equity_screener/actions/runs/46196055241`; merge commit `ddf3817433d3241763322849b551274d397be74f`; owner-approved amendment evidence `container-build-proof-fix-2026-11-28.json` | Approved as proposed; amended lock adds four OpenBB router pins and strengthens the Dockerfile prebuild assertion; no promotion claim |
 
 ## 5. Validation assignments (UNK-001..UNK-007)
 
@@ -75,7 +75,7 @@
 | UNK-001..007 owners/dates/plans assigned | Met | Assigned in section 5 |
 | Approved to convert P0 M2 drafts to traced execution artifacts | Met | Owner approval `2026-11-27` by drelope; approved SHA `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`; passing CI URLs recorded |
 
-**M1 status:** CI PASS recorded; merge explicitly authorized after CI for the evidence-record commit succeeds; release and tag blocked
+**M1 status:** CI PASS recorded; PR #11 merged as `1bbc3ee518a990cbf917b4966218c0710d880aae` after CI passed on evidence-record commit `3319ca7acb52b93f0eac562655070b3dc4ee852e`; release and tag blocked
 **Approval record:** supersedes `86f6a59` by new commit; no history rewrite
 **approver name:** drelope
 **approval date:** 2026-11-27

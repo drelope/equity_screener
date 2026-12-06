@@ -1,0 +1,52 @@
+{
+  "decision_id": "DEC-005",
+  "status": "approved",
+  "decision_type": "promotion_decision",
+  "title": "Promotion Decision: rule_scoring_v1 Remains Production Default",
+  "summary": "DEC-005 formally records the decision to NOT promote rule_scoring_v1 beyond its current production default status. No promotion, release tag, cutover, or production write authorization is granted.",
+  "decision_date_utc": "2026-12-01T00:00:00Z",
+  "approver": {
+    "name": "drelope",
+    "role": "project owner / final AC",
+    "approval_date_utc": "2026-12-01T00:00:00Z"
+  },
+  "promotion_decision": {
+    "decision": "NO_PROMOTION",
+    "rationale": "rule_scoring_v1 remains production default; no promotion authorized",
+    "current_status": "production_default",
+    "promotion_outcome": "not_approved"
+  },
+  "promotion_owner": "drelope",
+  "production_default_confirmation": "Confirmed: rule_scoring_v1 remains production default",
+  "written_promotion_gate": "docs/speckit-recovery/08-implementation-validation/promotion-gate-contract-draft.md",
+  "evidence_package": "docs/speckit-recovery/08-implementation-validation/evidence-status-matrix-2026-11-29.md",
+  "compensating_controls": [
+    "Fail-closed gates prevent unauthorized promotion",
+    "No production release tag authorization",
+    "No cutover authorization",
+    "No acceptance closure authorization",
+    "No production write claims authorized"
+  ],
+  "exceptions": "none",
+  "residual_risk_disposition": "Acceptable: rule_scoring_v1 is production-tested; fail-closed gates prevent unauthorized promotion",
+  "governance_references": {
+    "depends_on": [
+      "DEC-001",
+      "DEC-002",
+      "DEC-003"
+    ],
+    "relates_to": [
+      "G2"
+    ],
+    "blocks": [
+      "promotion_to_next_tier",
+      "production_cutover"
+    ]
+  },
+  "audit_trail": {
+    "created_at": "2026-12-02T06:28:46.682029Z",
+    "created_by": "drelope",
+    "status_changed_to_approved_at": "2026-12-01T00:00:00Z",
+    "status_changed_by": "drelope"
+  }
+}

@@ -28,8 +28,8 @@ Expected:
 - `ruff` and format checks pass.
 - Closeout reports `pass_draft_not_promotion_grade`.
 - Candidate checker reports PASS and `NOT approved/applied`.
-- Reproducibility lock check passes as scaffolding.
-- Enforcement reporter produces a draft gap report with `enforcement_claim=false`.
+- Reproducibility lock check passes for the approved DEC-008 strategy.
+- Enforcement reporter produces `pass_local_enforcement` with `enforcement_claim=true` and no promotion claim.
 
 ## 2. Focused checker tests
 
@@ -66,10 +66,9 @@ python3 scripts/check_manifest_ledger_policy.py --require-approved
 python3 scripts/check_promotion_evidence.py \
   --manifest docs/speckit-recovery/08-implementation-validation/promotion-policy-template.json \
   --require-promotion-grade
-python3 scripts/check_reproducibility_enforcement.py --require-enforced
 ```
 
-Expected: all exit non-zero with named gaps. This failure behavior is the safety contract, not a tooling defect.
+Expected: all exit non-zero with named gaps. This failure behavior is the safety contract, not a tooling defect. `check_reproducibility_enforcement.py --require-enforced` now exits zero only because DEC-008 has a complete approval record and local parity; it still makes no promotion claim.
 
 ## 5. Isolated database rehearsal
 

@@ -1,0 +1,19 @@
+{
+  "issues": [],
+  "output_count": 1,
+  "passed": true,
+  "read_only": true,
+  "run_count": 1,
+  "runs": [
+    {
+      "hash_ok": true,
+      "manifest_hash": "c6a98d684787967e3c628ac14040eb701c4c06f672a7adeb4835acce78865873",
+      "run_id": "g3-verify-2026-12-05"
+    }
+  ],
+  "target": {
+    "database": "equity_screener_staging",
+    "driver": "postgresql+psycopg",
+    "host": "127.0.0.1"
+  }
+}

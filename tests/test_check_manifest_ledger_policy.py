@@ -26,10 +26,10 @@ def approved_policy():
     return policy
 
 
-def test_draft_template_passes_structure_and_safety_invariants():
+def test_template_passes_structure_and_safety_invariants():
     policy = load_template()
     assert check_policy(policy) == []
-    assert is_approved(policy) is False
+    assert is_approved(policy) is True
 
 
 def test_approved_fixture_passes():
@@ -84,10 +84,19 @@ def test_approved_policy_requires_approval_evidence():
     assert any("approvals.DEC-005" in err for err in check_policy(policy))
 
 
-def test_cli_draft_passes_but_require_approved_fails(capsys):
+def test_cli_approved_policy_passes_require_approved(capsys):
     assert main([]) == 0
     capsys.readouterr()
-    assert main(["--require-approved"]) == 1
+    assert main(["--require-approved"]) == 0
+    assert "approved=True" in capsys.readouterr().out
+
+
+def test_cli_draft_policy_fails_require_approved(tmp_path, capsys):
+    policy = load_template()
+    policy["status"] = "draft_not_approved"
+    path = tmp_path / "policy.json"
+    path.write_text(json.dumps(policy), encoding="utf-8")
+    assert main(["--policy", str(path), "--require-approved"]) == 1
     assert "not approved" in capsys.readouterr().out
 
 

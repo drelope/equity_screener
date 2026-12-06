@@ -1,0 +1,127 @@
+{
+  "schema": "provider_integration_isolated_evidence/v1",
+  "generated_at_utc": "2026-11-29T06:22:02Z",
+  "subject_scope": "workspace code and local temporary output roots only",
+  "provider_mode": "deterministic_offline_adapter",
+  "promotion_claim": false,
+  "promotion_grade": false,
+  "providers": [
+    "openbb",
+    "tradingview",
+    "sec_edgar",
+    "fred",
+    "news",
+    "credit_rating"
+  ],
+  "provider_boundary": {
+    "external_calls": 0,
+    "credentials_used": false,
+    "deterministic": true,
+    "live_provider_integration_claimed": false,
+    "tradingview_news_credit_rating_status": "offline fixture adapters only; existing production feeds remain absent"
+  },
+  "api": {
+    "routes": [
+      "GET /runs/{run_id}/outputs",
+      "GET /runs/{run_id}/outputs/{output_kind}",
+      "POST /runs/{run_id}/provider-integration"
+    ],
+    "auth": "X-API-Key on every new route",
+    "write_guard": {
+      "default": "disabled",
+      "environment_flag": "API_RUN_OUTPUT_WRITES_ENABLED",
+      "request_acknowledgement": "acknowledge_isolated_write=true",
+      "disabled_response": 403,
+      "missing_acknowledgement_response": 400,
+      "conflict_response": 409,
+      "missing_output_response": 404
+    },
+    "tests": {
+      "file": "tests/test_api_provider_integration.py",
+      "result": "4 passed"
+    }
+  },
+  "pipeline": {
+    "entry_point": "scripts/run_provider_integration.py",
+    "output_kinds": [
+      "score",
+      "report",
+      "ai_analysis"
+    ],
+    "isolated_root": "/tmp/opencode/provider-integration-evidence",
+    "dry_run": {
+      "run_id": "cli-dry-run",
+      "external_calls": 0,
+      "written": false,
+      "all_refs_would_write": true
+    },
+    "write": {
+      "run_id": "cli-write",
+      "external_calls": 0,
+      "written_outputs": 3,
+      "content_hashes": {
+        "score": "342e5d74a25dc43954431988b28295f7d0904dce0a24e2993879e98b269404e1",
+        "report": "13f9233c72cee7d0fe8490cd8ca5246eaea7929fbcc694f5deddc4d970cf9439",
+        "ai_analysis": "168e0fdfc627145553567b3cc8456e6cc6c0fe3817d89a54defa0c8b2520737a"
+      }
+    },
+    "rerun": {
+      "run_id": "cli-write",
+      "written_outputs": 0,
+      "all_refs_existed": true,
+      "content_hashes_unchanged": true
+    }
+  },
+  "tools": {
+    "target": "existing in-app Tool framework; no MCP server dependency added",
+    "scope": "data-refresh-operations",
+    "registered": [
+      "provider_integration.snapshots",
+      "provider_integration.plan",
+      "provider_integration.write",
+      "run_outputs.read"
+    ],
+    "write_tool": {
+      "risk": "write",
+      "requires_confirmation": true,
+      "side_effects": true
+    },
+    "deny_by_default_check": "tests/test_agent_framework.py::test_registry_denies_tools_by_default passes; data-validation scope remains limited to files.read"
+  },
+  "validation": {
+    "focused_tests": "33 passed in 13.15s across tests/test_agent_framework.py, tests/test_provider_integration_service.py, tests/test_provider_integration_tools.py, tests/test_api_provider_integration.py",
+    "full_suite": "2098 passed, 3 skipped, 8 warnings in 742.02s",
+    "ruff_check": "All checks passed",
+    "ruff_format_check": "298 files already formatted",
+    "diff_check": "git -c core.whitespace=cr-at-eol diff --check passed; api/main.py is a CRLF file"
+  },
+  "ci": {
+    "merge_commit": "a8f98d0",
+    "full_workflow": "https://github.com/drelope/equity_screener/actions/runs/46233393661",
+    "governance_validation": "https://github.com/drelope/equity_screener/actions/runs/46233393651",
+    "checks_total": 8,
+    "checks_succeeded": 8,
+    "all_success": true
+  },
+  "owner_decision": {
+    "id": "OWN-AC-P0-08-INTEGRATION-BOUNDARY",
+    "approver": "drelope / project owner",
+    "decided_at_utc": "2026-11-29T06:50:17Z",
+    "decision": "Approve offline scaffolding plus non-prod read-only tests as the AC-P0-08 integration boundary; live provider and MCP adapters remain out of scope",
+    "scope": "Offline provider fixtures, guarded API/pipeline/tool scaffolding, temporary output roots, and non-prod read-only verification",
+    "out_of_scope": [
+      "live provider credentials and network calls",
+      "real MCP server or MCP transport",
+      "production API/pipeline writes",
+      "V0110/V0111 promotion",
+      "AC-P0-08 closure"
+    ]
+  },
+  "non_claims": [
+    "This evidence does not close AC-P0-08.",
+    "This evidence does not convert offline fixtures into live provider integrations.",
+    "This evidence does not add an MCP server, MCP transport, or external MCP tool call.",
+    "This evidence does not authorize migration promotion, release, tag, cutover, shared database writes, or production API writes.",
+    "This evidence does not claim TradingView, News, or credit-rating production feeds exist."
+  ]
+}

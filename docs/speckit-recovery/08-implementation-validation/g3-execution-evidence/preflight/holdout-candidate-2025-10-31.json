@@ -1,0 +1,27 @@
+{
+  "as_of": "2025-10-31",
+  "candidate_csv": "data/holdouts/candidates/holdout-candidate-2025-10-31.csv",
+  "candidate_sha256": "e21b58957a598ee916e728f1794155d5d4c1649cdd5a79395d2966eab72db53a",
+  "dec002_edited": false,
+  "generated_at_utc": "2026-12-04T23:05:35Z",
+  "has_benchmark_return": false,
+  "max_price": 12152.0,
+  "mean_composite_score": 0.5262191177378873,
+  "mean_forward_return": 0.14125729245002236,
+  "min_price": 0.0304,
+  "not_frozen": true,
+  "owner_rulings_pending": [
+    "B1",
+    "B3",
+    "D8"
+  ],
+  "periods": 1,
+  "projected_hash_note": "Provisional: valid only if the owner freezes this exact CSV as holdout.csv; DEC-002 is not edited.",
+  "projected_snapshot_hash": "sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d",
+  "promotion_claim": false,
+  "record_count": 2618,
+  "schema": "holdout_candidate_report/v1",
+  "size_bytes": 240675,
+  "source": "read-only extraction from model.scores/model.features/model.forward_returns",
+  "sql": "SELECT s.security_id::text AS security_id, s.as_of_date::text AS as_of_date, s.composite_score, fr.total_return AS forward_return, f.current_price AS price FROM model.scores s JOIN model.features f ON f.security_id = s.security_id AND f.as_of_date = s.as_of_date JOIN model.forward_returns fr ON fr.security_id = s.security_id AND fr.as_of_date = s.as_of_date AND fr.window_days = 252 WHERE s.as_of_date = :as_of AND s.composite_score IS NOT NULL AND f.current_price IS NOT NULL AND f.current_price > 0 AND fr.total_return IS NOT NULL ORDER BY s.security_id"
+}

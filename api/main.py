@@ -12,10 +12,17 @@ from typing import Any
 
 import pandas as pd
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, status
+from pydantic import BaseModel, Field
 
 from src.crispdm import macro_inputs, openbb_client, sec_client
 from src.crispdm.config import settings
 from src.crispdm.db import execute, read_df
+from src.crispdm.output_store import OutputConflictError, OutputStoreError, read_output
+from src.crispdm.run_output_service import (
+    read_run_outputs,
+    run_provider_integration,
+    validate_output_kinds,
+)
 
 # The interactive docs advertise every route and schema, so they are off unless
 # a deployment opts in (they are a convenience on a laptop, not a public API).
@@ -613,3 +620,73 @@ def enriched(ticker: str) -> dict[str, Any]:
         "financials": financials(ticker)["items"],
         "fundamentals": fundamentals(ticker),
     }
+
+
+class ProviderIntegrationRequest(BaseModel):
+    as_of: date
+    output_kinds: list[str] | None = None
+    acknowledge_isolated_write: bool = Field(default=False)
+
+
+def _run_output_root() -> str:
+    return os.getenv("RUN_OUTPUT_ROOT", "artifacts/run_outputs")
+
+
+def _run_output_writes_enabled() -> bool:
+    return os.getenv("API_RUN_OUTPUT_WRITES_ENABLED", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+
+
+def _validated_output_kinds(values: list[str] | None) -> list[str]:
+    try:
+        return validate_output_kinds(values)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+
+@app.get("/runs/{run_id}/outputs", dependencies=[Depends(require_api_key)])
+def get_run_outputs(run_id: str) -> dict[str, Any]:
+    try:
+        return read_run_outputs(root=_run_output_root(), run_id=run_id)
+    except OutputStoreError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+
+@app.get("/runs/{run_id}/outputs/{output_kind}", dependencies=[Depends(require_api_key)])
+def get_run_output(run_id: str, output_kind: str) -> dict[str, Any]:
+    _validated_output_kinds([output_kind])
+    try:
+        payload, ref = read_output(_run_output_root(), run_id, output_kind)
+    except OutputStoreError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    return {"payload": payload, "ref": ref}
+
+
+@app.post("/runs/{run_id}/provider-integration", dependencies=[Depends(require_api_key)])
+def create_provider_integration(run_id: str, body: ProviderIntegrationRequest) -> dict[str, Any]:
+    if not _run_output_writes_enabled():
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Isolated run-output writes are disabled",
+        )
+    if not body.acknowledge_isolated_write:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="acknowledge_isolated_write must be true",
+        )
+    try:
+        return run_provider_integration(
+            run_id=run_id,
+            as_of=body.as_of.isoformat(),
+            root=_run_output_root(),
+            write=True,
+            output_kinds=_validated_output_kinds(body.output_kinds),
+        )
+    except OutputConflictError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+    except OutputStoreError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc

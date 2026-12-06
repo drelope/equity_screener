@@ -1,0 +1,34 @@
+G3 preflight rerun against the ratified local staging substitute — 2026-12-04
+
+Owner ratification (verbatim): "I, drelope, project owner, ratify the local stage_postgres substitute as the G3 target on 2026-12-04."
+Amendment: docs/speckit-recovery/08-implementation-validation/g3-target-amendment-draft-2026-12-04.md
+G3 authorization target now: 127.0.0.1:55432 / equity_screener_staging
+
+$ docker exec stage_postgres pg_isready -U postgres -d equity_screener_staging
+/var/run/postgresql:5432 - accepting connections
+(exit 0)
+
+$ docker inspect stage_postgres --format '{{.State.Status}}|{{.Config.Image}}|{{range $p,$c := .NetworkSettings.Ports}}{{$p}}={{$c}} {{end}}'
+running|postgres:17.11|5432/tcp=[{127.0.0.1 55432}]
+(loopback-only; not production, not shared, not the project warehouse on 127.0.0.1:5432)
+
+$ sha256sum docs/.../sql-candidates/V0110_rm04_run_manifest_ledger.sql docs/.../sql-candidates/V0111_rm04_manifest_immutability.sql docs/.../sql-candidates/rollback/V0110_rollback.sql docs/.../sql-candidates/rollback/V0111_rollback.sql
+4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a  V0110
+9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51  V0111
+89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935  V0110 rollback
+c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d  V0111 rollback
+All four match the authorized values.
+
+$ python3 scripts/check_migration_candidates.py
+Result: PASS (candidates consistent; NOT approved/applied)
+
+$ python3 scripts/check_manifest_ledger_policy.py --require-approved
+Status: approved (approved=True); Result: PASS (structure/safety invariants only)
+
+$ python3 scripts/check_evidence_closeout.py
+PASS after refreshing the hash ledger for the amended G3 authorization; promotion_grade=false.
+
+Backup/restore: PASS on this container per local-staging-backup-restore-2026-12-04.txt.
+Holdout: still missing/frozen-hash pending. Evaluation and cost scripts exist but remain fail-closed.
+Outcome: staging target preflight PASS; full G3 execution still BLOCKED on holdout, DEC-002 hash, artifact-hash disposition, access-policy signature, and DEC-004 package. No apply, verification, evaluation, promotion, or production write was performed by this preflight.
+promotion_claim=false

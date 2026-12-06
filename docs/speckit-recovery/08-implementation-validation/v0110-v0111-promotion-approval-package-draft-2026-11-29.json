@@ -1,0 +1,297 @@
+{
+  "schema": "promotion_approval_package_draft/v1",
+  "id": "V0110-V0111-PROMOTION-PACKAGE-2026-11-29",
+  "status": "prepared_not_approved",
+  "generated_at_utc": "2026-11-29T09:42:14Z",
+  "promotion_claim": false,
+  "promotion_grade": false,
+  "migration_application": "not_applied",
+  "implementation_authorized": false,
+  "implementation_authorization_packet": {
+    "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.md",
+    "machine_readable_path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.json",
+    "status": "superseded_for_staging_v0110_v0111_execution_runbook",
+    "generated_at_utc": "2026-11-29T17:08:52Z",
+    "reconciled_at_utc": "2026-12-02T00:54:09Z",
+    "active_g3_authorization": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json",
+    "scope": "staging_only_v0110_v0111_execution",
+    "promotion_authorized": false,
+    "production_write_authorized": false
+  },
+  "candidates": [
+    {
+      "version": "V0110",
+      "path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0110_rm04_run_manifest_ledger.sql",
+      "sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+      "rollback_path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0110_rollback.sql",
+      "rollback_sha256": "89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935",
+      "approval_gates": [
+        "M1",
+        "DEC-002",
+        "DEC-003",
+        "DEC-005"
+      ],
+      "effect": "Creates audit.run_manifests, audit.run_outputs, and indexes",
+      "rollback_warning": "Destructive; drops both tables and requires manual schema_migrations cleanup",
+      "promotion_status": "candidate_not_applied"
+    },
+    {
+      "version": "V0111",
+      "path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0111_rm04_manifest_immutability.sql",
+      "sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51",
+      "rollback_path": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0111_rollback.sql",
+      "rollback_sha256": "c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d",
+      "depends_on": [
+        "V0110"
+      ],
+      "approval_gates": [
+        "M1",
+        "DEC-002",
+        "DEC-003",
+        "DEC-005"
+      ],
+      "effect": "Creates append-only function and triggers; rejects UPDATE/DELETE with SQLSTATE 23000",
+      "rollback_warning": "Drops V0111 triggers and function only; V0110 tables and rows remain",
+      "promotion_status": "candidate_not_applied"
+    }
+  ],
+  "gate_status": [
+    {
+      "gate": "M1",
+      "status": "approved",
+      "evidence": "drelope approved 2026-11-27 for e6c3bd234afb484fdeb1b66f79060c4f320c5baa"
+    },
+    {
+      "gate": "DEC-002",
+      "status": "approved_as_proposed_evidence_due",
+      "evidence": "drelope / project owner approved the proposed holdout/access protocol on 2026-11-29T07:33:46Z; closure evidence remains due 2026-12-15"
+    },
+    {
+      "gate": "DEC-003",
+      "status": "approved_as_proposed_evidence_due",
+      "evidence": "drelope / project owner approved proposed acceptance-policy versioning and post-hoc invalidation on 2026-11-29T07:33:46Z; closure evidence remains due 2026-12-15"
+    },
+    {
+      "gate": "DEC-004",
+      "status": "approved_as_proposed_not_implemented",
+      "evidence": "drelope explicitly approved the proposed gross/net, cost/cash, and exposure-matched benchmark outcome as DEC-004 Quant approver on 2026-11-29T09:10:20Z; numeric assumptions, benchmark construction, metrics, and closure evidence remain pending"
+    },
+    {
+      "gate": "DEC-005",
+      "status": "approved_as_proposed_evidence_due",
+      "evidence": "drelope / project owner approved retaining rule_scoring_v1 as production default until explicit promotion on 2026-11-29T07:33:46Z; evidence package remains due"
+    },
+    {
+      "gate": "role_grant_policy",
+      "status": "approved_as_proposed_not_applied",
+      "evidence": "drelope / project owner and DBA approved direct role mapping and the V0112 role/grant candidate as proposed on 2026-11-29T07:59:33Z; no role or grant was applied; G2 policy authorization completed 2026-12-03; no role or grant was applied"
+    },
+    {
+      "gate": "retention_policy",
+      "status": "approved_as_proposed_not_implemented",
+      "evidence": "drelope / project owner approved minimum_days=2555, legal hold, and export-then-drop purge with approval and dual control on 2026-11-29T08:18:33Z; no retention job or purge is authorized"
+    },
+    {
+      "gate": "incident_response",
+      "status": "approved_as_proposed_not_implemented",
+      "evidence": "drelope / project owner approved the break-glass runbook and V0113 governance-event candidate as proposed on 2026-11-29T08:38:24Z; no incident log table or operational procedure is implemented or applied"
+    },
+    {
+      "gate": "candidate_isolation",
+      "status": "pass",
+      "evidence": "V0110/V0111 remain outside sql/migrations; check_migration_candidates.py reports NOT approved/applied"
+    }
+  ],
+  "roles_grants": {
+    "status": "approved_as_proposed_not_applied",
+    "deployment_role_mapping": {
+      "manifest_writer": "manifest_writer",
+      "manifest_reader": "manifest_reader",
+      "ledger_auditor": "ledger_auditor",
+      "dba_admin": "dba_admin",
+      "approver": "drelope / project owner and DBA",
+      "decision_date": "2026-11-29T07:59:33Z",
+      "evidence": "06-execution-prep/role-grant-policy-owner-decision-2026-11-29.md",
+      "application_status": "not_applied"
+    },
+    "public_privileges": [],
+    "roles": {
+      "manifest_writer": {
+        "grants": [
+          "INSERT on audit.run_manifests",
+          "INSERT on audit.run_outputs",
+          "USAGE on audit.run_outputs_output_id_seq"
+        ],
+        "forbidden": [
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE"
+        ]
+      },
+      "manifest_reader": {
+        "grants": [
+          "SELECT on audit.run_manifests",
+          "SELECT on audit.run_outputs"
+        ],
+        "forbidden": [
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE"
+        ]
+      },
+      "ledger_auditor": {
+        "grants": [
+          "SELECT on audit.run_manifests",
+          "SELECT on audit.run_outputs",
+          "SELECT on public.schema_migrations"
+        ],
+        "forbidden": [
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE"
+        ]
+      },
+      "dba_admin": {
+        "grants": [],
+        "owner_operations": [
+          "ALTER",
+          "DROP",
+          "DISABLE_TRIGGER",
+          "REASSIGN_OWNER"
+        ],
+        "forbidden": [
+          "routine UPDATE",
+          "routine DELETE"
+        ]
+      }
+    }
+  },
+  "retention": {
+    "status": "approved_as_proposed_not_implemented",
+    "minimum_days": 2555,
+    "legal_hold": true,
+    "purge_requires_approval": true,
+    "purge_requires_export": true,
+    "purge_requires_dual_control": true,
+    "purge_mode": "approved_export_then_drop",
+    "retention_job_authorized": false,
+    "approval": {
+      "approver": "drelope / project owner",
+      "decision_date": "2026-11-29T08:18:33Z",
+      "evidence": "06-execution-prep/retention-policy-owner-decision-2026-11-29.md"
+    }
+  },
+  "incident_response": {
+    "status": "approved_as_proposed_not_implemented",
+    "preferred_remediation": "appended_correction_or_incident_record",
+    "break_glass_role": "dba_admin",
+    "requires_incident_ticket": true,
+    "requires_dual_control": true,
+    "requires_export_before_mutation": true,
+    "requires_trigger_reenable": true,
+    "requires_post_incident_review": true,
+    "requires_retained_evidence": true,
+    "incident_log_table_approved": true,
+    "incident_log_candidate": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0113_rm04_ledger_governance_events.sql",
+    "incident_log_candidate_status": "approved_as_proposed_not_applied",
+    "runbook": "docs/speckit-recovery/08-implementation-validation/incident-response-runbook-draft-2026-11-29.md",
+    "approval": {
+      "approver": "drelope / project owner",
+      "decision_date": "2026-11-29T08:38:24Z",
+      "evidence": "06-execution-prep/incident-response-owner-decision-2026-11-29.md"
+    }
+  },
+  "migration_checklist": [
+    "Confirm M1 and DEC-002/003/005 decision records are named, dated, and linked; confirm DEC-002/003/005 closure evidence is complete before any promotion request",
+    "Re-run check_migration_candidates.py and verify candidate hashes match this package",
+    "Re-run check_manifest_ledger_policy.py --require-approved only after policy approval; current expected result is exit 1",
+    "Rehearse V0110 then V0111 apply, verify object creation, and rollback on a disposable database with no shared/production writes",
+    "Verify rollback paths and hashes before promotion; V0110 rollback is destructive and requires manual ledger cleanup",
+    "Confirm the approved direct role mapping and V0112 candidate remain not applied before any promotion request",
+    "Confirm the approved retention minimum, legal-hold decision, and export-then-drop purge controls remain unimplemented before any promotion request",
+    "Confirm the approved incident runbook and V0113 candidate remain not implemented/applied before any promotion request",
+    "Obtain named DBA/Platform/Security/Governance sign-off in the sign-off table",
+    "Only after all gates pass, copy candidates into sql/migrations under a separately authorized promotion change; this package does not do so",
+    "After promotion, verify migration ledger rows, trigger behavior, role boundaries, and read-only integrity checks",
+    "Do not claim AC-P0-07/AC-P0-08 closure without final named AC review"
+  ],
+  "required_signoffs": [
+    {
+      "role": "DBA",
+      "name": "drelope",
+      "date": "2026-11-29T09:10:20Z",
+      "decision": "signed_multi_role_limitation",
+      "scope": "Object ownership, grants rehearsal, rollback safety, trigger bypass control",
+      "limitation": "Self-declared by the same signatory as the other roles; independent separation not claimed"
+    },
+    {
+      "role": "Platform/DevOps",
+      "name": "drelope",
+      "date": "2026-11-29T09:10:20Z",
+      "decision": "signed_multi_role_limitation",
+      "scope": "Migration sequencing, deployment window, monitoring, backup/restore readiness",
+      "limitation": "Self-declared by the same signatory as the other roles; independent separation not claimed"
+    },
+    {
+      "role": "Security",
+      "name": "drelope",
+      "date": "2026-11-29T09:10:20Z",
+      "decision": "signed_multi_role_limitation",
+      "scope": "Role separation, PUBLIC privileges, break-glass control, audit evidence",
+      "limitation": "Self-declared by the same signatory as the other roles; independent separation not claimed"
+    },
+    {
+      "role": "Governance/Quant",
+      "name": "drelope",
+      "date": "2026-11-29T09:10:20Z",
+      "decision": "signed_multi_role_limitation",
+      "scope": "DEC-002/003/005 closure evidence, retention period, legal hold, promotion evidence boundary",
+      "limitation": "Self-declared by the same signatory as the other roles; independent separation not claimed"
+    },
+    {
+      "role": "Project owner / final AC",
+      "name": "drelope",
+      "date": "2026-11-29T09:10:20Z",
+      "decision": "signed_multi_role_limitation",
+      "scope": "Final AC review sign-off; AC-P0-07/AC-P0-08 closure remains evidence-gated",
+      "limitation": "Self-declared by the same signatory as the other roles; independent separation not claimed"
+    },
+    {
+      "role": "DEC-004 Quant approver",
+      "name": "drelope",
+      "date": "2026-11-29T09:10:20Z",
+      "decision": "approved_as_proposed_not_implemented",
+      "scope": "Gross/net, costs, cash treatment, and exposure-matched benchmark outcome",
+      "limitation": "Decision approval only; numeric assumptions, benchmark construction, metrics, and closure evidence remain pending"
+    }
+  ],
+  "separation_waiver": {
+    "status": "waiver_recorded_not_independent_review",
+    "decision_by": "drelope / project owner",
+    "decision_date": "2026-11-29T09:42:14Z",
+    "scope": "Documentation sign-off separation only",
+    "evidence": "06-execution-prep/single-signer-separation-waiver-owner-decision-2026-11-29.md",
+    "effect": "Accepts the single-signer multi-role sign-off without claiming independent review, separation of duties, implementation, closure evidence, or promotion readiness"
+  },
+  "residual_risks": [
+    "Superusers can disable V0111 triggers; role and incident controls are not implemented",
+    "Direct role mapping, V0112 role/grant candidate, and V0113 governance-events candidate are approved as proposed but not applied",
+    "Retention minimum and controls are approved as proposed; no retention job, legal-hold mechanism, or purge procedure is implemented",
+    "Break-glass incident runbook and V0113 candidate are approved as proposed but no incident log or operational response is implemented",
+    "DEC-002/003/005 decisions are approved as proposed but closure evidence remains pending; M1 and decision outcomes alone are insufficient for promotion",
+    "All named sign-offs were self-declared by drelope across independent-looking roles; the owner waiver accepts the documentation limitation but independent separation remains unevidenced",
+    "DEC-004 outcome is approved as proposed without cost assumptions, benchmark construction, gross/net metrics, or closure evidence",
+    "Production API/pipeline wiring and real provider/MCP integration remain out of scope",
+    "V0110 rollback is destructive and requires manual schema_migrations cleanup"
+  ],
+  "non_claims": [
+    "This package is prepared only; it is not approval, enforcement, or promotion readiness",
+    "No candidate migration was copied to sql/migrations or applied to any shared/production database",
+    "No role, grant, retention job, legal hold, or incident log was created",
+    "No DEC-002/003/004/005 closure evidence was fabricated beyond recorded outcome approvals",
+    "Self-declared multi-role sign-off and owner waiver do not claim independent review, separation of duties, implementation, closure evidence, or promotion readiness",
+    "No AC-P0-07 or AC-P0-08 closure, release, tag, cutover, or performance claim is made"
+  ]
+}

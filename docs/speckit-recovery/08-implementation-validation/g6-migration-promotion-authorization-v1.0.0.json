@@ -1,0 +1,124 @@
+{
+  "gate_id": "G6",
+  "gate_name": "Migration Promotion",
+  "gate_type": "promotion_authorization",
+  "status": "approved_conditional",
+  "title": "G6 Migration Promotion Authorization",
+  "summary": "Authorizes promotion of V0110-V0111 candidates to sql/migrations/ upon successful G3 execution. Requires exact-hash verification, migration ledger record creation, and object verification before migration promotion is finalized.",
+  "decision_date_utc": "2026-12-02T00:54:09Z",
+  "approver": {
+    "name": "drelope",
+    "role": "project owner / migration promotion authority",
+    "approval_date_utc": "2026-12-02T00:54:09Z"
+  },
+  "promotion_criteria": {
+    "prerequisite_gate": "G3",
+    "prerequisite_completion": "G3 execution authorization must be successfully applied and evidence recorded",
+    "promotion_trigger": "Upon approval of G3 execution evidence; promotion commit to be recorded after G3 completion"
+  },
+  "migration_promotion": {
+    "promotion_versions": [
+      "V0110",
+      "V0111"
+    ],
+    "promotion_target_directory": "sql/migrations/",
+    "source_candidates": [
+      {
+        "version": "V0110",
+        "source_file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0110_rm04_run_manifest_ledger.sql",
+        "target_file": "sql/migrations/0110_run_manifest_ledger.sql",
+        "source_hash": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a"
+      },
+      {
+        "version": "V0111",
+        "source_file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0111_rm04_manifest_immutability.sql",
+        "target_file": "sql/migrations/0111_manifest_immutability.sql",
+        "source_hash": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51"
+      }
+    ],
+    "promotion_commit_sha": "PENDING_G3_EXECUTION_EVIDENCE",
+    "promotion_commit_message": "Promote V0110-V0111 to production migrations after G3 execution validation",
+    "migration_ledger_verification": {
+      "required_rows": [
+        {
+          "version": "0110",
+          "name": "run_manifest_ledger",
+          "status": "success"
+        },
+        {
+          "version": "0111",
+          "name": "manifest_immutability_triggers",
+          "status": "success"
+        }
+      ],
+      "verification_command": "SELECT version, description, success FROM public.schema_migrations WHERE version IN ('0110', '0111') ORDER BY version"
+    },
+    "object_verification": {
+      "required_tables": [
+        "public.run_manifest",
+        "public.manifest_outputs"
+      ],
+      "required_triggers": [
+        "run_manifest_insert_only",
+        "manifest_outputs_insert_only"
+      ],
+      "verification_command": "SELECT table_name FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('run_manifest', 'manifest_outputs'); SELECT trigger_name FROM information_schema.triggers WHERE trigger_schema='public';"
+    }
+  },
+  "ci_requirements": {
+    "required_checks": [
+      "python3 scripts/check_migration_candidates.py",
+      "python3 scripts/check_manifest_ledger_policy.py",
+      "python3 scripts/validate_m1_evidence.py",
+      "python3 -m ruff check .",
+      "python3 -m ruff format --check .",
+      "git -c core.whitespace=cr-at-eol diff --check",
+      "pytest (full test suite on exact implementation commit)"
+    ],
+    "ci_evidence_required": "All eight checks must pass on exact promotion commit; record counts, skips, warnings, and duration"
+  },
+  "risk_tolerance": {
+    "critical_risks": 0,
+    "high_risks": 0,
+    "medium_risks": 2,
+    "risk_acceptance_statement": "Medium risks from candidate drift and rollback success are within tolerance; mitigated by exact-hash tracking, rehearsal evidence, and automated validation",
+    "identified_risks": [
+      {
+        "risk_id": "G6-PR-001",
+        "severity": "Medium",
+        "description": "Candidate hash mismatch between staging apply and sql/migrations/ promotion",
+        "mitigation": "Exact-hash verification; CI validation on promotion commit; automated schema_migrations verification"
+      },
+      {
+        "risk_id": "G6-PR-002",
+        "severity": "Medium",
+        "description": "Rollback success not guaranteed if V0110 or V0111 is modified post-promotion",
+        "mitigation": "Read-only migration files in sql/migrations/; version control history; documented rollback candidates"
+      }
+    ]
+  },
+  "promotion_authority": {
+    "promotion_approver": "drelope",
+    "approver_role": "project owner / migration promotion authority",
+    "promotion_date": "PENDING_G3_COMPLETION"
+  },
+  "governance_references": {
+    "depends_on": [
+      "G3"
+    ],
+    "blocks": [
+      "G7",
+      "G8",
+      "G9",
+      "G11"
+    ],
+    "approval_sequence": "G6 must complete before G7-G11"
+  },
+  "audit_trail": {
+    "created_at": "2026-12-02T00:54:09.974Z",
+    "created_by": "drelope",
+    "status_changed_to_approved_conditional_at": "2026-12-02T00:54:09Z",
+    "status_changed_by": "drelope"
+  },
+  "notes": "Migration promotion is conditional on successful G3 execution. Promotion commit SHA will be recorded after G3 evidence is submitted. All CI checks must pass before promotion finalization."
+}

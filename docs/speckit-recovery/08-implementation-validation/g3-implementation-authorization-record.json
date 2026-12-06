@@ -1,0 +1,125 @@
+{
+  "schema": "g3_execution_authorization_record/v1",
+  "record_type": "G3 Implementation Authorization",
+  "template_status": "SUPERSEDED_BY_G3_IMPLEMENTATION_EXECUTION_AUTHORIZATION_V1_0_0",
+  "status": "superseded",
+  "evidence_sufficient": false,
+  "authorization_granted": false,
+  "gate_id": "G3",
+  "packet_id": "V0110-V0111-GATED-IMPLEMENTATION-PACKET-2026-11-29",
+  "action": {
+    "action_id": "PENDING_OWNER_INPUT",
+    "commit_sha": "PENDING_OWNER_INPUT",
+    "authorization_timestamp_utc": "PENDING_OWNER_INPUT",
+    "authorization_date_utc": "PENDING_OWNER_INPUT",
+    "environment_class": "PENDING_OWNER_INPUT",
+    "sanitized_target_dsn": "PENDING_OWNER_INPUT",
+    "target_database": "PENDING_OWNER_INPUT",
+    "target_host_sanitized": "PENDING_OWNER_INPUT"
+  },
+  "authority": {
+    "named_executor": "PENDING_OWNER_INPUT",
+    "named_approver": "PENDING_OWNER_INPUT",
+    "approver_role": "PENDING_OWNER_INPUT",
+    "executor_role": "PENDING_OWNER_INPUT",
+    "authorization_scope": "PENDING_OWNER_INPUT",
+    "separation_of_duties_evidence": "PENDING_OWNER_INPUT",
+    "documentation_only_waiver_used": false
+  },
+  "authorized_commands": [
+    {
+      "command": "PENDING_OWNER_INPUT",
+      "purpose": "PENDING_OWNER_INPUT",
+      "approved": false
+    }
+  ],
+  "candidate_hashes": [
+    {
+      "version": "V0110",
+      "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0110_rm04_run_manifest_ledger.sql",
+      "sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a"
+    },
+    {
+      "version": "V0111",
+      "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0111_rm04_manifest_immutability.sql",
+      "sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51"
+    },
+    {
+      "version": "V0112",
+      "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0112_rm04_ledger_role_grants.sql",
+      "sha256": "5d7ca4dfb544009580ae15cca9e1b2f8abfa6a68884ba313051bab55798b6956"
+    },
+    {
+      "version": "V0113",
+      "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0113_rm04_ledger_governance_events.sql",
+      "sha256": "f9b26f525da884988efe2496d77e09fe23d7d1b19772af6da9afb888b18fd196"
+    }
+  ],
+  "rollback_hashes": [
+    {
+      "version": "V0110",
+      "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0110_rollback.sql",
+      "sha256": "89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935"
+    },
+    {
+      "version": "V0111",
+      "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0111_rollback.sql",
+      "sha256": "c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d"
+    },
+    {
+      "version": "V0112",
+      "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0112_rollback.sql",
+      "sha256": "bfe7dd20430341b38d7f5b5cf0a6e4d0a355cee13a3be1e162b844ff232a75b3"
+    },
+    {
+      "version": "V0113",
+      "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0113_rollback.sql",
+      "sha256": "519d231321e792a7bd7470cd2149b5e75e52a2f88c2f0f44c8bcfcc6e7633e86"
+    }
+  ],
+  "excluded_actions": [
+    "No shared/production database write unless explicitly authorized in scope",
+    "No migration promotion/release/tag/cutover",
+    "No role/grant/retention/legal-hold/purge/incident implementation outside authorized scope",
+    "No live provider calls, credential use, or MCP transport",
+    "No gate weakening or AC/promotion claim"
+  ],
+  "stop_conditions": [
+    "Hash mismatch or candidate/rollback drift",
+    "Missing or invalid G1/G2 evidence",
+    "Target/environment differs from authorization",
+    "Non-green CI on exact implementation commit",
+    "Unexpected schema/object state, probe failure, or integrity failure",
+    "Any request to expand scope beyond this authorization"
+  ],
+  "final_disposition": "PENDING_OWNER_INPUT",
+  "residual_risk_disposition": "PENDING_OWNER_INPUT",
+  "validation": {
+    "required_for_sufficiency": [
+      "named_executor and named_approver populated with real identities and roles",
+      "authorization_date_utc, scope, environment_class, sanitized target DSN populated",
+      "commit_sha and exact authorized commands populated",
+      "candidate and rollback hashes match approved packet hashes",
+      "excluded_actions, stop_conditions, residual_risk_disposition, final_disposition populated",
+      "documentation_only_waiver_used is false for execution authorization",
+      "status changed from draft_not_authorized only with real signed authorization"
+    ],
+    "prohibited_claims": [
+      "Do not treat documentation-only waiver as execution authorization",
+      "Do not authorize shared/production writes implicitly",
+      "Do not claim promotion readiness or AC closure from this record"
+    ]
+  },
+  "notes": [
+    "This template is retained as superseded audit history. It is not an active authorization.",
+    "Active G3 authorization for staging-only V0110/V0111 execution is g3-implementation-execution-authorization-v1.0.0.json (approved, 2026-12-02T00:54:09Z).",
+    "No production/shared DB write, migration promotion, release, tag, cutover, AC closure, or G6-G11 authorization is granted by the active G3 record."
+  ],
+  "supersession": {
+    "superseded": true,
+    "superseded_by": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json",
+    "superseded_at_utc": "2026-12-02T00:54:09Z",
+    "superseded_reason": "Staging-only V0110/V0111 execution authorization recorded in g3-implementation-execution-authorization-v1.0.0.json; this draft template is retained for audit trail and is not an active authorization.",
+    "scope_limit": "Staging-only V0110/V0111 execution per G3 v1.0.0; no production/shared DB writes, no promotion, no AC closure, no G6-G11 authorization."
+  }
+}

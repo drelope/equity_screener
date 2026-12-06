@@ -1,9 +1,10 @@
-"""Report RM-06 lock-enforcement status without claiming clean-environment parity.
+"""Report RM-06 lock-enforcement status without claiming promotion readiness.
 
-The checker is read-only. It inspects CI, Docker, manifest source, and the proposed
-DEC-008 policy. Exit 0 means local enforcement checks pass; exit 1 means an
+The checker is read-only. It inspects CI, Docker, manifest source, and the DEC-008
+policy record. Exit 0 means local enforcement checks pass; exit 1 means an
 artifact is missing/unreadable, a gap remains, or ``--require-enforced`` is
-requested before parity evidence exists. Exit 2 is usage error.
+requested without a complete approval record and parity evidence. Exit 2 is usage
+error.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from scripts.check_clean_environment_parity import check_parity  # noqa: E402
 from scripts.check_reproducibility_locks import parse_lock  # noqa: E402
 
 CI_PATH = Path(".github/workflows/ci.yml")
@@ -90,26 +92,43 @@ def check_manifest_capture(text: str) -> list[str]:
 def check_policy(text: str) -> list[str]:
     normalized = text.replace("**", "").replace("`", "")
     gaps: list[str] = []
-    if "approval pending" not in normalized:
-        gaps.append("reproducibility policy does not mark DEC-008 approval as pending")
-    if "exact pins plus lock-file SHA-256" not in normalized:
-        gaps.append("reproducibility policy does not record the proposed lock strategy")
+    required = (
+        "Approved as proposed",
+        "drelope / project owner",
+        "2026-11-28",
+        "https://github.com/drelope/equity_screener/actions/runs/46196055241",
+        "ddf3817433d3241763322849b551274d397be74f",
+        "exact pins plus lock-file SHA-256",
+        "Owner-approved lock amendment",
+        "224 entries each",
+        "fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa",
+        "2026-11-29",
+        "No promotion claim",
+    )
+    for marker in required:
+        if marker not in normalized:
+            gaps.append(f"reproducibility policy DEC-008 approval record missing {marker}")
     return gaps
 
 
 def run(root: Path, require_enforced: bool = False) -> dict[str, Any]:
     report: dict[str, Any] = {
         "root": str(root),
+        "dec008_approved": False,
         "enforcement_claim": False,
         "promotion_claim": False,
         "gaps": [],
         "errors": [],
         "lock_counts": {},
+        "parity_status": "not_checked",
         "status": "failed",
     }
     lock_errors, counts = check_lock_files(root)
     report["errors"].extend(lock_errors)
     report["lock_counts"] = counts
+    parity = check_parity(root)
+    report["parity_status"] = parity["status"]
+    report["errors"].extend(f"Parity: {issue}" for issue in parity["issues"])
 
     for relative, checker in (
         (CI_PATH, check_ci),
@@ -138,15 +157,26 @@ def run(root: Path, require_enforced: bool = False) -> dict[str, Any]:
     else:
         report["gaps"].append("Compose: postgres image is not digest-pinned")
 
+    policy_text, policy_error = read_text(root, POLICY_PATH)
+    report["dec008_approved"] = bool(
+        policy_text and not policy_error and not check_policy(policy_text)
+    )
+
     if report["errors"]:
         report["status"] = "fail"
     elif report["gaps"]:
         report["status"] = "fail_gaps"
-    elif require_enforced:
-        report["errors"].append("clean-environment parity evidence is not yet recorded")
+    elif require_enforced and not report["dec008_approved"]:
+        report["errors"].append("DEC-008 approval record is incomplete")
+        report["status"] = "fail_approval_not_recorded"
+    elif require_enforced and report["parity_status"] != "pass_local_parity":
+        report["errors"].append("clean-environment parity evidence is not verified")
         report["status"] = "fail_parity_not_verified"
     else:
-        report["status"] = "pass_local_enforcement"
+        report["status"] = "pass_enforced" if require_enforced else "pass_local_enforcement"
+        report["enforcement_claim"] = report["dec008_approved"] and (
+            report["parity_status"] == "pass_local_parity"
+        )
     return report
 
 
@@ -168,8 +198,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"GAP: {gap}")
         for error in report["errors"]:
             print(f"ERROR: {error}", file=sys.stderr)
-        print("enforcement_claim=false; local enforcement is not AC-P0-09 closure")
-    return 0 if report["status"] == "pass_local_enforcement" else 1
+        claim = "true" if report["enforcement_claim"] else "false"
+        print(
+            f"enforcement_claim={claim}; reproducibility enforcement only, not promotion evidence"
+        )
+    return 0 if report["status"] in {"pass_local_enforcement", "pass_enforced"} else 1
 
 
 if __name__ == "__main__":

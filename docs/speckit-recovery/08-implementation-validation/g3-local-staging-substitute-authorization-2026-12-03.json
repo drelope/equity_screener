@@ -1,0 +1,48 @@
+{
+  "schema": "g3_local_staging_substitute_authorization/v1",
+  "gate_id": "G3",
+  "status": "approved",
+  "decision_date_utc": "2026-12-03T23:29:19Z",
+  "approver": {
+    "name": "drelope",
+    "role": "project owner / execution authorization authority",
+    "approval_method": "explicit_chat_confirmation",
+    "approval_statement": "User approved creating a local stage_postgres as a local staging substitute and running the full V0110/V0111 sequence against it."
+  },
+  "original_authority_ref": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json",
+  "amendment_scope": {
+    "environment_class": "local_staging_substitute",
+    "target_container": "stage_postgres",
+    "target_image": "postgres:17.11",
+    "target_host": "127.0.0.1",
+    "target_port": 55432,
+    "target_database": "equity_screener_staging",
+    "target_user": "postgres",
+    "isolation": "Local Docker container only; not staging-postgres-db.internal, not production, not shared, and not the project warehouse database.",
+    "replaces": "Only the unreachable staging target for local substitute execution; all other G3 scope, hashes, stop conditions, and non-claims remain in force."
+  },
+  "authorized_actions": [
+    "Create and start an isolated local stage_postgres container",
+    "Create the equity_screener_staging database and audit schema",
+    "Back up and restore the local substitute database before migration",
+    "Apply V0110 then V0111 using the exact original authorized hashes",
+    "Verify tables, columns, indexes, triggers, append-only probes, ledger integrity, and manifest read-back",
+    "Record local substitute evidence with explicit non-G3 and non-promotion labeling"
+  ],
+  "not_authorized": [
+    "Claiming execution on staging-postgres-db.internal",
+    "Claiming staging backup/restore evidence",
+    "Holdout evaluation while the frozen holdout and DEC-002 hash are missing",
+    "Cost/benchmark evidence while scripts/generate_cost_benchmark_evidence.py is missing",
+    "Promotion, release, tag, cutover, acceptance closure, G2 closure, or G6-G11 closure",
+    "Production or shared database writes",
+    "V0112/V0113, roles/grants, retention/legal hold, incident controls, or production integration"
+  ],
+  "constraints": {
+    "promotion_claim": false,
+    "promotion_grade": false,
+    "staging_target_touched": false,
+    "original_g3_outcome_unchanged": "blocked",
+    "secrets_in_evidence": false
+  }
+}

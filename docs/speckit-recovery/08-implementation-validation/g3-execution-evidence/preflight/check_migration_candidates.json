@@ -1,0 +1,54 @@
+{
+  "candidate_versions": [
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113
+  ],
+  "candidates": [
+    {
+      "filename": "V0107_rm01_pit_membership.sql",
+      "sha256": "0257904521c1b0822041bbc8f480eedf5917f5ea32397a5ee8301a5abbe984e9",
+      "version": 107
+    },
+    {
+      "filename": "V0108_rm02_pit_timing.sql",
+      "sha256": "763a94e912d420d7d2b6bfc230b18ba93a35ad98ef0401adc26b978878e60efb",
+      "version": 108
+    },
+    {
+      "filename": "V0109_rm03_dividend_evidence.sql",
+      "sha256": "5e651e09770cfd64fdd6ad5053153a7a5c8dc7cc27f937211fbd44830cff8c75",
+      "version": 109
+    },
+    {
+      "filename": "V0110_rm04_run_manifest_ledger.sql",
+      "sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+      "version": 110
+    },
+    {
+      "filename": "V0111_rm04_manifest_immutability.sql",
+      "sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51",
+      "version": 111
+    },
+    {
+      "filename": "V0112_rm04_ledger_role_grants.sql",
+      "sha256": "5d7ca4dfb544009580ae15cca9e1b2f8abfa6a68884ba313051bab55798b6956",
+      "version": 112
+    },
+    {
+      "filename": "V0113_rm04_ledger_governance_events.sql",
+      "sha256": "f9b26f525da884988efe2496d77e09fe23d7d1b19772af6da9afb888b18fd196",
+      "version": 113
+    }
+  ],
+  "candidates_dir": "/mnt/d/dividend_equity_crispdm_implementation/dividend_equity_crispdm/docs/speckit-recovery/08-implementation-validation/sql-candidates",
+  "existing_max_version": 106,
+  "issues": [],
+  "migrations_dir": "/mnt/d/dividend_equity_crispdm_implementation/dividend_equity_crispdm/sql/migrations",
+  "status": "pass"
+}
+exit=0

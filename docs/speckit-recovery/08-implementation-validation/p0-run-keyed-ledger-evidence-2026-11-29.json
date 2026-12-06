@@ -1,0 +1,173 @@
+{
+  "schema": "p0_run_keyed_ledger_evidence/v1",
+  "status": "candidate_isolated_validation_pass_remaining_gates_pending",
+  "generated_at_utc": "2026-11-29T04:17:25Z",
+  "subject_commit": "789dc2ff07ab12b3466d0ed2f800ddfef85f9532",
+  "working_tree_changes": [
+    "scripts/rehearse_p0_full.py",
+    "tests/test_rehearse_p0_full.py"
+  ],
+  "target": {
+    "host": "127.0.0.1",
+    "port": 55449,
+    "database": "rehearsal",
+    "image": "postgres:17-alpine",
+    "container": "p0-ledger-rehearsal",
+    "isolation": "disposable_local_docker",
+    "shared_or_production_writes": false
+  },
+  "candidate_scope": {
+    "candidates": [
+      "V0110_rm04_run_manifest_ledger.sql",
+      "V0111_rm04_manifest_immutability.sql"
+    ],
+    "versions": [110, 111],
+    "promotion_claim": false,
+    "not_discovered_by": "scripts/migrate.py"
+  },
+  "verifier_fix": {
+    "files": [
+      "scripts/rehearse_p0_full.py",
+      "tests/test_rehearse_p0_full.py"
+    ],
+    "change": "Rollback verification now checks only mapped candidate objects and rejects unmapped candidate versions instead of treating baseline objects as rollback residue.",
+    "focused_tests": {
+      "command": "PYTHONPATH=. python3 -m pytest tests/test_rehearse_p0_full.py -q -p no:cacheprovider",
+      "passed": 8
+    }
+  },
+  "rehearsal_apply_verify_rollback": {
+    "command": "python3 scripts/rehearse_p0_full.py --dsn postgresql+psycopg://postgres:test@127.0.0.1:55449/rehearsal --draft V0110_rm04_run_manifest_ledger.sql --draft V0111_rm04_manifest_immutability.sql --drafts-dir docs/speckit-recovery/08-implementation-validation/sql-candidates --apply --verify --rollback --i-understand-disposable-target",
+    "exit_code": 0,
+    "schema_statements": 273,
+    "init_inline_migrations": 35,
+    "versioned_migrations_available": 104,
+    "drafts": [
+      {
+        "name": "V0110_rm04_run_manifest_ledger.sql",
+        "statements": 7,
+        "sha256": "4153eff0a308"
+      },
+      {
+        "name": "V0111_rm04_manifest_immutability.sql",
+        "statements": 5,
+        "sha256": "9714d7c8b0bc"
+      }
+    ],
+    "rollbacks": [
+      {
+        "name": "V0110_rollback.sql",
+        "statements": 4,
+        "sha256": "89901ceb3f64"
+      },
+      {
+        "name": "V0111_rollback.sql",
+        "statements": 5,
+        "sha256": "c7ee03186a4d"
+      }
+    ],
+    "verification_after_apply": {
+      "audit.run_manifests": true,
+      "audit.run_outputs": true,
+      "audit.run_manifests_append_only": true,
+      "audit.run_outputs_append_only": true,
+      "public.schema_migrations": true
+    },
+    "verification_after_rollback": {
+      "audit.run_manifests": false,
+      "audit.run_outputs": false,
+      "audit.run_manifests_append_only": false,
+      "audit.run_outputs_append_only": false,
+      "public.schema_migrations": true,
+      "reference.securities.delisted_date": true
+    },
+    "baseline_residue_ignored": ["reference.securities.delisted_date"]
+  },
+  "run_keyed_persistence": {
+    "run_id": "p0-ac008-db-smoke-20261129",
+    "manifest_hash": "77f39fb63cc59bacd236d98419d8f91b57d62cc97ec85a1c41b7c503ac05bacc",
+    "first_persist": {
+      "manifest_inserted": true,
+      "outputs_requested": 3,
+      "outputs_inserted": 3,
+      "read_only": false
+    },
+    "idempotent_rerun": {
+      "manifest_inserted": false,
+      "outputs_requested": 3,
+      "outputs_inserted": 0,
+      "read_only": false
+    },
+    "conflicting_payload_probe": {
+      "exit_code": 1,
+      "error": "run_id 'p0-ac008-db-smoke-20261129' already exists with a different manifest_hash"
+    },
+    "output_kinds": ["score", "report", "ai_output"],
+    "read_back": {
+      "exit_code": 0,
+      "run_id": "p0-ac008-db-smoke-20261129",
+      "output_count": 3,
+      "manifest_hash_matches_written_hash": true,
+      "read_only": true
+    }
+  },
+  "integrity": {
+    "before_mutation_probes": {
+      "run_count": 1,
+      "output_count": 3,
+      "issues": [],
+      "passed": true
+    },
+    "after_mutation_probes": {
+      "run_count": 1,
+      "output_count": 3,
+      "issues": [],
+      "passed": true
+    }
+  },
+  "append_only_probes": {
+    "manifest_update_exit_code": 1,
+    "manifest_delete_exit_code": 1,
+    "output_update_exit_code": 1,
+    "output_delete_exit_code": 1,
+    "sqlstate_verbose_manifest_update": "23000",
+    "message": "append-only ledger: UPDATE is not allowed on audit.run_manifests (run_id=p0-ac008-db-smoke-20261129)"
+  },
+  "validation_commands": [
+    "python3 scripts/check_migration_candidates.py",
+    "PYTHONPATH=. python3 -m pytest tests/test_check_migration_candidates.py tests/test_rehearse_p0_full.py tests/test_check_candidate_backfill_readiness.py tests/test_manifest_store.py tests/test_output_store.py tests/test_check_manifest_ledger_integrity.py tests/test_ledger_opt_in.py tests/test_run_manifest.py -q -p no:cacheprovider",
+    "PYTHONPATH=. python3 -m pytest tests/test_rehearse_p0_full.py -q -p no:cacheprovider",
+    ".venv/bin/ruff check scripts/rehearse_p0_full.py tests/test_rehearse_p0_full.py",
+    ".venv/bin/ruff format --check scripts/rehearse_p0_full.py tests/test_rehearse_p0_full.py",
+    "python3 scripts/persist_run_manifest.py --manifest /tmp/opencode/p0-ac008-manifest.json --outputs /tmp/opencode/p0-ac008-output-refs.json --persist --i-understand-ledger-write",
+    "python3 scripts/check_manifest_ledger_integrity.py --dsn postgresql+psycopg://postgres:test@127.0.0.1:55449/rehearsal",
+    "python3 scripts/show_run_ledger.py --run-id p0-ac008-db-smoke-20261129 --dsn postgresql+psycopg://postgres:test@127.0.0.1:55449/rehearsal"
+  ],
+  "local_gates": {
+    "check_evidence_closeout": "status=pass_draft_not_promotion_grade artifacts=70",
+    "validate_m1_evidence": "VALIDATION PASSED",
+    "check_reproducibility_enforcement": "status=pass_enforced gaps=0 errors=0",
+    "check_migration_candidates": "PASS (7 candidates; existing max V106; NOT approved/applied)",
+    "focused_tests": "52 passed in 9.91s",
+    "ruff_check": "All checks passed!",
+    "ruff_format": "291 files already formatted",
+    "full_suite": "DATABASE_URL=postgresql+psycopg://dividend:dividend@localhost:55439/dividend .venv/bin/python -m pytest -q -p no:cacheprovider: 2083 passed, 3 skipped, 8 warnings in 753.06s",
+    "git_diff_check": "passed"
+  },
+  "claim_scope": "isolated_candidate_db_and_cli_validation_only",
+  "claims": [
+    "V0110/V0111 candidate DDL applies and rolls back cleanly on a disposable database with baseline schema and migrations",
+    "opt-in run-keyed manifest/output persistence is idempotent for identical reruns and refuses hash conflicts",
+    "read-back returned the same run_id, manifest hash, and three run-keyed output refs",
+    "read-only integrity checks pass before and after append-only mutation probes",
+    "V0111 triggers reject direct UPDATE/DELETE on both ledger tables with SQLSTATE 23000"
+  ],
+  "non_claims": [
+    "No candidate migration was promoted to sql/migrations or applied to a shared/production database",
+    "No production API or pipeline wiring was added or verified",
+    "No role/grant/retention/incident-response model was approved or implemented",
+    "This artifact alone does not provide UNK-004 human sign-off or close AC-P0-08; sign-off and fail-closed historical-report decision were recorded separately on 2026-11-29; no promotion, release, tag, or cutover is claimed"
+  ],
+  "promotion_claim": false,
+  "status": "draft_not_promotion_grade"
+}

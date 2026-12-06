@@ -1,0 +1,6 @@
+FOUND scripts/check_migration_candidates.py
+FOUND scripts/check_manifest_ledger_policy.py
+FOUND scripts/check_manifest_ledger_integrity.py
+FOUND scripts/show_run_ledger.py
+MISSING scripts/evaluate_rule_scoring_v1.py
+MISSING scripts/generate_cost_benchmark_evidence.py

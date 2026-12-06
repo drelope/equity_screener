@@ -1,0 +1,420 @@
+{
+  "authorization_ref": "docs/speckit-recovery/08-implementation-validation/g3-local-staging-substitute-authorization-2026-12-03.json",
+  "backup_restore_test": {
+    "create_restore_db": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "createdb",
+        "-U",
+        "postgres",
+        "equity_screener_staging_restore_test"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "drop_after": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "dropdb",
+        "-U",
+        "postgres",
+        "equity_screener_staging_restore_test"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "drop_before": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "dropdb",
+        "-U",
+        "postgres",
+        "--if-exists",
+        "equity_screener_staging_restore_test"
+      ],
+      "exit_code": 0,
+      "stderr": "NOTICE:  database \"equity_screener_staging_restore_test\" does not exist, skipping\n",
+      "stdout": ""
+    },
+    "restore": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "pg_restore",
+        "-U",
+        "postgres",
+        "--no-owner",
+        "--no-privileges",
+        "-d",
+        "equity_screener_staging_restore_test",
+        "/tmp/pre-migration-local-substitute.dump"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "restore_audit_schema_count": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "psql",
+        "-U",
+        "postgres",
+        "-d",
+        "equity_screener_staging_restore_test",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-Atc",
+        "select count(*) from information_schema.schemata where schema_name='audit';"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "1\n"
+    }
+  },
+  "candidate_hashes": {
+    "V0110": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+    "V0111": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51"
+  },
+  "container_state": {
+    "cmd": [
+      "docker",
+      "inspect",
+      "stage_postgres",
+      "--format",
+      "{{.State.Status}}|{{.State.Running}}|{{.Config.Image}}|{{range $p, $c := .NetworkSettings.Ports}}{{$p}}={{range $c}}{{.HostIp}}:{{.HostPort}}{{end}}{{end}}"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "running|true|postgres:17.11|5432/tcp=127.0.0.1:55432\n"
+  },
+  "environment_class": "local_staging_substitute",
+  "finished_at_utc": "2026-12-03T23:30:53Z",
+  "immutability_attempts": [
+    {
+      "attempt": "update_manifest",
+      "blocked": true,
+      "error": "append-only ledger: UPDATE is not allowed on audit.run_manifests (run_id=g3-local-staging-substitute-20261203)\nCONTEXT:  PL/pgSQL function audit.prevent_run_manifest_mutation() line 3 at RAISE",
+      "sqlstate": "23000"
+    },
+    {
+      "attempt": "delete_manifest",
+      "blocked": true,
+      "error": "append-only ledger: DELETE is not allowed on audit.run_manifests (run_id=g3-local-staging-substitute-20261203)\nCONTEXT:  PL/pgSQL function audit.prevent_run_manifest_mutation() line 3 at RAISE",
+      "sqlstate": "23000"
+    },
+    {
+      "attempt": "update_output",
+      "blocked": true,
+      "error": "append-only ledger: UPDATE is not allowed on audit.run_outputs (run_id=g3-local-staging-substitute-20261203)\nCONTEXT:  PL/pgSQL function audit.prevent_run_manifest_mutation() line 3 at RAISE",
+      "sqlstate": "23000"
+    },
+    {
+      "attempt": "delete_output",
+      "blocked": true,
+      "error": "append-only ledger: DELETE is not allowed on audit.run_outputs (run_id=g3-local-staging-substitute-20261203)\nCONTEXT:  PL/pgSQL function audit.prevent_run_manifest_mutation() line 3 at RAISE",
+      "sqlstate": "23000"
+    }
+  ],
+  "integrity_check": {
+    "artifact": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-staging-substitute/manifest-ledger-integrity.json",
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "{\n  \"issues\": [],\n  \"output_count\": 1,\n  \"passed\": true,\n  \"read_only\": true,\n  \"run_count\": 1,\n  \"runs\": [\n    {\n      \"hash_ok\": true,\n      \"manifest_hash\": \"0df8e344e4c814f78df74d88d2e7cddc2172a55da64d2d513f253770ba689e22\",\n      \"run_id\": \"g3-local-staging-substitute-20261203\"\n    }\n  ],\n  \"target\": {\n    \"database\": \"equity_screener_staging\",\n    \"driver\": \"postgresql+psycopg\",\n    \"host\": \"127.0.0.1\"\n  }\n}\n"
+  },
+  "limitations": [
+    "Local staging substitute only; original G3 staging target remains untouched and blocked.",
+    "Frozen holdout, DEC-002 hash, and evaluation/cost scripts remain unavailable.",
+    "This evidence does not claim staging execution, staging backup/restore, promotion, or gate closure."
+  ],
+  "manifest_insert": {
+    "dry_run": false,
+    "manifest_hash": "0df8e344e4c814f78df74d88d2e7cddc2172a55da64d2d513f253770ba689e22",
+    "manifest_hash_recomputed": "0df8e344e4c814f78df74d88d2e7cddc2172a55da64d2d513f253770ba689e22",
+    "manifest_inserted": true,
+    "outputs_inserted": 1,
+    "outputs_requested": 1,
+    "run_id": "g3-local-staging-substitute-20261203"
+  },
+  "not_g3_execution": true,
+  "original_g3_authority_ref": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json",
+  "phases": {
+    "apply_V0110": {
+      "cmd": [
+        "docker",
+        "exec",
+        "-i",
+        "stage_postgres",
+        "psql",
+        "-U",
+        "postgres",
+        "-d",
+        "equity_screener_staging",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-f",
+        "-"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "BEGIN\nCREATE TABLE\nCREATE INDEX\nCREATE TABLE\nCREATE INDEX\nCREATE INDEX\nCOMMIT\n"
+    },
+    "apply_V0111": {
+      "cmd": [
+        "docker",
+        "exec",
+        "-i",
+        "stage_postgres",
+        "psql",
+        "-U",
+        "postgres",
+        "-d",
+        "equity_screener_staging",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-f",
+        "-"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "BEGIN\nCREATE FUNCTION\nCREATE TRIGGER\nCREATE TRIGGER\nCOMMIT\n"
+    },
+    "container_start": {
+      "container_id": "57e12ce87718c64f627631661c1b4b23d257a4b1b55d270445be9835cc8fae85",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "create_audit_schema": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "psql",
+        "-U",
+        "postgres",
+        "-d",
+        "equity_screener_staging",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-Atc",
+        "CREATE SCHEMA IF NOT EXISTS audit;"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "CREATE SCHEMA\n"
+    },
+    "pre_migration_backup": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "pg_dump",
+        "-U",
+        "postgres",
+        "--format=custom",
+        "--no-owner",
+        "--no-privileges",
+        "-f",
+        "/tmp/pre-migration-local-substitute.dump",
+        "-d",
+        "equity_screener_staging"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "ready": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "pg_isready",
+        "-U",
+        "postgres",
+        "-d",
+        "equity_screener_staging"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "/var/run/postgresql:5432 - accepting connections\n"
+    }
+  },
+  "pre_migration_backup": {
+    "copy_exit_code": 0,
+    "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-staging-substitute/pre-migration-local-substitute.dump",
+    "sha256": "e156acc02e90f25e6c0c756a7b2950167499c326c208a0f35cfebbc053be6efc",
+    "size_bytes": 1120
+  },
+  "promotion_claim": false,
+  "promotion_grade": false,
+  "readback": {
+    "manifest_found": true,
+    "manifest_hash": "0df8e344e4c814f78df74d88d2e7cddc2172a55da64d2d513f253770ba689e22",
+    "output_count": 1,
+    "status": "created"
+  },
+  "readback_after_blocked_attempts": {
+    "content_hash": "3e236a417fca70a6eb1cd4182802262f5bf6d784a3fbb647bc8b31873bc730a0",
+    "manifest_found": true,
+    "output_count": 1,
+    "status": "created"
+  },
+  "rollback_hashes": {
+    "V0110_rollback": "89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935",
+    "V0111_rollback": "c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d"
+  },
+  "rollback_readiness": {
+    "behavior_validated_in": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-rehearsal/g3-local-rehearsal-record.json",
+    "not_executed_on_persistent_substitute": true,
+    "reason": "persistent local substitute retains applied schema for follow-on local validation; rollback behavior was already validated on a disposable container",
+    "reverse_order": "V0111 then V0110",
+    "rollback_hashes_verified": true
+  },
+  "schema": "g3_local_staging_substitute/v1",
+  "schema_verification": {
+    "indexes": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "psql",
+        "-U",
+        "postgres",
+        "-d",
+        "equity_screener_staging",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-Atc",
+        "select indexname from pg_indexes where schemaname='audit' and tablename in ('run_manifests','run_outputs') order by indexname;"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "idx_run_manifests_type_created\nidx_run_outputs_kind_entity\nidx_run_outputs_run_id\nrun_manifests_pkey\nrun_outputs_pkey\nrun_outputs_run_id_output_kind_storage_ref_key\n"
+    },
+    "manifest_columns": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "psql",
+        "-U",
+        "postgres",
+        "-d",
+        "equity_screener_staging",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-Atc",
+        "select column_name from information_schema.columns where table_schema='audit' and table_name='run_manifests' order by ordinal_position;"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "run_id\nrun_type\ncreated_at_utc\nresolved_as_of\ncode_sha\ncode_dirty\ngit_branch\nparameters\ninput_refs\noutput_refs\nenvironment\nstatus\nmanifest_hash\nmanifest_json\nrecorded_at\nrecorded_by\n"
+    },
+    "output_columns": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "psql",
+        "-U",
+        "postgres",
+        "-d",
+        "equity_screener_staging",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-Atc",
+        "select column_name from information_schema.columns where table_schema='audit' and table_name='run_outputs' order by ordinal_position;"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "output_id\nrun_id\noutput_kind\nentity_type\nentity_id\nstorage_ref\ncontent_hash\ncreated_at_utc\nmetadata\nrecorded_at\n"
+    },
+    "tables": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "psql",
+        "-U",
+        "postgres",
+        "-d",
+        "equity_screener_staging",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-Atc",
+        "select table_name from information_schema.tables where table_schema='audit' and table_name in ('run_manifests','run_outputs') order by table_name;"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "run_manifests\nrun_outputs\n"
+    }
+  },
+  "show_run_ledger": {
+    "artifact": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-staging-substitute/run-ledger-readback.json",
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "{\n  \"manifest\": {\n    \"code_dirty\": true,\n    \"code_sha\": \"65c07def52da84e6e8141a2ed7d2e51554f38089\",\n    \"created_at_utc\": \"2026-12-03 23:30:32+00:00\",\n    \"environment\": {\n      \"container\": \"stage_postgres\",\n      \"dependency_lock_hashes\": {\n        \"lock_strategy\": \"exact_pins_plus_lock_sha256\",\n        \"lock_strategy_version\": \"1.0.0\",\n        \"platform_machine\": \"x86_64\",\n        \"platform_python\": \"3.12.11\",\n        \"platform_system\": \"Linux\",\n        \"requirements-dev.lock.txt\": \"fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa\",\n        \"requirements.lock.txt\": \"fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa\"\n      },\n      \"image\": \"postgres:17.11\",\n      \"not_staging\": true,\n      \"scope\": \"local_staging_substitute\",\n      \"staging_target_touched\": false\n    },\n    \"git_branch\": null,\n    \"input_refs\": {\n      \"V0110_sha256\": \"4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a\",\n      \"V0111_sha256\": \"9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51\"\n    },\n    \"manifest_hash\": \"0df8e344e4c814f78df74d88d2e7cddc2172a55da64d2d513f253770ba689e22\",\n    \"manifest_json\": {\n      \"acceptance_policy\": {\n        \"hash\": null,\n        \"id\": null,\n        \"version\": null\n      },\n      \"code\": {\n        \"dirty\": true,\n        \"sha\": \"65c07def52da84e6e8141a2ed7d2e51554f38089\"\n      },\n      \"config\": {},\n      \"created_at_utc\": \"2026-12-03T23:30:32Z\",\n      \"environment\": {\n        \"container\": \"stage_postgres\",\n        \"dependency_lock_hashes\": {\n          \"lock_strategy\": \"exact_pins_plus_lock_sha256\",\n          \"lock_strategy_version\": \"1.0.0\",\n          \"platform_machine\": \"x86_64\",\n          \"platform_python\": \"3.12.11\",\n          \"platform_system\": \"Linux\",\n          \"requirements-dev.lock.txt\": \"fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa\",\n          \"requirements.lock.txt\": \"fd08d6360a27a976ca57451d25db557b75c7ee484d5a75fd86abd9e296e8c8fa\"\n        },\n        \"image\": \"postgres:17.11\",\n        \"not_staging\": true,\n        \"scope\": \"local_staging_substitute\",\n        \"staging_target_touched\": false\n      },\n      \"hashes\": {\n        \"config_hash\": \"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\n        \"environment_hash\": \"b02f3021bd0172ade67a570bb6af54ed3aef3320f5a7a3d06a41a4186b3ad26d\",\n        \"inputs_hash\": \"d72e2ec47af43d650d14f3ec6be57a5bf76f3394757f2078d378f03aa9e4dfe0\",\n        \"manifest_core_hash\": \"46a0f7c9b4bece7b9450ff1142d1456188a92eb35d68c91e50f3c63030ee5c9e\",\n        \"parameters_hash\": \"38b94f9e1d4f47a98662720898f5ee5c95edb0dadcc0127b5835ba3cfd50e3e4\"\n      },\n      \"inputs\": {\n        \"V0110_sha256\": \"4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a\",\n        \"V0111_sha256\": \"9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51\"\n      },\n      \"notes\": null,\n      \"outputs\": {\n        \"ledger\": \"local-stage://g3-local-staging-substitute-20261203/output-1\"\n      },\n      \"parameters\": {\n        \"candidate\": \"V0110/V0111\",\n        \"rehearsal\": false,\n        \"substitute\": true\n      },\n      \"resolved_as_of\": null,\n      \"run_id\": \"g3-local-staging-substitute-20261203\",\n      \"run_type\": \"g3_local_staging_substitute\",\n      \"status\": \"created\"\n    },\n    \"output_refs\": {\n      \"ledger\": \"local-stage://g3-local-staging-substitute-20261203/output-1\"\n    },\n    \"parameters\": {\n      \"candidate\": \"V0110/V0111\",\n      \"rehearsal\": false,\n      \"substitute\": true\n    },\n    \"recorded_at\": \"2026-12-03 23:30:37.352968+00:00\",\n    \"recorded_by\": \"g3-local-staging-substitute\",\n    \"resolved_as_of\": null,\n    \"run_id\": \"g3-local-staging-substitute-20261203\",\n    \"run_type\": \"g3_local_staging_substitute\",\n    \"status\": \"created\"\n  },\n  \"output_count\": 1,\n  \"outputs\": [\n    {\n      \"content_hash\": \"3e236a417fca70a6eb1cd4182802262f5bf6d784a3fbb647bc8b31873bc730a0\",\n      \"created_at_utc\": \"2026-12-03 23:30:37+00:00\",\n      \"entity_id\": null,\n      \"entity_type\": null,\n      \"metadata\": {\n        \"local_substitute\": true,\n        \"promotion_claim\": false\n      },\n      \"output_id\": 1,\n      \"output_kind\": \"local_substitute_output\",\n      \"recorded_at\": \"2026-12-03 23:30:37.352968+00:00\",\n      \"run_id\": \"g3-local-staging-substitute-20261203\",\n      \"storage_ref\": \"local-stage://g3-local-staging-substitute-20261203/output-1\"\n    }\n  ],\n  \"read_only\": true,\n  \"run_id\": \"g3-local-staging-substitute-20261203\",\n  \"target\": {\n    \"database\": \"equity_screener_staging\",\n    \"driver\": \"postgresql+psycopg\",\n    \"host\": \"127.0.0.1\"\n  }\n}\n"
+  },
+  "staging_target_touched": false,
+  "started_at_utc": "2026-12-03T23:30:32Z",
+  "status": "pass",
+  "target": {
+    "auth": "trust_on_loopback_only",
+    "container": "stage_postgres",
+    "database": "equity_screener_staging",
+    "host": "127.0.0.1",
+    "image": "postgres:17.11",
+    "isolation": "local Docker container only; not staging-postgres-db.internal, not production, not shared, not project warehouse",
+    "port": 55432
+  },
+  "trigger_verification": {
+    "function_present": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "psql",
+        "-U",
+        "postgres",
+        "-d",
+        "equity_screener_staging",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-Atc",
+        "select to_regprocedure('audit.prevent_run_manifest_mutation()') is not null;"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "t\n"
+    },
+    "triggers": {
+      "cmd": [
+        "docker",
+        "exec",
+        "stage_postgres",
+        "psql",
+        "-U",
+        "postgres",
+        "-d",
+        "equity_screener_staging",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-Atc",
+        "select tgname from pg_trigger where not tgisinternal and tgname in ('run_manifests_append_only','run_outputs_append_only') order by tgname;"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "run_manifests_append_only\nrun_outputs_append_only\n"
+    }
+  }
+}

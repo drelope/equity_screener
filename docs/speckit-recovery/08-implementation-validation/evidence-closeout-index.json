@@ -1,21 +1,28 @@
 {
   "schema": "p0_evidence_closeout/v1",
   "status": "draft_not_promotion_grade",
-  "generated_at_utc": "2026-11-25T19:00:00+00:00",
+  "generated_at_utc": "2026-12-03T23:50:00Z",
+  "validation_note": "G2 policy authorization completed from the existing signed approval record and approved policy; scripts/check_evidence_closeout.py now validates the approved policy plus G2 authorization evidence. Promotion remains explicitly out of scope.",
   "promotion_claim": false,
   "promotion_grade": false,
   "promotion_blockers": [
-    "M1/EX/DEC/UNK approvals pending",
+    "remaining EX/DEC/UNK approvals and closure evidence pending except UNK-004 named sign-off and fail-closed historical decision, DEC-002/003/005 decision outcomes approved as proposed with closure evidence pending, and DEC-004 outcome approved as proposed with closure evidence pending",
+    "isolated candidate DB/CLI validation is not production API/pipeline evidence",
     "candidate migrations not promoted to sql/migrations",
     "holdout/cost/benchmark/promotion evidence incomplete",
-    "DEC-008 lock strategy approval pending",
-    "no owner/DBA sign-off for shared deployment"
+    "remaining EX/DEC/UNK closure evidence pending except UNK-004 sign-off/decision; DEC-002/003/004/005 outcomes approved as proposed but closure evidence is still pending",
+    "shared deployment sign-offs were self-declared by drelope across six capacities; the owner waiver is recorded for documentation only and independent separation/implementation is not evidenced",
+    "isolated offline provider adapters are not live API/provider integration evidence",
+    "MCP server integration is not implemented",
+    "V0110/V0111 promotion approval package has self-declared multi-role sign-offs and an owner documentation waiver but remains pending implemented separation, DEC closure evidence, role/grant application, retention implementation, incident implementation, and production run-keyed integration evidence; runbook and V0113 are approved as proposed only",
+    "Exact-hash V0110-V0113 isolated rehearsal evidence passed in disposable containers only and does not close G1-G3 or G6-G11, create execution authorization, or make the packet promotion grade",
+    "V0110/V0111 gated packet reconciled as staging-only runbook under approved G3 v1.0.0; this does not authorize promotion, production/shared writes, G6-G11, V0112/V0113, roles/grants, retention, incident controls, production integration, AC closure, or performance claims"
   ],
   "artifacts": [
     {
       "id": "status",
       "path": "docs/speckit-recovery/08-implementation-validation/STATUS-2026-11-16.md",
-      "sha256": "8aec102798b6f56019ccd090a4af8d2718a58daecf80abf2e60328296cd0bc90",
+      "sha256": "62d86fb6f6abd05b40cb2fe776b2fcd5bf69eda93b57591fdf917a38a7041f91",
       "kind": "status_snapshot",
       "claim_scope": "workspace_status",
       "purpose": "Current workspace execution status and non-claims",
@@ -25,7 +32,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "5532f70d6dc0b75648f7d0e88e6a5127971c77ab41559c8354a8665fb52a95ee",
+      "sha256": "bfd1ace26ef310b937c0385639fef945864fe9aaa1d7669b03eb0a931e19623d",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -35,7 +42,7 @@
     {
       "id": "rtm",
       "path": "docs/speckit-recovery/08-implementation-validation/rtm-update-draft.md",
-      "sha256": "54de2d7b8bd6225aed7de923682c2c4818b975699091cb34e9684f41a7d3e277",
+      "sha256": "05abd216ce84705700fa90592122f7bd051286e6d30cdb09987d4c3612900d19",
       "kind": "rtm",
       "claim_scope": "execution_record",
       "purpose": "Requirement-to-evidence trace draft",
@@ -55,7 +62,7 @@
     {
       "id": "governance-policy-template",
       "path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-template.json",
-      "sha256": "ac91a7a0def880ae684dc1ac615089f94fd25b13daa619ac64d7f97c891efdbc",
+      "sha256": "8c60056718d75af158234a13bbd45224a3fb9beaba1d5a71c68e7f377d7b8e3f",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft role/grant/retention/incident invariants",
@@ -65,7 +72,7 @@
     {
       "id": "governance-policy-draft",
       "path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-draft.md",
-      "sha256": "12c1814c168f0e7ddc6a45ac683eb12f265c35c59ef3b8bee7e471746dc02f63",
+      "sha256": "71ee8197d527d6d1c7ce1e8bbdd1e22e0b462c53bb900853044bc624e48a353e",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Governance policy rationale and approval checklist",
@@ -75,7 +82,7 @@
     {
       "id": "ledger-persistence-draft",
       "path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-persistence-draft.md",
-      "sha256": "6122db1d1860500d07c98d61428a1302aacefe0431f0f33bbf8b27155a0b9cec",
+      "sha256": "d7cedb189d7abeb5d43eb97c1ceab064b4d335e19dc5cacabff9d1abf594d21a",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "Opt-in ledger persistence design and read/integrity paths",
@@ -85,7 +92,7 @@
     {
       "id": "promotion-policy",
       "path": "docs/speckit-recovery/08-implementation-validation/promotion-policy-template.json",
-      "sha256": "c998f269ffa896206866ac0dc4771ffaf6659b70188f1edfee51f321b3cb7357",
+      "sha256": "0460c8f3487baaf5a28cdcb060aa89f5aa302f2ea26e092b973f8ff061106e0e",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft promotion-policy fields with explicit gaps",
@@ -95,7 +102,7 @@
     {
       "id": "promotion-contract",
       "path": "docs/speckit-recovery/08-implementation-validation/promotion-gate-contract-draft.md",
-      "sha256": "21838a4886b225acd6702066266bb9b506745c97b08b19168a7ee92965a4ad60",
+      "sha256": "52478decb3d5dbfa15cd709e7c19c2eae507a5ea72342a4532fb733f752d1863",
       "kind": "promotion_policy",
       "claim_scope": "draft_policy",
       "purpose": "Promotion evidence contract and explicit non-claim",
@@ -105,10 +112,10 @@
     {
       "id": "reproducibility-policy",
       "path": "docs/speckit-recovery/08-implementation-validation/reproducibility-lock-policy-draft.md",
-      "sha256": "b25fc0925619bed5fe74c2ccb64a51a4ea5102218b3e76885721be698324f5e6",
+      "sha256": "04c7d7e2d1ec6b385a12b1381c2fd79e5af364a205c9a78cd834c6860989bb3b",
       "kind": "reproducibility_policy",
       "claim_scope": "draft_policy",
-      "purpose": "Draft lock/runtime policy with DEC-008 gaps",
+      "purpose": "DEC-008-approved lock/runtime policy with non-promotion scope",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     },
@@ -305,7 +312,7 @@
     {
       "id": "evidence-gate",
       "path": "scripts/check_evidence_closeout.py",
-      "sha256": "c98371428b319249bacff143f400f744b04ac875a874e056fee9e6aabf3893a6",
+      "sha256": "ce0889213edbff649dc809eec02f1be36c31db145b4cd8dcb39e35313067678e",
       "kind": "ci_gate",
       "claim_scope": "ci_gate",
       "purpose": "Non-promotion evidence closeout checker",
@@ -315,7 +322,7 @@
     {
       "id": "ci-workflow",
       "path": ".github/workflows/ci.yml",
-      "sha256": "19884515e46d53e66f35f00f4ad649162514f3d54e2b7fd513bfce1953953de8",
+      "sha256": "2722c624677e63f505da72bd3fdb0c75a38fa3a5e856cc1b88f290e3e81ed89f",
       "kind": "ci_gate",
       "claim_scope": "ci_gate",
       "purpose": "CI jobs including the non-promotion evidence closeout gate",
@@ -325,7 +332,7 @@
     {
       "id": "reproducibility-enforcement-checker",
       "path": "scripts/check_reproducibility_enforcement.py",
-      "sha256": "3dd0cd7464f288f7e60463c450cd184ff66dacb98913ab26bf0dee4ac70c0a91",
+      "sha256": "7129873177bf97f10e31ff4882ea3c56d723c47d717577f5982672f37802ae53",
       "kind": "ci_gate",
       "claim_scope": "ci_gate",
       "purpose": "RM-06 draft lock-enforcement gap reporter",
@@ -335,7 +342,7 @@
     {
       "id": "reproducibility-enforcement-tests",
       "path": "tests/test_check_reproducibility_enforcement.py",
-      "sha256": "53042ba280caf772920342d4d3cebbd6af83ac038adc9b8180efc22e998d6598",
+      "sha256": "9406d5381784b4596996d2e6a04f1fa75bee93c24fd44fe6181c1222cff3af71",
       "kind": "ci_gate",
       "claim_scope": "ci_gate",
       "purpose": "Tests for the RM-06 gap reporter",
@@ -485,7 +492,7 @@
     {
       "id": "us4-verification",
       "path": "docs/speckit-recovery/08-implementation-validation/us4-verification-2026-11-18.md",
-      "sha256": "15ad243ba12a8d18f6e3cbb3057372c4d3fba03c0ac5b8e887d444a6d050abaa",
+      "sha256": "2feae9d98114bc71291e9aa50b7823fd65353b6922754f5586cd7a8a2e88c7e1",
       "kind": "migration_plan",
       "claim_scope": "workspace_status",
       "purpose": "US4 reproducibility verification",
@@ -505,7 +512,7 @@
     {
       "id": "clean-env-parity-tests",
       "path": "tests/test_clean_environment_parity.py",
-      "sha256": "4ac5f553e4b234cf230ea9d36a2e1a5f45bb5dbd7e6da5a08b7c107b6e2a5d6d",
+      "sha256": "d43481e8536e82198a7328caeabfc1b678a2a24752d957974bef57c76ca6a90c",
       "kind": "ci_gate",
       "claim_scope": "ci_gate",
       "purpose": "Tests for clean-environment parity checker",
@@ -515,7 +522,7 @@
     {
       "id": "us5-verification",
       "path": "docs/speckit-recovery/08-implementation-validation/us5-verification-2026-11-18.md",
-      "sha256": "30a6bffa46a6471ae8b86f47f78f3c89b3800b7e307f53459b457c815f347a41",
+      "sha256": "2fd8a3c6f8bb72d0c49af444cbc4abf52e70c945d27b43461e7658ad861f3d8b",
       "kind": "migration_plan",
       "claim_scope": "workspace_status",
       "purpose": "US5 report provenance verification",
@@ -525,10 +532,10 @@
     {
       "id": "unk004-checklist",
       "path": "docs/speckit-recovery/06-execution-prep/unk004-ui-verification-checklist.md",
-      "sha256": "a51c98f158121c24d2034c6f1eaa349f697d2988baeff3e54608309cd576001f",
+      "sha256": "20304b65830806f1406d280360f929222a5f6b4ce34f37a6f5893232b855456f",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
-      "purpose": "UNK-004 UI verification checklist with static evidence",
+      "purpose": "UNK-004 UI verification checklist with static and automated browser evidence",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
     },
@@ -545,7 +552,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "77f6b22b8e977267ad6a43e83d2dfd6aaa981c4f78cc2bd3afcf779ccfa273d2",
+      "sha256": "dee5fd0edc327653aaa56693b1561adcf0a42b04405eff6d0e145881eddc0881",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -575,7 +582,7 @@
     {
       "id": "governance-draft",
       "path": "GOVERNANCE.md",
-      "sha256": "d0f221ff5377fa2870e96914d2a44f62bb5b3159dd4959e3b0680bba9d66111d",
+      "sha256": "2f9058a4f5224d3439fe37ddac2a751419f68f086255fe822d0c461c5eff6bc1",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft governance structure with owner placeholders",
@@ -585,7 +592,7 @@
     {
       "id": "m1-review-checklist",
       "path": "docs/M1_REVIEW_CHECKLIST.md",
-      "sha256": "d2708e76eaa5ff0f8c34441938a04c6be94d4947270af81345c24245f11338af",
+      "sha256": "c4360c53f84808a54ddbb0091ace78ba95e22f0e5936ad3c3b2532a392a49ce9",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Draft time-separated M1 self-review checklist",
@@ -595,7 +602,7 @@
     {
       "id": "m1-external-steps",
       "path": "docs/M1_EXTERNAL_EVIDENCE_STEPS.md",
-      "sha256": "0d12638e870d02b9a2ce1ac5bb6beedb7ba1adae33a17d3dd414294ec26c1871",
+      "sha256": "c1442f7fcab322337af43215e1de92f3282bd3131652e62317dc677929de8018",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Pending M1 external evidence steps and gate invariants",
@@ -605,12 +612,252 @@
     {
       "id": "m1-evidence-correction",
       "path": "docs/evidence/m1.md",
-      "sha256": "869b53c4089cd823ed1e00c311e2f5a35506a3d9dccd986a6264f951597e256d",
+      "sha256": "eabf701c3aebd555117f067862f081de217305bc28e98e7d7727cdb391eb0be2",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "M1 CI evidence record corrected after invalid-evidence rejection",
       "promotion_claim": false,
       "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "container-build-attempt",
+      "path": "docs/speckit-recovery/08-implementation-validation/container-build-proof-attempt-2026-11-28.json",
+      "sha256": "57204898947b6d28eaf4603a0e0128b60a390be4ad3719e0a1906c5dc2efbb54",
+      "kind": "container_rehearsal",
+      "claim_scope": "isolated_rehearsal",
+      "purpose": "Failed container build/install proof and unavailable second-platform parity",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "container-build-fix",
+      "path": "docs/speckit-recovery/08-implementation-validation/container-build-proof-fix-2026-11-28.json",
+      "sha256": "54115511a3ad9e40a309ae582bd7d0ac3b3a52dc804f9ec44434f3f4c5a5c009",
+      "kind": "container_rehearsal",
+      "claim_scope": "isolated_rehearsal",
+      "purpose": "Owner-approved amended lock and strengthened Dockerfile native container build proof",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "container-build-second-platform",
+      "path": "docs/speckit-recovery/08-implementation-validation/container-build-second-platform-proof-2026-11-29.json",
+      "sha256": "3690ff28a89b1ab630a32047fdabb57201ea2878aef789e44d87324f2ad730e3",
+      "kind": "container_rehearsal",
+      "claim_scope": "isolated_rehearsal",
+      "purpose": "Owner-approved amended lock second-platform linux/arm64 container build parity proof",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "unk004-ui-runtime",
+      "path": "docs/speckit-recovery/08-implementation-validation/unk004-ui-runtime-verification-2026-11-29.json",
+      "sha256": "449402322be1ef0374c3e6e3d0af858b3b8a03fe3ca64c48770fc11755c82cdd",
+      "kind": "ui_runtime_evidence",
+      "claim_scope": "runtime_observation",
+      "purpose": "Automated headless AppTest and Chromium/Playwright Reports Center runtime verification record",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "unk004-headless-probe",
+      "path": "docs/speckit-recovery/08-implementation-validation/unk004-headless-probe-2026-11-29.log",
+      "sha256": "89e900948e6a9b970b8cad698db5f7f473e2275035632502fbb9a0f33300057e",
+      "kind": "ui_runtime_evidence",
+      "claim_scope": "runtime_observation",
+      "purpose": "Headless Streamlit AppTest render log for Reports Center provenance and as-of selector",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "unk004-browser-observations",
+      "path": "docs/speckit-recovery/08-implementation-validation/unk004-browser-observations-2026-11-29.json",
+      "sha256": "0379e03658205b58b63ffb98f5366852b39035bad46e58fb41d3566f313ac490",
+      "kind": "ui_runtime_evidence",
+      "claim_scope": "runtime_observation",
+      "purpose": "Raw Chromium/Playwright observations for Reports Center latest and historical states",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "unk004-latest-screenshot",
+      "path": "docs/speckit-recovery/08-implementation-validation/unk004-reports-center-latest-2026-11-29.png",
+      "sha256": "2abde0f314d0a37cf5f82fbe37793f5cee5ef97d5bd97c9360b291df040d30e8",
+      "kind": "ui_runtime_evidence",
+      "claim_scope": "runtime_observation",
+      "purpose": "Screenshot of latest-context Reports Center provenance and caveats",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "unk004-historical-screenshot",
+      "path": "docs/speckit-recovery/08-implementation-validation/unk004-reports-center-historical-warning-2026-11-29.png",
+      "sha256": "718646a2e08ac48818d6295087a709efd621ce54d35e8bddce33908119e468a0",
+      "kind": "ui_runtime_evidence",
+      "claim_scope": "runtime_observation",
+      "purpose": "Screenshot of historical as-of fail-closed warning in Reports Center",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "unk004-download-report",
+      "path": "docs/speckit-recovery/08-implementation-validation/unk004-morning-note-2026-11-01-20261129T032243Z.md",
+      "sha256": "65c170effa28512831615829adb84485ae5435d22129e847390b742cf0d358ff",
+      "kind": "ui_runtime_evidence",
+      "claim_scope": "runtime_observation",
+      "purpose": "Downloaded morning note retaining resolved/generated/formed/latest-context/run provenance",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "p0-run-keyed-ledger-evidence",
+      "path": "docs/speckit-recovery/08-implementation-validation/p0-run-keyed-ledger-evidence-2026-11-29.json",
+      "sha256": "50782cd152c31a0695bc35b1caa101126020c9fbb8dfc60c815d5b629127aab9",
+      "kind": "candidate_rehearsal",
+      "claim_scope": "isolated_rehearsal",
+      "purpose": "Isolated V0110/V0111 run-keyed persist/read-back/integrity/idempotency/append-only validation evidence",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "provider-integration-isolated-evidence",
+      "path": "docs/speckit-recovery/08-implementation-validation/provider-integration-isolated-evidence-2026-11-29.json",
+      "sha256": "8bad5e0c1599040c05ed4d141e881582d2d786abb5348f1e57ec14887d354fe9",
+      "kind": "code_scaffolding",
+      "claim_scope": "local_test_result",
+      "purpose": "Isolated offline provider adapter API/CLI/tool run-keyed output evidence",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "v0110-v0111-promotion-package-json",
+      "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.json",
+      "sha256": "1c102792d791e22e4d72571e613c7d160d5f6b040512fdd483e16cf35cde82d5",
+      "kind": "promotion_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Machine-readable V0110/V0111 promotion approval package draft",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "v0110-v0111-promotion-package-md",
+      "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-promotion-approval-package-draft-2026-11-29.md",
+      "sha256": "f4486f92fb8039e60efb16a5341ff8a986a5c4929e4c68f22efe40e0d05e4dc1",
+      "kind": "promotion_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Human-readable V0110/V0111 promotion approval package draft",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "dec-002-003-005-owner-decision",
+      "path": "docs/speckit-recovery/06-execution-prep/dec-002-003-005-owner-decision-2026-11-29.md",
+      "sha256": "4a5212aa6374749a479a1735e00d45a665ae803c70445c8ace9c08a5a382fec0",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Named owner approval of DEC-002/003/005 outcomes with closure evidence pending",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "role-grant-policy-owner-decision",
+      "path": "docs/speckit-recovery/06-execution-prep/role-grant-policy-owner-decision-2026-11-29.md",
+      "sha256": "a60ba9866b1691d4c1488e96f299a62725f422196260350b580319fe038c6421",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Named owner/DBA approval of direct role mapping and V0112 candidate as proposed, not applied",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "retention-policy-owner-decision",
+      "path": "docs/speckit-recovery/06-execution-prep/retention-policy-owner-decision-2026-11-29.md",
+      "sha256": "3dc4eff361f3e36d0197e12c320c71802bfb7c277c0089a3bb31ba9467f3b4e2",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Named owner approval of 2555-day retention minimum and purge controls as proposed, not implemented",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "incident-response-owner-decision",
+      "path": "docs/speckit-recovery/06-execution-prep/incident-response-owner-decision-2026-11-29.md",
+      "sha256": "986c564fffe1ef374f2ce523205f2feec07d1db4f6d3e3add2e5978aeb9992f1",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Named owner approval of break-glass runbook and V0113 candidate as proposed, not implemented or applied",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "incident-response-runbook",
+      "path": "docs/speckit-recovery/08-implementation-validation/incident-response-runbook-draft-2026-11-29.md",
+      "sha256": "b49f01005e4db16a2c7138a4f59c45bb70d8c5a2f902a3b88f197f5b9d6637ba",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Approved-as-proposed break-glass response path with dual control, export-before-mutation, and retained evidence",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "multi-role-signoff-dec-004-owner-decision",
+      "path": "docs/speckit-recovery/06-execution-prep/multi-role-signoff-dec-004-owner-decision-2026-11-29.md",
+      "sha256": "7d3bc08da466f26fb6c50f988e054c7379e4034d00f3919e405ac5f6e15d5e0d",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Named self-declared six-capacity sign-off and DEC-004 outcome approval with explicit independence and closure limitations",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "single-signer-separation-waiver-owner-decision",
+      "path": "docs/speckit-recovery/06-execution-prep/single-signer-separation-waiver-owner-decision-2026-11-29.md",
+      "sha256": "80077577e8f0c29fc89023b964e9be45b6b458141a9397eb320654307931784b",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Named project-owner waiver of documentation-only separation with explicit non-claim of independent review, implementation, closure evidence, or promotion readiness",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "v0110-v0111-gated-implementation-packet-json",
+      "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.json",
+      "sha256": "9b2da79994214a0820d0eb3fa04ecd4a72cc5f66f8d343856243c7e635a4f97b",
+      "kind": "promotion_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Machine-readable gated implementation authorization packet reconciled staging-only V0110/V0111 runbook under G3 v1.0.0 with no promotion/production authorization",
+      "promotion_claim": false,
+      "status": "active_non_promotion"
+    },
+    {
+      "id": "v0110-v0111-gated-implementation-packet-md",
+      "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0111-gated-implementation-authorization-packet-draft-2026-11-29.md",
+      "sha256": "b3870652f4915639621544d2a5e8c84691a330c22b19796d897a88cfe0b73da5",
+      "kind": "promotion_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Human-readable gated implementation authorization packet reconciled as a staging-only V0110/V0111 runbook under G3 v1.0.0, with gates, evidence envelope, stop conditions, and rollback boundaries",
+      "promotion_claim": false,
+      "status": "active_non_promotion"
+    },
+    {
+      "id": "v0110-v0113-exact-hash-isolated-rehearsal",
+      "path": "docs/speckit-recovery/08-implementation-validation/v0110-v0113-exact-hash-isolated-rehearsal-evidence-2026-11-29.json",
+      "sha256": "5de522895c654a35f277798e442d7436b1401acd3c0f96ee6991414113c1e6c4",
+      "kind": "candidate_rehearsal",
+      "claim_scope": "isolated_rehearsal",
+      "purpose": "Exact-hash V0110-V0113 disposable apply/verify/rollback, ACL, behavior, persistence, conflict, read-back, and integrity evidence with explicit non-authorization boundary",
+      "promotion_claim": false,
+      "status": "draft_not_promotion_grade"
+    },
+    {
+      "id": "g3-implementation-execution-authorization-v1-0-0",
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json",
+      "sha256": "844902df2b415f8a04f52a5d85b42ed755385f608d33b8e0dbac10412bc46174",
+      "kind": "governance_policy",
+      "claim_scope": "draft_policy",
+      "purpose": "Approved G3 execution authorization limited to staging-only V0110/V0111 with named executor/approver, hashes, scope, and stop conditions",
+      "promotion_claim": false,
+      "status": "active_non_promotion"
     }
   ]
 }

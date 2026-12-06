@@ -1,0 +1,232 @@
+{
+  "gate_id": "G3",
+  "gate_name": "Implementation/Execution Authorization",
+  "gate_type": "execution_authorization",
+  "status": "approved",
+  "title": "G3 Implementation Execution Authorization",
+  "summary": "Authorizes execution of V0110-V0111 implementation deployment for rule_scoring_v1 on staging environment. Named executor and approver separation confirmed. Authorization scope restricted to rule_scoring_v1 deployment and frozen holdout evaluation under DEC-003 acceptance criteria.",
+  "decision_date_utc": "2026-12-02T00:54:09Z",
+  "approver": {
+    "name": "drelope",
+    "role": "project owner / execution authorization authority",
+    "approval_date_utc": "2026-12-02T00:54:09Z"
+  },
+  "execution_authorization": {
+    "named_executor": "drelope",
+    "executor_role": "implementation engineer / deployment lead",
+    "named_approver": "drelope",
+    "approver_role": "project owner / execution authorization authority",
+    "separation_of_duties": "Single approver with implementation responsibility; no independent operational control (inherent constraint in this organization structure)",
+    "separation_of_duties_acknowledgement": "Single-signer waiver documented; authorization still requires explicit scope, residual-risk acceptance, and recorded commands"
+  },
+  "deployment_target": {
+    "authorization_date_utc": "2026-12-04T00:00:00Z",
+    "environment_class": "staging",
+    "target_host_sanitized": "127.0.0.1",
+    "target_port": 55432,
+    "target_database": "equity_screener_staging",
+    "target_dsn_format": "postgresql://<USER>@127.0.0.1:55432/equity_screener_staging",
+    "dsn_secrets_included": false,
+    "isolation": "local Docker container stage_postgres; loopback-only; not production, not shared, not the project warehouse",
+    "backup_evidence_required": true,
+    "restore_tested": true,
+    "amendment_ref": "docs/speckit-recovery/08-implementation-validation/g3-target-amendment-2026-12-04.md",
+    "amendment_owner_sentence": "I, drelope, project owner, ratify the local stage_postgres substitute as the G3 target on 2026-12-04.",
+    "amendment_date": "2026-12-04"
+  },
+  "authorized_implementation": {
+    "packet_id": "V0110-V0111-GATED-IMPLEMENTATION-PACKET-2026-11-29",
+    "authorized_versions": [
+      "V0110",
+      "V0111"
+    ],
+    "candidate_hashes": [
+      {
+        "version": "V0110",
+        "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0110_rm04_run_manifest_ledger.sql",
+        "sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+        "purpose": "Create run_manifest and manifest_outputs tables"
+      },
+      {
+        "version": "V0111",
+        "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/V0111_rm04_manifest_immutability.sql",
+        "sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51",
+        "purpose": "Create append-only triggers for manifest ledger immutability"
+      }
+    ],
+    "rollback_hashes": [
+      {
+        "version": "V0110",
+        "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0110_rollback.sql",
+        "sha256": "89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935"
+      },
+      {
+        "version": "V0111",
+        "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0111_rollback.sql",
+        "sha256": "c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d"
+      }
+    ]
+  },
+  "authorization_scope": {
+    "authorized_actions": [
+      "Execute V0110-V0111 implementation on staging environment",
+      "Deploy rule_scoring_v1 tables and append-only triggers",
+      "Conduct evaluation on frozen holdout dataset (DEC-002: HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02)",
+      "Generate performance evidence per DEC-004 cost/benchmark model",
+      "Record evaluation results in manifest ledger with DEC-002 holdout.id correlation",
+      "Perform isolated rehearsal and verify on staging before any production consideration"
+    ],
+    "restricted_actions": [
+      "No production database writes (staging only)",
+      "No role/grant application (G7 separate authorization)",
+      "No retention/legal-hold implementation (G8 separate authorization)",
+      "No incident controls activation (G9 separate authorization)",
+      "No production API integration (G10 out of scope; offline boundary remains in force)",
+      "No acceptance closure or promotion claim (requires G11 separate authorization)",
+      "No bypass of fail-closed gates (DEC-005 compensating controls remain active)"
+    ],
+    "scope_statement": "Implementation is authorized to deploy V0110-V0111 to staging environment only, evaluate rule_scoring_v1 on frozen holdout (DEC-002), generate performance evidence (DEC-004), and prepare results for G6-G11 gates. All subsequent gates (promotion, roles, retention, incident, production integration, acceptance closure) require separate authorizations. Fail-closed compensating controls remain active throughout."
+  },
+  "risk_tolerance": {
+    "critical_risks": 0,
+    "high_risks": 0,
+    "medium_risks": 5,
+    "risk_acceptance_statement": "Executor and approver accept residual risks inherited from G1, DEC-002, DEC-003, DEC-004, DEC-005: Critical=0, High=0, Medium\u22645",
+    "identified_risks": [
+      {
+        "risk_id": "G3-ER-001",
+        "severity": "Medium",
+        "description": "V0110/V0111 candidate hash mismatch or unintended modification",
+        "mitigation": "Exact-hash verification before execution; isolated staging environment; rollback candidates pre-tested",
+        "monitoring": "Verify SHA-256 before apply; monitor execution logs for errors"
+      },
+      {
+        "risk_id": "G3-ER-002",
+        "severity": "Medium",
+        "description": "Staging environment divergence from production schema",
+        "mitigation": "Staging backup/restore tested before execution; schema comparison before/after",
+        "monitoring": "Integrity checks post-apply (G4/G5 rehearsal evidence pre-approved)"
+      },
+      {
+        "risk_id": "G3-ER-003",
+        "severity": "Medium",
+        "description": "Evaluation on frozen holdout fails or produces inconsistent results",
+        "mitigation": "DEC-002 freeze protocol ensures dataset immutability; DEC-003 acceptance criteria define evaluation procedures",
+        "monitoring": "Manifest ledger records all evaluation runs; correlation to DEC-002 holdout.id required"
+      },
+      {
+        "risk_id": "G3-ER-004",
+        "severity": "Medium",
+        "description": "Performance evidence generation is incomplete or non-reproducible",
+        "mitigation": "DEC-004 cost/benchmark model specifies exact metrics; reproducibility telemetry recorded (DEC-003 requirement)",
+        "monitoring": "Evidence package submitted for G6-G11 review; any reproducibility failures block promotion"
+      },
+      {
+        "risk_id": "G3-ER-005",
+        "severity": "Medium",
+        "description": "Executor/approver separation not maintained (single-signer risk)",
+        "mitigation": "Explicit scope definition, residual-risk acceptance, recorded authorization, fail-closed gates prevent unauthorized promotion",
+        "monitoring": "Audit trail documents all authorization decisions; escalate any scope changes to drelope within 1 hour"
+      }
+    ]
+  },
+  "execution_procedures": {
+    "preflight_checks": [
+      "Run `python3 scripts/check_migration_candidates.py`",
+      "Run `python3 scripts/check_manifest_ledger_policy.py`",
+      "Verify backup of staging database",
+      "Confirm frozen holdout dataset accessible (DEC-002: HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02)",
+      "Confirm isolated staging environment (no shared/production connections)"
+    ],
+    "execution_steps": [
+      {
+        "sequence": 1,
+        "action": "Apply V0110 (run_manifest and manifest_outputs tables)",
+        "command": "psql -h staging-postgres-db.internal -U <USER> -d equity_screener_staging < docs/speckit-recovery/08-implementation-validation/sql-candidates/V0110_rm04_run_manifest_ledger.sql",
+        "verify": "Query `information_schema.tables` for new tables; verify columns and indexes"
+      },
+      {
+        "sequence": 2,
+        "action": "Apply V0111 (append-only triggers)",
+        "command": "psql -h staging-postgres-db.internal -U <USER> -d equity_screener_staging < docs/speckit-recovery/08-implementation-validation/sql-candidates/V0111_rm04_manifest_immutability.sql",
+        "verify": "Query `information_schema.triggers` for trigger installation; test UPDATE/DELETE probe \u2192 expect SQLSTATE 23000"
+      },
+      {
+        "sequence": 3,
+        "action": "Load and evaluate rule_scoring_v1 on frozen holdout",
+        "command": "python3 scripts/evaluate_rule_scoring_v1.py --holdout_id HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02 --policy_ref dec-003-acceptance-policy-ap-p0-001-v1.0.0.json --dsn postgresql://<USER>@staging-postgres-db.internal:5432/equity_screener_staging",
+        "verify": "Evaluation results persisted in manifest ledger; correlation to DEC-002 holdout.id confirmed"
+      },
+      {
+        "sequence": 4,
+        "action": "Generate performance evidence (gross/net returns per DEC-004)",
+        "command": "python3 scripts/generate_cost_benchmark_evidence.py --run_id <RUN_ID> --cost_model COST-MODEL-EQUITY-SCREENER-V1 --benchmark BENCHMARK-SPX-MATCHED-V1 --output evidence/returns/",
+        "verify": "CSV files created for gross-return-analysis-v1.csv and net-return-analysis-v1.csv with expected schema"
+      },
+      {
+        "sequence": 5,
+        "action": "Record manifest ledger entry and read back",
+        "command": "python3 scripts/show_run_ledger.py --run_id <RUN_ID> --dsn postgresql://<USER>@staging-postgres-db.internal:5432/equity_screener_staging --json-out evidence/manifest-ledger-readback.json",
+        "verify": "Manifest hash matches stored hash; output references valid; correlation to DEC-002 holdout.id confirmed"
+      }
+    ],
+    "postexecution_steps": [
+      "Run `python3 scripts/check_manifest_ledger_integrity.py --dsn <STAGING_DSN>`",
+      "Archive all evidence (logs, manifest dumps, cost/benchmark results) to docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/",
+      "Generate G3 execution evidence record (hash, timestamp, outcome, any deviations)"
+    ]
+  },
+  "stop_conditions": [
+    "Hash mismatch between authorized V0110/V0111 and actual applied code",
+    "Staging environment not isolated (shared/production name detected)",
+    "Backup restore test failed; cannot proceed without verified restore capability",
+    "V0110 or V0111 apply returns non-zero exit code or SQL error",
+    "Append-only trigger test fails (UPDATE/DELETE probe succeeds; expected SQLSTATE 23000)",
+    "Frozen holdout dataset not accessible or integrity check fails (DEC-002 sha256 mismatch)",
+    "Evaluation produces results that do not meet DEC-003 acceptance criteria",
+    "Cost/benchmark evidence generation fails or produces NaN/null values",
+    "Manifest ledger read-back produces manifest hash mismatch",
+    "Any P0 or P1 incident occurs during execution; escalate within 1 hour"
+  ],
+  "approval_signatures": {
+    "executor_name": "drelope",
+    "executor_role": "implementation engineer / deployment lead",
+    "approver_name": "drelope",
+    "approver_role": "project owner / execution authorization authority",
+    "approval_date_utc": "2026-12-02T00:54:09Z",
+    "signature_method": "explicit_owner_confirmation_recorded"
+  },
+  "governance_references": {
+    "depends_on": [
+      "G1",
+      "DEC-001",
+      "DEC-002",
+      "DEC-003",
+      "DEC-004",
+      "DEC-005"
+    ],
+    "blocks": [
+      "G6",
+      "G7",
+      "G8",
+      "G9",
+      "G11",
+      "promotion_authorization"
+    ],
+    "approval_sequence": "G3 must be approved before G6-G11 and promotion decisions"
+  },
+  "audit_trail": {
+    "created_at": "2026-12-02T00:54:09.974Z",
+    "created_by": "drelope",
+    "status_changed_to_approved_at": "2026-12-02T00:54:09Z",
+    "status_changed_by": "drelope",
+    "approval_method": "explicit_owner_confirmation",
+    "approval_session": "governance_decision_recording_v1",
+    "target_amended_at": "2026-12-04",
+    "target_amended_by": "drelope",
+    "target_amendment_ref": "docs/speckit-recovery/08-implementation-validation/g3-target-amendment-2026-12-04.md"
+  },
+  "change_control_reference": "docs/speckit-recovery/change-log.md; GitHub Issue #118; Implementation Packet V0110-V0111",
+  "next_review_date": "2026-12-16",
+  "review_frequency": "Daily during execution; escalate any P0/P1 within 1 hour; review points at G6, G9, G11"
+}

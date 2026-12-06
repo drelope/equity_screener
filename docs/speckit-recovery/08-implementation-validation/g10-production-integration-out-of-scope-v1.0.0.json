@@ -1,0 +1,72 @@
+{
+  "gate_id": "G10",
+  "gate_name": "Production Run-Keyed Integration Authorization",
+  "gate_type": "production_integration",
+  "status": "out_of_scope_offline_boundary",
+  "title": "G10 Production Run-Keyed Integration Authorization",
+  "summary": "Gate G10 is OUT OF SCOPE under the current approved offline boundary. Production API integration, provider credential use, and live provider calls remain unauthorized unless a new explicit owner decision supersedes the offline boundary.",
+  "decision_date_utc": "2026-12-02T00:54:09Z",
+  "approver": {
+    "name": "drelope",
+    "role": "project owner / production integration authority",
+    "approval_date_utc": "2026-12-02T00:54:09Z"
+  },
+  "scope_status": {
+    "current_boundary": "OFFLINE_BOUNDARY_APPROVED",
+    "boundary_approval_date": "2026-11-29T06:50:17Z",
+    "boundary_decision": "No production API integration, provider credential use, MCP server transport, or live provider calls are authorized",
+    "supersession_requirement": "New explicit owner decision required to override approved offline boundary"
+  },
+  "out_of_scope_actions": [
+    "No production API endpoint deployment",
+    "No provider credential configuration or management",
+    "No live provider call execution (score, report, ai_analysis APIs)",
+    "No MCP server deployment or transport",
+    "No database wiring to production provider APIs",
+    "No output-root policy configuration",
+    "No API-key management or rotation procedures"
+  },
+  "if_superseded_in_future": {
+    "superseding_decision_requirement": "Explicit owner decision document with new authorization scope",
+    "superseding_decision_must_include": [
+      "Provider contracts and licensing verification",
+      "Credential source references (secrets excluded)",
+      "MCP design and security approval",
+      "API write guard configuration (must require acknowledge_isolated_write=true)",
+      "DB/API/tool wiring design",
+      "Output-root ownership and access policy",
+      "Full CI pass on implementation commit"
+    ],
+    "approval_artifacts": [
+      "Run ID and as-of date for production integration",
+      "Provider mode (read-only or write-enabled)",
+      "API status code responses (success/error handling)",
+      "Output reference hashes",
+      "Ledger read-back and integrity results",
+      "UI provenance evidence",
+      "Post-deployment monitoring plan"
+    ]
+  },
+  "risk_tolerance": {
+    "critical_risks": 0,
+    "high_risks": 0,
+    "medium_risks": 0,
+    "risk_statement": "No risks currently authorized; offline boundary remains in force unless explicitly superseded by new owner decision"
+  },
+  "governance_references": {
+    "depends_on": [
+      "New superseding owner decision (if G10 scope changes)"
+    ],
+    "blocks": [
+      "Production deployment"
+    ]
+  },
+  "audit_trail": {
+    "created_at": "2026-12-02T00:54:09.974Z",
+    "created_by": "drelope",
+    "status_set_to_out_of_scope_at": "2026-12-02T00:54:09Z",
+    "status_set_by": "drelope",
+    "approval_method": "explicit_offline_boundary_acknowledgement"
+  },
+  "notes": "G10 is a placeholder for future production integration authorization. The current approved offline boundary prevents any G10 closure. If production integration becomes necessary, a new owner decision must be recorded before G10 can be revisited."
+}

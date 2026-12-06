@@ -4,7 +4,7 @@
 |---|---|
 | Date | 2026-11-15 |
 | Purpose | Make every human/external blocked item actionable with owners-to-confirm, decisions requested, evidence to collect, and ready-to-use templates/checklists |
-| Status | **Draft; no approvals/decisions recorded** |
+| Status | **M1 approval, DEC-008, UNK-004 named sign-off, and fail-closed historical decision recorded; other DEC/UNK/EX closure evidence and named decisions remain due under their own dates** |
 | Constraints | Evidence-based preparation only. No legal determinations, no fabricated approvals, no source/test/config changes, no shared-DB writes. |
 
 ## 0. How to use
@@ -46,19 +46,19 @@ Record in `m1-decision-log-template.md` §4 and `decision-unknown-tracker.md`.
 | ID | Decision requested | Suggested owner (confirm) | Needed by | Evidence/input | Draft recommendation (not approved) |
 |---|---|---|---|---|---|
 | DEC-001 | Provider licensing/terms for internal use, caching, redistribution, derived data (yfinance, FMP, SEC, OpenBB, others used) | Data Governance + Legal | M2/M4 | Completed `provider-terms-inventory-template.md`, ToS/API terms, redistribution/cache clauses, Unknowns recorded | Do not claim redistribution rights; restrict use per documented terms; record Unknown where terms unavailable |
-| DEC-002 | Frozen holdout ownership, storage, access, freeze/eval protocol | Quant Research Lead | M2 | Holdout spec, access control, run ledger/manifest field | Define untouched holdout and access policy before any promotion-grade claim |
-| DEC-003 | Acceptance-policy versioning and change-control authority/process | Quant Research + Governance | M2 | Policy ID/version scheme, effective date, manifest field, change approval flow | Version policy and include policy/version/hash in manifests |
+| DEC-002 | Frozen holdout ownership, storage, access, freeze/eval protocol | Quant Research Lead | M2; decision approved 2026-11-29T07:33:46Z | Holdout spec, access control, run ledger/manifest field | Approved as proposed by `drelope / project owner`; define untouched holdout and access policy before any promotion-grade claim; closure evidence pending |
+| DEC-003 | Acceptance-policy versioning and change-control authority/process | Quant Research + Governance | M2; decision approved 2026-11-29T07:33:46Z | Policy ID/version scheme, effective date, manifest field, change approval flow | Approved as proposed by `drelope / project owner`; version policy and include policy/version/hash in manifests; closure evidence pending |
 | DEC-004 | Cost model and exposure-matched benchmark for published backtests | Quant Research Lead | M2 spec / M4 evidence | Trading/financing/cash assumptions, gross/net, benchmark definition | Specify comparable assumptions in spec before performance claims |
-| DEC-005 | ML promotion gate ownership and evidence package (rule score remains default) | Model Owner/Quant Lead | M2 | Written gate, evidence package, production default confirmation | Keep `rule_scoring_v1` (or current rule default) until explicit promotion evidence approved |
+| DEC-005 | ML promotion gate ownership and evidence package (rule score remains default) | Model Owner/Quant Lead | M2; decision approved 2026-11-29T07:33:46Z | Written gate, evidence package, production default confirmation | Approved as proposed by `drelope / project owner`; keep `rule_scoring_v1` (or current rule default) until explicit promotion evidence approved; closure evidence pending |
 | DEC-006 | Streamlit direct warehouse-read boundary: formalize exception or route via API/service | Architecture/Security Lead | M4/M5 | Allowed reads, credentials/roles, controls, threat/risk note | Document explicit boundary/exception with compensating controls; prefer service boundary if feasible |
 | DEC-007 | `sql/silver_schema.sql` disposition and canonical schema declaration | Data/Engineering Lead | M2 | Runtime references, reconciliation with `sql/schema.sql`/migrations | Declare canonical schema source; archive or document non-runtime artifacts |
-| DEC-008 | Dependency/lock strategy (tooling, hash policy, CI/Docker/local enforcement) | Platform/DevOps Lead | M2/M3 | Chosen lock format/tool, install modes, enforcement points | Adopt explicit lock/hash strategy enforced across local/CI/Docker |
+| DEC-008 | Dependency/lock strategy (tooling, hash policy, CI/Docker/local enforcement) | Platform/DevOps Lead; approved by drelope / project owner | 2026-11-28; amendment 2026-11-29 | Approved record in `reproducibility-lock-policy-draft.md`; main CI run `46196055241`; merge commit `ddf3817433d3241763322849b551274d397be74f`; amendment evidence `container-build-proof-fix-2026-11-28.json` | Approved as proposed: exact pins plus lock-file SHA-256, no per-package hashes, local/CI/Docker enforcement; owner approved four OpenBB router pins and stronger Dockerfile prebuild assertion on 2026-11-29; no promotion claim |
 
-## 3. UNK-004 — Reports Center UI/runtime confirmation (human in running UI)
+## 3. UNK-004 — Reports Center UI/runtime confirmation (human review of automated evidence)
 
-- **Status:** code evidence and `reports-center-asof-contract-draft.md` prepared; Streamlit health reachable (`127.0.0.1:8501/_stcore/health`). Interactive content not verifiable headlessly.
-- **Requested action:** complete `unk004-ui-verification-checklist.md` in a running non-prod/read-only environment and attach evidence (screenshots/notes) to tracker.
-- **Output:** completed checklist + approved/annotated contract or implementation gap list.
+- **Status:** code evidence and automated Chromium/Playwright runtime evidence recorded on 2026-11-29 (`08-implementation-validation/unk004-ui-runtime-verification-2026-11-29.json`, screenshots, downloaded report, browser observations, and headless AppTest log). No shared/production DB writes were attempted.
+- **Recorded action:** `drelope / project owner` reviewed the recorded runtime evidence on 2026-11-29, completed the human sign-off fields in `unk004-ui-verification-checklist.md`, and annotated `reports-center-asof-contract-draft.md` with the fail-closed historical-report decision.
+- **Output:** named human sign-off + fail-closed historical decision recorded. AC-P0-08 still requires production API/pipeline integration evidence and V0110/V0111 promotion gates.
 
 ## 4. UNK-005 — contract approval and project-path validation (human decision + controlled test)
 
@@ -111,15 +111,21 @@ Record in `m1-decision-log-template.md` §4 and `decision-unknown-tracker.md`.
 > Please complete relevant rows in `docs/speckit-recovery/06-execution-prep/external-systems-inventory-template.md` and `provider-terms-inventory-template.md` with owner, environment, control/retention summary, and evidence reference (no secret values). Mark unknowns explicitly with follow-up owner/date.
 
 ### 8.3 UNK-004 UI verification request
-> Subject: UI verification — Reports Center as-of/fetch-time (UNK-004)
+> Subject: UI evidence review — Reports Center as-of/fetch-time (UNK-004)
 >
-> Please complete `docs/speckit-recovery/06-execution-prep/unk004-ui-verification-checklist.md` in a running non-prod/read-only environment and attach screenshots/notes to `decision-unknown-tracker.md`.
+> Automated browser evidence is recorded in `docs/speckit-recovery/08-implementation-validation/unk004-ui-runtime-verification-2026-11-29.json` with screenshots, downloaded report, browser observations, and headless probe log. Please review that evidence, add named sign-off to `docs/speckit-recovery/06-execution-prep/unk004-ui-verification-checklist.md`, approve/annotate `reports-center-asof-contract-draft.md`, and update `decision-unknown-tracker.md`.
 
 ## 9. Completion criteria for clearing human/external blockers
-- [ ] M1 decision log completed with authority/date and no unbounded Critical exceptions.
-- [ ] DEC-001..08 recorded with owners/dates/evidence (or explicit accepted unknown/deferral).
-- [ ] UNK-004 checklist completed with runtime evidence.
+- [x] M1 decision log completed with authority/date and no unbounded Critical exceptions.
+- [ ] DEC-001..08 recorded with owners/dates/evidence (or explicit accepted unknown/deferral); DEC-008 complete, others remain due.
+- [x] UNK-004 checklist completed with automated runtime evidence; named human sign-off recorded by drelope / project owner and fail-closed historical decision annotated on 2026-11-29.
 - [ ] UNK-005 contract decisions recorded and isolated project-path validation evidence attached.
 - [ ] UNK-001/002 canonical basis decisions recorded.
 - [ ] UNK-007 inventory completed for relevant environments (or gaps explicitly owned).
 - [ ] UNK-003 scheduled/executed after RM-01 readiness.
+
+## 10. 2026-12-15 intake scope (no promotion claim)
+- DEC-002 and DEC-003 are approved as proposed by `drelope / project owner` on 2026-11-29T07:33:46Z; collect the policy/protocol artifacts, named implementation owners, dates, and evidence references. DEC-005 is approved as proposed with the same date; collect the written gate, evidence package, and production-default confirmation. DEC-004 outcome was approved as proposed by `drelope`, explicitly signing as DEC-004 Quant approver, on 2026-11-29T09:10:20Z; collect cost assumptions, benchmark construction, gross/net metrics, evidence references, and closure artifacts. The single-signer separation waiver was accepted by `drelope / project owner` at 2026-11-29T09:42:14Z for documentation only; it does not satisfy role separation implementation or closure evidence. DEC-007 still needs named approvals, dates, artifacts, and evidence references. DEC-008 is approved with date and evidence; no further intake is required for it.
+- UNK-001, UNK-002, UNK-004, UNK-005: attach canonical basis decisions, runtime UI evidence with recorded UNK-004 sign-off/fail-closed decision, and approved batch/key/date contract evidence.
+- EX-001..EX-005 remain time-bounded with compensating controls; they are not closed by M1 approval or PR #11 merge.
+- DEC-001, DEC-006, UNK-003, and UNK-007 remain due on later dates/RM-01 readiness; do not pull them into the 2026-12-15 intake as closed.

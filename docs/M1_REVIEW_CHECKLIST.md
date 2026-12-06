@@ -15,7 +15,7 @@ This artifact records the owner-supplied M1 review evidence. Release, tag, migra
 ## 2. Task status — review record
 
 - [x] T003 completed with approval date and named authority in `m1-decision-log-template.md`
-- [ ] T030 remains pending because DEC-008 approval was not separately supplied
+- [x] T030 completed with DEC-008 approval by `drelope / project owner` on 2026-11-28
 - [x] T042 completed with owner M1 ratification evidence
 - [x] All non-approval-gated local tasks are complete
 - [x] Recorded discrepancy: none affecting M1 CI PASS; DEC/UNK closure evidence remains due separately
@@ -25,7 +25,7 @@ This artifact records the owner-supplied M1 review evidence. Release, tag, migra
 - [x] GitHub Actions ran on clean checkout of commit `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`
 - [x] Locked installs from `requirements*.lock.txt` completed in CI
 - [x] Closeout gate passed; record output: `pass_draft_not_promotion_grade`
-- [x] Reproducibility enforcement passed; record output: `pass_local_enforcement`, `enforcement_claim=false`
+- [x] Reproducibility enforcement passed; record output: `pass_local_enforcement`, `enforcement_claim=true`; `--require-enforced` now reports `pass_enforced` with no promotion claim
 - [x] Candidate checker passed in CI
 - [x] Lint/format passed in CI
 - [x] Full pytest passed in CI; local equivalent: 2,080 passed, 3 skipped
@@ -35,7 +35,7 @@ This artifact records the owner-supplied M1 review evidence. Release, tag, migra
 
 - [x] `promotion_grade=false`
 - [x] `--require-promotion-grade` still fails
-- [x] `--require-enforced` still fails without promotion-grade enforcement evidence
+- [x] `--require-enforced` passes only with a complete DEC-008 approval record and local parity; it makes no promotion claim
 - [x] Shared/production DSNs are refused by write helpers
 - [x] Candidates remain outside `sql/migrations/`
 - [x] No test was deleted, skipped, or loosened locally
@@ -55,7 +55,7 @@ This artifact records the owner-supplied M1 review evidence. Release, tag, migra
 ## 6. Risks and exceptions — after evidence review
 
 - [x] EX-001..EX-005 remain time-bounded with controls and expiry
-- [x] DEC-001..DEC-008 closure evidence remains due separately
+- [x] DEC-001..DEC-007 closure evidence remains due; DEC-008 approval recorded on 2026-11-28
 - [x] UNK-001..UNK-007 closure evidence remains due separately
 - [x] No unbounded Critical exception affects the M1 approval record
 - [x] Accepted risks: none newly accepted by this checklist
@@ -65,7 +65,7 @@ This artifact records the owner-supplied M1 review evidence. Release, tag, migra
 
 - [x] Survivor-vs-PIT delta remains non-decision-grade pending RM-01
 - [x] Adjustment/basis caveats remain required
-- [x] Reports Center as-of and provenance evidence remains static until UNK-004
+- [x] Reports Center as-of and provenance has automated browser evidence for UNK-004; named human sign-off recorded by drelope / project owner on 2026-11-29 with fail-closed historical-report decision
 - [x] Promotion benchmark/cost evidence remains incomplete
 - [x] No new bias finding changes M1 CI PASS or approval evidence
 
@@ -77,5 +77,5 @@ This artifact records the owner-supplied M1 review evidence. Release, tag, migra
 - [x] Approval label: M1 approval and CI PASS
 - [x] Referenced commit SHA: `e6c3bd234afb484fdeb1b66f79060c4f320c5baa`
 - [x] Referenced CI run URL: `https://github.com/drelope/equity_screener/actions/runs/46188464459`
-- [x] Decision: approved; PR #11 merge authorized only after CI passes on the evidence-record commit
+- [x] Decision: approved; PR #11 merged as `1bbc3ee518a990cbf917b4966218c0710d880aae` after CI passed on evidence-record commit `3319ca7acb52b93f0eac562655070b3dc4ee852e`
 - [x] Approval record location: `GOVERNANCE.md`, `docs/evidence/m1.md`, `docs/evidence/ci/m1-ci-evidence.md`, `docs/evidence/attestations/m1-attestation.md`

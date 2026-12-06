@@ -4,7 +4,7 @@
 |---|---|
 | Stage | 6 — Execution preparation (design draft) |
 | Date | 2026-11-15 |
-| Status | **Draft; not approved or implemented** |
+| Status | **Draft; fail-closed historical-report behavior approved by drelope / project owner on 2026-11-29; broader target contract remains not approved or implemented** |
 | Related | `UNK-004`, `BI-37`, `FR-REP-02`, `FR-AI-02`, `NFR-PIT-05`, `AU-09`, `DA-20`, `RK-09`, `TSK-011/024`, `P0-TSK-009` |
 
 ## 1. Current observed behavior (repo evidence)
@@ -59,3 +59,8 @@ Each generated report artifact/record MUST carry:
 ## 5. Non-goals
 - No implementation performed in this draft.
 - No claim that Reports Center currently satisfies this contract.
+
+## 6. Owner annotation (2026-11-29)
+- Authority: `drelope / project owner`.
+- Decision: keep the current fail-closed behavior for historical report dates; do not generate historical reports. Retain `resolved_as_of`, `generated_at_utc`, `run_ref`, caveat labels, and the explicit unavailability warning observed in `unk004-ui-runtime-verification-2026-11-29.json`.
+- Scope: approves the current runtime behavior only. It does not implement historical reproducibility, approve the broader target contract above, close AC-P0-08, or authorize migration promotion/production cutover.

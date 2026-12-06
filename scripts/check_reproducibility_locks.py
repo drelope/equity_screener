@@ -1,8 +1,9 @@
-"""Check that dependency lock artifacts exist and are consistent with policy drafts.
+"""Check that dependency lock artifacts exist and are consistent with policy.
 
-RM-06 / DEC-008 scaffolding only: this does not claim a ratified lock strategy.
-It verifies that lock files are present, non-empty, and parseable as pinned
-requirements (``name==version`` lines, ignoring comments/blanks/options).
+RM-06 / DEC-008 lock strategy approved 2026-11-28: this verifies that lock files
+are present, non-empty, and parseable as pinned requirements
+(``name==version`` lines, ignoring comments/blanks/options). It makes no
+promotion or cross-platform parity claim.
 """
 
 from __future__ import annotations

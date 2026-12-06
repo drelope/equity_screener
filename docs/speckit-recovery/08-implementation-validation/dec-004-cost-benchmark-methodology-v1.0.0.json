@@ -1,0 +1,314 @@
+{
+  "decision_id": "DEC-004",
+  "status": "approved",
+  "decision_type": "cost_benchmark_methodology",
+  "title": "Cost and Benchmark Methodology Record",
+  "summary": "Establishes authoritative cost model and performance benchmark for rule_scoring_v1 evaluation and promotion decision. Defines trading costs, financing assumptions, benchmark construction, gross/net performance metrics, and evidence tracking.",
+  "decision_date_utc": "2026-12-02T00:34:47Z",
+  "approver": {
+    "name": "drelope",
+    "role": "project owner / cost/benchmark authority",
+    "approval_date_utc": "2026-12-02T00:34:47Z"
+  },
+  "cost_model": {
+    "id": "COST-MODEL-EQUITY-SCREENER-V1",
+    "version": "1.0.0",
+    "effective_date": "2026-12-02",
+    "creation_date": "2026-12-02T00:34:47Z",
+    "owner": "drelope",
+    "trading_cost_assumptions": {
+      "execution_model": "VWAP",
+      "execution_model_definition": "Volume-Weighted Average Price",
+      "market_impact": {
+        "value": 1.5,
+        "unit": "bps",
+        "range": "1\u20132 bps per round-turn trade"
+      },
+      "commissions": {
+        "value": 0.0,
+        "unit": "dollars_per_share",
+        "note": "Assumed institutional rebate or zero-commission broker"
+      },
+      "latency_cost": {
+        "value": 0.5,
+        "unit": "bps",
+        "note": "Negligible; < 1 bps"
+      },
+      "market_hours": "US equities 09:30\u201316:00 ET (252 trading days/year)",
+      "intraday_holding": true
+    },
+    "financing_assumptions": {
+      "financing_rate": {
+        "base": "Federal Funds Effective Rate",
+        "spread_bps": 50,
+        "current_approximate": "5.33%",
+        "note": "Fed Funds + 50 bps"
+      },
+      "assumed_holding_period": "1 trading day (intraday)",
+      "trading_days_per_year": 252,
+      "short_borrow_rate": {
+        "base": "Federal Funds Effective Rate",
+        "spread_bps": 150,
+        "note": "Fed Funds + 150 bps"
+      },
+      "cash_earning_rate": {
+        "base": "Federal Funds Effective Rate",
+        "spread_bps": -25,
+        "note": "Fed Funds - 25 bps"
+      },
+      "accrual_method": "Daily compounding",
+      "withholding_tax_assumption": "Zero (or modeled separately in sensitivity)"
+    },
+    "slippage_assumptions": {
+      "bid_ask_spread": {
+        "value": 1.5,
+        "unit": "cents",
+        "range": "1\u20132 cents (liquid large-cap equity average)"
+      },
+      "temporary_impact": {
+        "value": 0.75,
+        "unit": "bps",
+        "range": "0.5\u20131 bps (order-dependent)"
+      },
+      "permanent_impact": {
+        "value": 0.375,
+        "unit": "bps",
+        "range": "0.25\u20130.5 bps"
+      },
+      "slippage_varies_by": "Average daily volume (ADV) quartile"
+    },
+    "spread_assumptions": {
+      "quoted_spreads_sp500": {
+        "value": 1.5,
+        "unit": "cents",
+        "range": "1\u20132 cents (S&P 500 average)"
+      },
+      "effective_spreads_realized": {
+        "value": 1.0,
+        "unit": "cents",
+        "range": "0.5\u20131.5 cents (market-dependent)"
+      },
+      "half_spread_cost_per_round_turn": {
+        "value": 0.75,
+        "unit": "cents"
+      }
+    },
+    "cash_assumptions": {
+      "initial_cash_allocation": "Fully invested (no idle cash drag)",
+      "dividend_cash_reinvestment": "Same-day at VWAP",
+      "fx_conversion": "Domestic only (no FX costs)",
+      "withholding_tax": "Assumed zero"
+    }
+  },
+  "benchmark": {
+    "id": "BENCHMARK-SPX-MATCHED-V1",
+    "version": "1.0.0",
+    "effective_date": "2026-12-02",
+    "index_reference": "S&P 500 Index (SPX)",
+    "construction": {
+      "construction_rule": "Market-cap weighted S&P 500",
+      "rebalance_frequency": "Same as portfolio (daily/monthly/quarterly, TBD)",
+      "rebalance_rule": "On portfolio rebalance dates; track weight drifts",
+      "dividend_reinvestment": "Yes, same-day at VWAP",
+      "cost_modeling": "Apply same trading/financing costs as portfolio",
+      "universe": "S&P 500 constituents only"
+    },
+    "exposure_match": {
+      "sector_exposure": {
+        "tolerance": 5,
+        "unit": "percent_relative",
+        "metric": "Portfolio sector weights vs. SPX sector weights"
+      },
+      "market_cap_exposure": {
+        "tolerance": 2,
+        "unit": "percent_relative",
+        "metric": "Portfolio market-cap weighted average vs. SPX"
+      },
+      "factor_exposures": {
+        "factors": [
+          "Value",
+          "Growth",
+          "Momentum",
+          "Quality"
+        ],
+        "tolerance": 3,
+        "unit": "percent_relative"
+      },
+      "validation_frequency": "Monthly (at portfolio rebalance)",
+      "validation_method": "Monthly exposure report comparing screener portfolio vs. SPX benchmark",
+      "exposure_match_requirement": false,
+      "automated_matching": false,
+      "manual_monthly_report": true,
+      "amendment_ref": "docs/speckit-recovery/08-implementation-validation/g3-methodology-decision-2026-12-04.md",
+      "amendment_sentence": "I, drelope, project owner, amend DEC-004 to drop automated exposure matching and rely on a manual monthly exposure report on 2026-12-04."
+    },
+    "comparison_metrics": [
+      {
+        "metric_id": "GROSS_RETURN_PCT",
+        "metric_name": "Gross return %",
+        "calculation": "(Ending Value - Dividends Paid Out) / Beginning Value - 1",
+        "includes": "Assumes reinvestment of dividends (no cash drag)",
+        "excludes": "Trading costs, financing costs, bid-ask spreads, market impact",
+        "purpose": "Measure alpha (strategy skill) in isolation"
+      },
+      {
+        "metric_id": "NET_RETURN_PCT",
+        "metric_name": "Net return %",
+        "calculation": "(Ending Value - Trading Costs - Financing Costs - Spreads - Market Impact - Dividends Paid Out) / Beginning Value - 1",
+        "includes": "All transaction costs",
+        "reflects": "Realized portfolio performance to investor",
+        "cost_model_applied": "VWAP execution, 1\u20132 bps trading, 50 bps financing"
+      },
+      {
+        "metric_id": "RETURN_SPREAD",
+        "metric_name": "Return spread (screener - benchmark)",
+        "calculation": "Portfolio return - Benchmark return",
+        "unit": "bps or percentage"
+      },
+      {
+        "metric_id": "INFORMATION_RATIO",
+        "metric_name": "Information ratio",
+        "calculation": "Alpha / Tracking error",
+        "unit": "ratio"
+      },
+      {
+        "metric_id": "SHARPE_RATIO",
+        "metric_name": "Sharpe ratio",
+        "calculation": "(Return - Risk-free rate) / Standard deviation of returns",
+        "unit": "ratio",
+        "purpose": "Risk-adjusted return"
+      },
+      {
+        "metric_id": "MAX_DRAWDOWN",
+        "metric_name": "Maximum drawdown",
+        "calculation": "Peak-to-trough decline",
+        "unit": "percentage"
+      },
+      {
+        "metric_id": "CONSISTENCY",
+        "metric_name": "Consistency",
+        "calculation": "% of months outperforming benchmark",
+        "unit": "percentage"
+      }
+    ],
+    "accepted_source": {
+      "symbol": "^SP500TR",
+      "description": "S&P 500 Total Return index via Yahoo Finance (yfinance provider adapter)",
+      "provenance": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/benchmark-return-holdout-window.json",
+      "benchmark_return_2025_10_31_to_2026_11_03": 0.1194942762,
+      "approval_sentence": "I, drelope, project owner, accept the Yahoo Finance ^SP500TR total-return series as the DEC-004 benchmark source with the recorded provenance.",
+      "approval_date": "2026-12-04"
+    }
+  },
+  "metrics_definitions": {
+    "gross_metrics": {
+      "id": "GROSS-PERF-DEF-V1.0.0",
+      "version": "1.0.0",
+      "metric_name": "Gross Return",
+      "formula": "Gross Return = (Ending Value - Dividends Paid Out) / Beginning Value - 1",
+      "notes": [
+        "Assumes reinvestment of dividends (no cash drag)",
+        "Excludes trading costs, financing costs, bid-ask spreads, market impact",
+        "Used to measure alpha (strategy skill) in isolation",
+        "Baseline: S&P 500 gross return (buy-and-hold, reinvested dividends)"
+      ],
+      "calculation_frequency": "Monthly, quarterly, annual",
+      "evidence_location": "evidence/returns/gross-return-analysis-v1.csv"
+    },
+    "net_metrics": {
+      "id": "NET-PERF-DEF-V1.0.0",
+      "version": "1.0.0",
+      "metric_name": "Net Return",
+      "formula": "Net Return = (Ending Value - Trading Costs - Financing Costs - Spreads - Market Impact - Dividends Paid Out) / Beginning Value - 1",
+      "notes": [
+        "Includes all transaction costs",
+        "Reflects realized portfolio performance to investor",
+        "Cost model applied: VWAP execution, 1\u20132 bps trading, 50 bps financing",
+        "Baseline: S&P 500 net return (with equivalent costs applied)"
+      ],
+      "cost_breakdown_included": true,
+      "calculation_frequency": "Monthly, quarterly, annual",
+      "evidence_location": "evidence/returns/net-return-analysis-v1.csv"
+    },
+    "gross_metrics_evidence_path": "evidence/returns/gross-return-analysis-v1.csv",
+    "gross_metrics_description": "Monthly gross returns, strategy vs. benchmark, without transaction costs",
+    "net_metrics_evidence_path": "evidence/returns/net-return-analysis-v1.csv",
+    "net_metrics_description": "Monthly net returns with cost breakdown, strategy vs. benchmark"
+  },
+  "artifact_tracking": {
+    "evidence_path": "docs/speckit-recovery/08-implementation-validation/cost-benchmark-evidence-package-v1.0.0.md",
+    "evidence_description": "Approval artifact with cost/benchmark evidence summary",
+    "artifact_sha256": "6c02446f59785d57b527e8a2a92e76aff3974296f88d0e51f4c42aa84376ba0b",
+    "artifact_version": "1.0.0",
+    "version": "1.0.0",
+    "amendment_ref": "docs/speckit-recovery/08-implementation-validation/dec-artifact-hash-amendment-2026-12-04.md",
+    "amendment_date": "2026-12-04"
+  },
+  "residual_risk_disposition": {
+    "critical_risks": 0,
+    "high_risks": 0,
+    "medium_risks": 3,
+    "risk_tolerance": "Critical=0, High=0, Medium\u22643",
+    "identified_risks": [
+      {
+        "risk_id": "MR-COST-ASSUMPTIONS-STALENESS",
+        "severity": "Medium",
+        "description": "Cost model assumptions may become stale or inaccurate as market conditions change",
+        "mitigation": "Quarterly cost/benchmark assumption review (at G6, G9, annual strategic review)",
+        "monitoring": "Track actual vs. modeled costs monthly; flag variances > 10%",
+        "review_point": "G3 (pre-impl), G6 (post-impl), G9 (3-month review), annual strategic review"
+      },
+      {
+        "risk_id": "MR-BENCHMARK-INACCURACY",
+        "severity": "Medium",
+        "description": "Benchmark may not accurately reflect portfolio exposures or market conditions",
+        "mitigation": "Monthly exposure-match validation (sector \u00b15%, market-cap \u00b12%, factors \u00b13%)",
+        "monitoring": "Monthly exposure report; alert if tolerance breached",
+        "review_point": "G3, G6, quarterly compliance audit"
+      },
+      {
+        "risk_id": "MR-COST-MODEL-LAG",
+        "severity": "Medium",
+        "description": "Modeled costs may diverge from actual trading costs in live environment",
+        "mitigation": "Track actual vs. modeled costs post-deployment; adjust model if necessary",
+        "monitoring": "Live environment cost reconciliation monthly; alert on > 15% variance",
+        "review_point": "G6 (post-impl), G9 (3-month), G10 (annual)"
+      }
+    ],
+    "hidden_costs_risk": {
+      "risk_description": "Undiscovered trading costs or model gaps not captured in cost assumptions",
+      "mitigation": "Transparent cost breakdown + broker confirmation + monthly reconciliation",
+      "review_point": "Post-implementation review and annual strategic review"
+    },
+    "approval_statement": "Cost and benchmark methodology approved under DEC-003 acceptance policy requirements. All medium risks are within approved tolerance and have documented mitigations with monitoring and review schedules. No Critical or High risks identified. Quarterly assumption review and monthly cost reconciliation provide ongoing validation."
+  },
+  "governance_references": {
+    "depends_on": [
+      "DEC-001",
+      "DEC-003"
+    ],
+    "relates_to": [
+      "G2",
+      "G3"
+    ],
+    "blocks": [
+      "G1",
+      "G3",
+      "promotion_authorization"
+    ],
+    "approval_sequence": "Must be approved before G1 (Implementation Readiness); evidence required at G3 (Implementation Validation) and G6 (Post-Implementation Review)"
+  },
+  "audit_trail": {
+    "created_at": "2026-12-02T00:34:47.463Z",
+    "created_by": "drelope",
+    "status_changed_to_approved_at": "2026-12-02T00:34:47Z",
+    "status_changed_by": "drelope",
+    "approval_method": "explicit_owner_confirmation",
+    "approval_session": "governance_decision_recording_v1",
+    "exposure_and_benchmark_amended_at": "2026-12-04",
+    "exposure_and_benchmark_amended_by": "drelope"
+  },
+  "change_control_reference": "docs/speckit-recovery/change-log.md; GitHub Issue #118; Implementation Packet V0110-V0111",
+  "next_review_date": "2026-12-16",
+  "review_frequency": "Every 14 days during G3-G6; quarterly thereafter"
+}

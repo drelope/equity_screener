@@ -1,0 +1,253 @@
+{
+  "decision_id": "DEC-002",
+  "status": "approved",
+  "decision_type": "holdout_governance",
+  "title": "Holdout Governance Record: Final Evaluation Dataset Freeze",
+  "summary": "Authorizes freeze of final untouched holdout dataset (HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02) for exclusive use in promotion validation under DEC-003 acceptance policy. Establishes access control, freeze protocol, and evaluation procedures.",
+  "decision_date_utc": "2026-12-02T00:34:47Z",
+  "approver": {
+    "name": "drelope",
+    "role": "project owner / data governance authority",
+    "approval_date_utc": "2026-12-02T00:34:47Z"
+  },
+  "holdout_dataset": {
+    "id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
+    "snapshot_hash": "sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d",
+    "hash_algorithm": "SHA-256",
+    "freeze_date_utc": "2026-12-05T06:04:09Z",
+    "owner": "drelope",
+    "storage_location": "data/holdouts/frozen/holdout-eval-v1-final-2026-12-02/",
+    "size_bytes": 240675,
+    "record_count": 2618,
+    "data_quality_snapshot": {
+      "missing_rate": 0.0,
+      "duplicate_count": 0,
+      "schema_validation": "passed"
+    },
+    "as_of_dates": [
+      "2025-10-31"
+    ],
+    "evaluation_periods": 1,
+    "freeze_report": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/holdout-freeze-report-2026-12-04.json",
+    "amendment_ref": "docs/speckit-recovery/08-implementation-validation/dec-002-holdout-freeze-amendment-2026-12-04.md"
+  },
+  "access_control": {
+    "access_policy_ref": "docs/speckit-recovery/08-implementation-validation/holdout-access-policy-v1.0.0.md",
+    "policy_version": "1.0.0",
+    "effective_date": "2026-12-02",
+    "access_authority": "drelope",
+    "authorized_roles": [
+      {
+        "role_name": "data-steward",
+        "permissions": [
+          "create",
+          "read",
+          "verify-integrity",
+          "freeze",
+          "audit"
+        ],
+        "max_users": 2,
+        "require_mfa": true
+      },
+      {
+        "role_name": "model-validator",
+        "permissions": [
+          "read",
+          "evaluate-against-frozen-policy"
+        ],
+        "max_users": 5,
+        "require_mfa": true
+      },
+      {
+        "role_name": "audit-reviewer",
+        "permissions": [
+          "read-only",
+          "evidence-review"
+        ],
+        "max_users": 10,
+        "require_mfa": false
+      }
+    ],
+    "revocation_process": {
+      "data_loss_or_corruption": {
+        "action": "Immediate archive + restore from backup",
+        "rto_minutes": 120,
+        "responsible_party": "drelope"
+      },
+      "unauthorized_access": {
+        "action": "Revoke role + refreeze with new SHA-256 hash",
+        "rto_minutes": 60,
+        "responsible_party": "drelope"
+      },
+      "policy_conflict": {
+        "action": "Archive and declare invalidated per DEC-003 post-hoc rule",
+        "rto_minutes": 1440,
+        "responsible_party": "drelope"
+      }
+    }
+  },
+  "freeze_protocol": {
+    "version": "1.0.0",
+    "effective_date": "2026-12-02",
+    "steps": [
+      {
+        "sequence": 1,
+        "action": "Lock dataset to read-only state",
+        "responsible_party": "drelope",
+        "verification": "File permissions set to 0444; no write access"
+      },
+      {
+        "sequence": 2,
+        "action": "Compute SHA-256 hash of frozen snapshot",
+        "responsible_party": "drelope",
+        "verification": "Hash computed and recorded in DEC-002"
+      },
+      {
+        "sequence": 3,
+        "action": "Record hash, freeze_date, owner, storage in DEC-002",
+        "responsible_party": "drelope",
+        "verification": "All fields populated; artifact SHA-256 recorded"
+      },
+      {
+        "sequence": 4,
+        "action": "No modifications, feature additions, or transformations permitted after freeze",
+        "responsible_party": "data-steward",
+        "verification": "Policy enforced by read-only file permissions + access control"
+      },
+      {
+        "sequence": 5,
+        "action": "Validation restricted to DEC-003 acceptance policy only",
+        "responsible_party": "model-validator",
+        "verification": "Only validation runs using DEC-003 criteria recorded in manifest ledger"
+      },
+      {
+        "sequence": 6,
+        "action": "Any post-hoc policy changes invalidate holdout",
+        "responsible_party": "drelope",
+        "verification": "DEC-003 post-hoc invalidation rule applies"
+      }
+    ],
+    "constraints": {
+      "no_modifications": true,
+      "no_feature_engineering": true,
+      "no_transformations": true,
+      "no_cross_validation": true,
+      "read_only_enforcement": "File system + access control"
+    }
+  },
+  "evaluation_protocol": {
+    "version": "1.0.0",
+    "effective_date": "2026-12-02",
+    "steps": [
+      {
+        "sequence": 1,
+        "action": "Load frozen dataset using recorded hash",
+        "verification": "Computed hash matches stored hash; integrity confirmed"
+      },
+      {
+        "sequence": 2,
+        "action": "Apply DEC-003 acceptance policy (6 criteria, 10-point blocking validation)",
+        "verification": "All acceptance criteria passed; all 10 blocking checks passed"
+      },
+      {
+        "sequence": 3,
+        "action": "Record all runs in manifest-ledger with correlation to DEC-002 holdout.id",
+        "verification": "manifest_ledger.evaluations[*].holdout_id == HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02"
+      },
+      {
+        "sequence": 4,
+        "action": "Scoring results feed directly to G3 (Implementation Validation) gate",
+        "verification": "G3 approval record links to DEC-002 holdout.id and evaluation results"
+      },
+      {
+        "sequence": 5,
+        "action": "No re-training, re-tuning, or cross-validation using holdout data",
+        "verification": "Only inference/evaluation runs recorded; no model updates"
+      },
+      {
+        "sequence": 6,
+        "action": "Final results locked for DEC-005 (promotion decision)",
+        "verification": "DEC-005 references final evaluation results; no further changes permitted"
+      }
+    ],
+    "acceptance_policy_reference": "DEC-003",
+    "acceptance_policy_version": "1.0.0",
+    "acceptance_criteria_count": 6,
+    "blocking_checks_count": 10
+  },
+  "artifact_tracking": {
+    "run_ledger_field": "manifest_ledger.evaluations[*].holdout_id",
+    "manifest_field": "manifest_ledger.frozen_holdout",
+    "artifact_path": "docs/speckit-recovery/08-implementation-validation/holdout-access-policy-signoff-2026-12-04.md",
+    "artifact_sha256": "e88fa30509deadb9b5e37a8230067087ce01404557c51e0cc1fd4e57e25d0f61",
+    "version": "1.0.0",
+    "parent_decision": "DEC-003",
+    "child_gates": [
+      "G3"
+    ],
+    "amendment_ref": "docs/speckit-recovery/08-implementation-validation/dec-artifact-hash-amendment-2026-12-04.md",
+    "amendment_date": "2026-12-04"
+  },
+  "residual_risk_disposition": {
+    "critical_risks": 0,
+    "high_risks": 0,
+    "medium_risks": 2,
+    "risk_tolerance": "Critical=0, High=0, Medium\u22642",
+    "identified_risks": [
+      {
+        "risk_id": "HR-DATA-LOSS",
+        "severity": "Medium",
+        "description": "Data loss or corruption of frozen holdout",
+        "mitigation": "Backup/restore RTO < 2 hours; daily snapshots with SHA-256 verification",
+        "monitoring": "Monthly integrity verification (SHA-256 recompute); backup restore testing quarterly",
+        "review_point": "G3 (pre-impl), G6 (post-impl)"
+      },
+      {
+        "risk_id": "HR-UNAUTHORIZED-ACCESS",
+        "severity": "Medium",
+        "description": "Unauthorized access or modification of frozen holdout",
+        "mitigation": "Role-based access control (3 roles); 100% audit logging; MFA required for data-steward/model-validator",
+        "monitoring": "Access logs reviewed daily; unauthorized access attempts flagged within 1 hour",
+        "review_point": "G3, G6, quarterly compliance audit"
+      }
+    ],
+    "policy_drift_risk": {
+      "risk_description": "Post-hoc policy changes (DEC-003 revisions) would invalidate holdout evidence",
+      "mitigation": "DEC-003 post-hoc invalidation rule applied; policy locked after freeze",
+      "review_point": "Any change to DEC-003 triggers immediate DEC-002 revalidation"
+    },
+    "holdout_reuse_risk": {
+      "risk_description": "Data leakage or reuse of frozen holdout in training/tuning",
+      "mitigation": "Freeze protocol prevents any modifications; audit trail tracks all access; model-validator role restricted to read-only evaluation",
+      "review_point": "G3, G6, incident review if any unauthorized access detected"
+    },
+    "approval_statement": "Holdout governance approved under DEC-003 acceptance policy requirements. All medium risks are within approved tolerance and have documented mitigations with monitoring and review schedules. No Critical or High risks identified."
+  },
+  "governance_references": {
+    "depends_on": [
+      "DEC-001",
+      "DEC-003"
+    ],
+    "relates_to": [
+      "G2",
+      "G3"
+    ],
+    "blocks": [
+      "G1",
+      "G3",
+      "promotion_authorization"
+    ],
+    "approval_sequence": "Must be approved before G1 (Implementation Readiness); evidence required at G3 (Implementation Validation)"
+  },
+  "audit_trail": {
+    "created_at": "2026-12-02T00:34:47.463Z",
+    "created_by": "drelope",
+    "status_changed_to_approved_at": "2026-12-02T00:34:47Z",
+    "status_changed_by": "drelope",
+    "approval_method": "explicit_owner_confirmation",
+    "approval_session": "governance_decision_recording_v1"
+  },
+  "change_control_reference": "docs/speckit-recovery/change-log.md; GitHub Issue #118; Implementation Packet V0110-V0111",
+  "next_review_date": "2026-12-16",
+  "review_frequency": "Every 14 days during G3-G6; quarterly thereafter"
+}

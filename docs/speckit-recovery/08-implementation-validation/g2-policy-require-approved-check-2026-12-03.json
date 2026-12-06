@@ -1,0 +1,8 @@
+{
+  "schema": "g2_policy_require_approved_check/v1",
+  "command": "python3 scripts/check_manifest_ledger_policy.py --require-approved --json",
+  "exit_code": 0,
+  "timestamp_utc": "2026-12-03T23:38:11Z",
+  "stdout": "{\n  \"approved\": true,\n  \"issues\": [],\n  \"policy\": \"/mnt/d/dividend_equity_crispdm_implementation/dividend_equity_crispdm/docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-template.json\",\n  \"result\": \"pass\",\n  \"schema\": \"manifest_ledger_governance/v1\",\n  \"status\": \"approved\"\n}\n",
+  "stderr": ""
+}

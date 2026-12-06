@@ -34,6 +34,7 @@ ALLOWED_KINDS = {
     "policy_draft",
     "candidate_manifest",
     "candidate_rehearsal",
+    "container_rehearsal",
     "backfill_readiness",
     "synthetic_rehearsal",
     "governance_policy",
@@ -43,6 +44,7 @@ ALLOWED_KINDS = {
     "code_scaffolding",
     "code_scaffolding",
     "ci_gate",
+    "ui_runtime_evidence",
 }
 ALLOWED_CLAIM_SCOPES = {
     "workspace_status",
@@ -55,6 +57,7 @@ ALLOWED_CLAIM_SCOPES = {
     "local_test_result",
     "draft_scaffolding",
     "ci_gate",
+    "runtime_observation",
 }
 REQUIRED_KINDS = {
     "status_snapshot",
@@ -174,8 +177,8 @@ def check_live_draft_state(root: Path) -> list[str]:
             root
             / "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-template.json",
             "status",
-            "draft_not_approved",
-            "ledger governance policy must remain draft_not_approved",
+            "approved",
+            "ledger governance policy must be approved after G2 completion",
             False,
         ),
     ]
@@ -189,6 +192,37 @@ def check_live_draft_state(root: Path) -> list[str]:
         if (must_not_equal and value == forbidden) or (not must_not_equal and value != forbidden):
             errs.append(message)
 
+    g2_path = (
+        root
+        / "docs/speckit-recovery/08-implementation-validation/g2-approved-policy-authorization.json"
+    )
+    try:
+        g2 = load_index(g2_path)
+    except Exception as exc:  # noqa: BLE001
+        errs.append(f"unreadable {g2_path.name}: {exc}")
+    else:
+        if g2.get("status") != "approved":
+            errs.append("G2 policy authorization must be approved")
+        if g2.get("evidence_sufficient") is not True:
+            errs.append("G2 policy authorization must have sufficient evidence")
+        if g2.get("authorization_granted") is not True:
+            errs.append("G2 policy authorization must grant authorization")
+        subject = g2.get("subject_policy")
+        if not isinstance(subject, dict):
+            errs.append("G2 policy authorization subject_policy must be an object")
+        else:
+            if subject.get("policy_status_observed") != "approved":
+                errs.append("G2 policy authorization must observe approved policy status")
+            if subject.get("require_approved_check_exit_code") != 0:
+                errs.append(
+                    "G2 policy authorization must record a successful --require-approved check"
+                )
+            policy_path = _relative_path(root, subject.get("policy_file_path"))
+            if policy_path is None or not policy_path.is_file():
+                errs.append("G2 policy authorization policy file is missing")
+            elif subject.get("policy_file_sha256") != sha256_file(policy_path):
+                errs.append("G2 policy authorization policy file hash mismatch")
+
     contract = (
         root / "docs/speckit-recovery/08-implementation-validation/promotion-gate-contract-draft.md"
     )
@@ -201,10 +235,19 @@ def check_live_draft_state(root: Path) -> list[str]:
         / "docs/speckit-recovery/08-implementation-validation/reproducibility-lock-policy-draft.md"
     )
     text = reproducibility.read_text(encoding="utf-8").replace("**", "").replace("`", "")
-    if "approval pending" not in text:
-        errs.append("reproducibility policy does not mark DEC-008 approval as pending")
-    if "exact pins plus lock-file SHA-256" not in text:
-        errs.append("reproducibility policy lost the proposed lock strategy")
+    required = (
+        "DEC-008 approved",
+        "Approved by drelope / project owner on 2026-11-28",
+        "Approved as proposed",
+        "drelope / project owner",
+        "2026-11-28",
+        "https://github.com/drelope/equity_screener/actions/runs/46196055241",
+        "exact pins plus lock-file SHA-256",
+        "No promotion claim",
+    )
+    for marker in required:
+        if marker not in text:
+            errs.append(f"reproducibility policy DEC-008 approval record missing {marker}")
     return errs
 
 

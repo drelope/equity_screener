@@ -1,0 +1,124 @@
+{
+  "schema": "g2_policy_authorization_record/v1",
+  "record_type": "G2 Policy Authorization",
+  "template_status": "COMPLETE",
+  "status": "approved",
+  "evidence_sufficient": true,
+  "authorization_granted": true,
+  "gate_id": "G2",
+  "packet_id": "V0110-V0111-GATED-IMPLEMENTATION-PACKET-2026-11-29",
+  "subject_policy": {
+    "policy_file_path": "docs/speckit-recovery/08-implementation-validation/manifest-ledger-governance-policy-template.json",
+    "policy_file_sha256": "8c60056718d75af158234a13bbd45224a3fb9beaba1d5a71c68e7f377d7b8e3f",
+    "policy_version": "0.1-draft",
+    "policy_status_required": "approved",
+    "policy_status_observed": "approved",
+    "require_approved_check_command": "python3 scripts/check_manifest_ledger_policy.py --require-approved",
+    "require_approved_check_exit_code": 0,
+    "require_approved_check_output_artifact": "docs/speckit-recovery/08-implementation-validation/g2-policy-require-approved-check-2026-12-03.json"
+  },
+  "approval": {
+    "approving_authority_name": "drelope",
+    "approving_authority_role": "project owner",
+    "approval_date_utc": "2026-12-01T00:00:00Z",
+    "signed_approval_record_path": "docs/speckit-recovery/08-implementation-validation/g2-approved-policy-authorization.md",
+    "signed_approval_record_sha256": "e047921c92ed6447addd6f736d1fa5f5d6a12516fce9d683535305230549c23c",
+    "approval_gate_record_path": "docs/speckit-recovery/08-implementation-validation/g2-approval.json",
+    "approval_gate_record_sha256": "98fc7bf5d9a06859b8036a7421856c996ca8463c99df375bce38ddaef6666f96",
+    "approval_scope": "Governance approval for DEC-003 / AP-P0-001 v1.0.0 and the manifest-ledger governance policy; authorizes progression to G3 under the recorded scope and constraints.",
+    "approval_constraints": [
+      "No deployment bypassing required gates",
+      "No changes to the core scoring algorithm without a new decision cycle",
+      "No decisions affecting other production systems without separate approval",
+      "No schedule or resource commitments beyond the defined scope",
+      "G3 staging execution prerequisites remain separate and must still pass"
+    ],
+    "supersedes_records": []
+  },
+  "residual_risk": {
+    "residual_risk_disposition": "accepted_with_monitoring",
+    "accepted_risks": [
+      {
+        "risk": "unknown_unknowns",
+        "severity": "Low",
+        "disposition": "accepted; monitored through incident response and periodic review"
+      },
+      {
+        "risk": "test_environment_gaps",
+        "severity": "Medium",
+        "disposition": "accepted; mitigated through staged deployment, telemetry, and rollback preparedness"
+      },
+      {
+        "risk": "human_review_error",
+        "severity": "Medium",
+        "disposition": "accepted; mitigated through documented review and approvals"
+      },
+      {
+        "risk": "operational_drift",
+        "severity": "Medium",
+        "disposition": "accepted; controlled through audits and change control"
+      },
+      {
+        "risk": "third_party_dependency_changes",
+        "severity": "Medium",
+        "disposition": "accepted; managed through dependency monitoring"
+      },
+      {
+        "risk": "forecasting_error",
+        "severity": "Low",
+        "disposition": "accepted; monitored post-deployment"
+      },
+      {
+        "risk": "emerging_security_threats",
+        "severity": "Medium",
+        "disposition": "accepted; managed through vulnerability management"
+      },
+      {
+        "risk": "governance_process_limitations",
+        "severity": "Low",
+        "disposition": "accepted; governance reduces rather than eliminates risk"
+      }
+    ],
+    "compensating_controls": [
+      "Fail-closed gate chain and explicit scope boundaries",
+      "Exact migration and rollback hash verification",
+      "Staging-only execution boundary with rollback readiness",
+      "Manifest-ledger evidence and append-only controls",
+      "Recorded non-promotion and non-AC-closure constraints"
+    ],
+    "open_blockers": []
+  },
+  "validation": {
+    "required_for_sufficiency": [
+      "policy_file_path exists and sha256 matches approved file",
+      "policy_status_observed is approved",
+      "require_approved_check_exit_code is 0 with recorded output artifact",
+      "approving_authority_name, role, and approval_date_utc are populated",
+      "signed_approval_record_path exists and sha256 recorded",
+      "approval_scope and residual_risk_disposition are populated",
+      "status changed from draft_not_approved only with real evidence"
+    ],
+    "prohibited_claims": [
+      "Do not mark APPROVED without signed owner/external evidence",
+      "Do not treat documentation-only waiver as approval",
+      "Do not claim execution authorization, promotion readiness, or AC closure"
+    ],
+    "validation_results": {
+      "policy_file_exists": true,
+      "policy_file_sha256_recorded": true,
+      "policy_status_approved": true,
+      "require_approved_check_exit_code_zero": true,
+      "approving_authority_populated": true,
+      "signed_approval_record_exists": true,
+      "signed_approval_record_sha256_recorded": true,
+      "approval_scope_populated": true,
+      "residual_risk_disposition_populated": true,
+      "status_changed_with_recorded_evidence": true
+    }
+  },
+  "notes": [
+    "Completed from the existing signed G2 approval record, the approved governance policy, and a successful --require-approved policy check.",
+    "G2 completion does not resolve G3 staging prerequisites, holdout freeze, evaluation/cost scripts, or promotion/AC closure."
+  ],
+  "completed_at_utc": "2026-12-03T23:38:00Z"
+}

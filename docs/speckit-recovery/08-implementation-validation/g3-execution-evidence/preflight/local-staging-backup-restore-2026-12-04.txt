@@ -1,0 +1,37 @@
+Local staging-substitute backup/restore verification — 2026-12-04
+
+Target: Docker container `stage_postgres`, database `equity_screener_staging`,
+published on 127.0.0.1:55432 only. This is NOT the authorized original G3
+target (`staging-postgres-db.internal`) and NOT the project warehouse. No
+production/shared database was touched.
+
+Commands and observed output:
+
+$ docker exec stage_postgres pg_dump -U postgres -Fc equity_screener_staging -f /tmp/g3_backup_20261204.dump
+(exit 0, no output)
+
+$ docker exec stage_postgres sha256sum /tmp/g3_backup_20261204.dump
+c8de18d96ea1f9d165db27733623c2ee23dd2cc5422811b4dae6db5e9914b2f7  /tmp/g3_backup_20261204.dump
+
+$ docker exec stage_postgres psql -U postgres -c 'DROP DATABASE IF EXISTS g3_restore_check;' -c 'CREATE DATABASE g3_restore_check;'
+DROP DATABASE
+NOTICE:  database "g3_restore_check" does not exist, skipping
+CREATE DATABASE
+
+$ docker exec stage_postgres pg_restore -U postgres -d g3_restore_check /tmp/g3_backup_20261204.dump
+exit 0 (no output)
+
+$ docker exec stage_postgres psql -U postgres -d g3_restore_check -Atc "select count(*) from information_schema.tables where table_schema='audit'; select count(*) from audit.run_manifests;"
+2
+1
+
+$ docker exec stage_postgres psql -U postgres -c 'DROP DATABASE g3_restore_check;'
+DROP DATABASE
+
+$ docker exec stage_postgres rm -f /tmp/g3_backup_20261204.dump
+(exit 0, no output)
+
+Result: backup and restore test PASS for the local staging substitute only.
+The dump was removed from the container after verification. This does not
+satisfy the staging backup/restore preflight for `staging-postgres-db.internal`.
+promotion_claim=false; no G3 apply, promotion, or production write performed.

@@ -27,7 +27,7 @@
 |---|---|---|---|---|---|
 | M1-D1 | `DEC-002` frozen holdout ownership/storage/protocol | Named owner, storage location, access policy, freeze/eval protocol draft | Quant Research Lead | Pending | Proposed; pending approval |
 | M1-D2 | `DEC-003` acceptance-policy versioning/change control | Policy ID/version scheme, change authority, manifest field spec | Quant Research + Governance | Pending | Proposed; pending approval |
-| M1-D3 | `DEC-004` cost model & exposure-matched benchmark | Spec-level assumptions and required evidence fields (even if values provisional) | Quant Research Lead | Pending | Proposed; pending approval |
+| M1-D3 | `DEC-004` cost model & exposure-matched benchmark | Spec-level assumptions and required evidence fields (even if values provisional) | Quant Research Lead; approved by `drelope` | Pending | Outcome approved as proposed on 2026-11-29T09:10:20Z; closure evidence pending |
 | M1-D4 | `DEC-008` dependency/lock strategy | Chosen tooling/lock format and enforcement points (local/CI/Docker) | Platform/DevOps Lead | Pending | Proposed; pending approval |
 | M1-D5 | `DEC-001` provider terms/licensing | Inventory started with ToS/redistribution/cache posture per provider; unknowns recorded | Data Governance + Legal | Pending | Proposed deferral; pending approval |
 | M1-D6 | `DEC-005` ML promotion gate | Written confirmation: rule score remains production default; promotion evidence owner | Model Owner/Quant Lead | Pending | Proposed; pending approval |

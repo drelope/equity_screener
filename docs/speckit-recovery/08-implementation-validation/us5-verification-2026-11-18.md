@@ -4,7 +4,7 @@
 
 **Scope**: T036–T040 (P3)
 
-**Status**: Static/code verification complete; interactive UI confirmation pending
+**Status**: Static/code and automated browser runtime verification complete; named human sign-off and fail-closed historical decision recorded by `drelope / project owner` on 2026-11-29; full AC-P0-08 closure pending
 
 ## T036 — Provenance labels
 
@@ -24,8 +24,8 @@ Download filenames include report type, resolved as-of, and generated timestamp;
 
 ## T040 — UNK-004 checklist
 
-`docs/speckit-recovery/06-execution-prep/unk004-ui-verification-checklist.md` records static/code PASS for checks 2, 3, 5, 8, and 9. Interactive browser confirmation remains pending; no runtime UI pass is claimed.
+`docs/speckit-recovery/06-execution-prep/unk004-ui-verification-checklist.md` records static/code PASS, automated Chromium/Playwright runtime PASS for checks 1–10, and named human sign-off by `drelope / project owner` on 2026-11-29. Evidence is in `unk004-ui-runtime-verification-2026-11-29.json`, two screenshots, the downloaded report, the raw browser observations, and the headless AppTest log. The historical-report decision is recorded as fail-closed in `reports-center-asof-contract-draft.md`.
 
 ## US5 checkpoint
 
-Report provenance and fail-closed as-of labeling are reviewable. Historical report generation and interactive UI confirmation remain pending; AC-P0-08 is not fully verified.
+Report provenance and fail-closed as-of labeling are reviewable and were confirmed in a running non-production browser session against an isolated database. Isolated V0110/V0111 candidate DB/CLI run-keyed persistence, read-back, integrity, idempotency, and append-only evidence is recorded in `p0-run-keyed-ledger-evidence-2026-11-29.json`. Named human sign-off and the fail-closed historical decision are recorded; production API/pipeline integration tests and V0110/V0111 promotion gates remain pending; AC-P0-08 is not fully verified.

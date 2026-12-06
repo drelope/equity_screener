@@ -1,0 +1,19 @@
+{
+  "issues": [],
+  "output_count": 1,
+  "passed": true,
+  "read_only": true,
+  "run_count": 1,
+  "runs": [
+    {
+      "hash_ok": true,
+      "manifest_hash": "0df8e344e4c814f78df74d88d2e7cddc2172a55da64d2d513f253770ba689e22",
+      "run_id": "g3-local-staging-substitute-20261203"
+    }
+  ],
+  "target": {
+    "database": "equity_screener_staging",
+    "driver": "postgresql+psycopg",
+    "host": "127.0.0.1"
+  }
+}

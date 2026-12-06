@@ -1,0 +1,26 @@
+{
+  "schema": "p0_container_build_rehearsal/v1",
+  "generated_at_utc": "2026-11-29T00:12:18Z",
+  "subject_commit": "f83a8d1",
+  "approved_lock_sha256": "1cd66f9cfa28490407821bf4948c5e366e7fd9a64ab897502c92fd4315c6cfcd",
+  "host_platform": "linux/x86_64",
+  "docker_client_version": "29.1.3",
+  "docker_server_version": "29.1.3",
+  "build_command": "docker build -t equity-crispdm-lock-proof:f83a8d1 .",
+  "build_result": "fail",
+  "failed_step": "RUN RUFF_CACHE_DIR=/tmp/ruff-cache python -c \"import openbb\" && test -f \"$(python -c 'import openbb, pathlib; print(pathlib.Path(openbb.__file__).parent)\')/assets/reference.json\"",
+  "observed": [
+    "pip install --no-cache-dir -r requirements.lock.txt completed successfully with 220 pinned entries",
+    "openbb-core==1.6.13 and openbb-tiingo==1.6.1 installed; tiingo entry point loaded",
+    "openbb auto-build reported 'Extensions to add: tiingo@1.6.1' and 'Failed to import extensions. Are any installed?'",
+    "verbose reproduction wrote assets/reference.json with an empty routemap and only package/__init__.py; no package/__extensions__.py was generated",
+    "OPENBB_AUTO_BUILD=false allowed import, but that skips extension generation and is not treated as a passing build proof"
+  ],
+  "second_platform": {
+    "status": "blocked",
+    "observed": "docker buildx is unavailable (docker: unknown command: docker buildx); native Docker platform is linux/x86_64 only"
+  },
+  "claim": "Container build/install proof failed; cross-platform clean-build parity was not exercised",
+  "promotion_claim": false,
+  "disposition": "AC-P0-09 remains blocked. Do not change approved lock pins or weaken the Dockerfile gate without explicit owner approval."
+}

@@ -8,6 +8,18 @@
     "DEC-004",
     "DEC-005"
   ],
+  "decision_approvals": {
+    "DEC-002": "approved_as_proposed; closure evidence pending",
+    "DEC-003": "approved_as_proposed; closure evidence pending",
+    "DEC-004": {
+      "status": "approved_as_proposed_not_implemented",
+      "approver": "drelope",
+      "approved_at": "2026-11-29T09:10:20Z",
+      "scope": "gross/net, costs, cash treatment, exposure-matched benchmark outcome",
+      "evidence": "06-execution-prep/multi-role-signoff-dec-004-owner-decision-2026-11-29.md"
+    },
+    "DEC-005": "approved_as_proposed; closure evidence pending"
+  },
   "holdout": {
     "id": null,
     "description": null,
