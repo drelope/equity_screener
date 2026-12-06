@@ -1,0 +1,94 @@
+{
+  "manifest": {
+    "code_dirty": true,
+    "code_sha": "working-tree",
+    "created_at_utc": "2026-12-05 13:24:00+00:00",
+    "environment": {
+      "database": "equity_screener_staging",
+      "isolation": "local Docker stage_postgres, loopback only",
+      "python": "3.12.11"
+    },
+    "git_branch": "main",
+    "input_refs": {
+      "candidate_V0110_sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+      "candidate_V0111_sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51"
+    },
+    "manifest_hash": "c6a98d684787967e3c628ac14040eb701c4c06f672a7adeb4835acce78865873",
+    "manifest_json": {
+      "code": {
+        "branch": "main",
+        "dirty": true,
+        "sha": "working-tree"
+      },
+      "created_at_utc": "2026-12-05T13:24:00+00:00",
+      "environment": {
+        "database": "equity_screener_staging",
+        "isolation": "local Docker stage_postgres, loopback only",
+        "python": "3.12.11"
+      },
+      "inputs": {
+        "candidate_V0110_sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+        "candidate_V0111_sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51"
+      },
+      "outputs": {
+        "verification_record": "g3-execution-evidence/verification/g3-apply-verify-record.json"
+      },
+      "parameters": {
+        "authorized_versions": [
+          "V0110",
+          "V0111"
+        ],
+        "gate": "G3",
+        "target": "127.0.0.1:55432/equity_screener_staging"
+      },
+      "promotion_claim": false,
+      "resolved_as_of": null,
+      "run_id": "g3-verify-2026-12-05",
+      "run_type": "g3_verification",
+      "status": "success"
+    },
+    "output_refs": {
+      "verification_record": "g3-execution-evidence/verification/g3-apply-verify-record.json"
+    },
+    "parameters": {
+      "authorized_versions": [
+        "V0110",
+        "V0111"
+      ],
+      "gate": "G3",
+      "target": "127.0.0.1:55432/equity_screener_staging"
+    },
+    "recorded_at": "2026-12-05 19:25:55.215175+00:00",
+    "recorded_by": "g3-verification",
+    "resolved_as_of": null,
+    "run_id": "g3-verify-2026-12-05",
+    "run_type": "g3_verification",
+    "status": "success"
+  },
+  "output_count": 1,
+  "outputs": [
+    {
+      "content_hash": null,
+      "created_at_utc": "2026-12-05 19:26:27+00:00",
+      "entity_id": "g3-verify-2026-12-05",
+      "entity_type": "g3_evidence",
+      "metadata": {
+        "gate": "G3",
+        "promotion_claim": false,
+        "target": "127.0.0.1:55432/equity_screener_staging"
+      },
+      "output_id": 1,
+      "output_kind": "verification_record",
+      "recorded_at": "2026-12-05 19:26:27.136846+00:00",
+      "run_id": "g3-verify-2026-12-05",
+      "storage_ref": "g3-execution-evidence/verification/g3-apply-verify-record.json"
+    }
+  ],
+  "read_only": true,
+  "run_id": "g3-verify-2026-12-05",
+  "target": {
+    "database": "equity_screener_staging",
+    "driver": "postgresql+psycopg",
+    "host": "127.0.0.1"
+  }
+}

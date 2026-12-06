@@ -80,7 +80,7 @@ python3 scripts/evaluate_rule_scoring_v1.py \
 
 # G3 command shape; script currently absent in this repo.
 python3 scripts/generate_cost_benchmark_evidence.py \
-  --run_id <RUN_ID> \
+  --run-id <RUN_ID> \
   --cost_model COST-MODEL-EQUITY-SCREENER-V1 \
   --benchmark BENCHMARK-SPX-MATCHED-V1 \
   --output evidence/returns/
@@ -92,7 +92,7 @@ If either script is absent, or DEC-002 snapshot hash is still pending, stop and 
 
 ```bash
 python3 scripts/show_run_ledger.py \
-  --run_id <RUN_ID> \
+  --run-id <RUN_ID> \
   --dsn "$STAGING_DSN" \
   --json-out evidence/manifest-ledger-readback.json
 ```

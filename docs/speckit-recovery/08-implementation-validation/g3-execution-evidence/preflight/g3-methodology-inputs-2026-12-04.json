@@ -1,0 +1,35 @@
+{
+  "benchmark": {
+    "is_total_return": false,
+    "observation_date": "2026-12-03",
+    "owner_ruling_required": "accept price-index benchmark or supply licensed SPX total-return series",
+    "series": "SP500",
+    "source": "FRED public CSV",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
+    "value_index": 7405.98
+  },
+  "fed_funds": {
+    "fed_funds_rate_decimal": 0.0389,
+    "observation_date": "2026-12-03",
+    "series": "DFF",
+    "source": "FRED public CSV",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF",
+    "value_percent": 3.89
+  },
+  "generated_at_utc": "2026-12-04T23:48:56Z",
+  "leverage": {
+    "observed": null,
+    "owner_ruling_required": true,
+    "proposed_from_gap_register": 0.0,
+    "reason": "leverage is a portfolio policy choice, not market data"
+  },
+  "promotion_claim": false,
+  "schema": "g3_methodology_inputs/v1",
+  "still_owner_gated": [
+    "top_n",
+    "window_days",
+    "fed_funds_rate_adoption",
+    "leverage",
+    "benchmark_total_return"
+  ]
+}

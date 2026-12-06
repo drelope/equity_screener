@@ -1,0 +1,33 @@
+{
+  "acceptance_claimed": false,
+  "checks": [
+    {
+      "metric": "mean_rank_ic",
+      "observed": -0.1279841166,
+      "operator": ">",
+      "required": 0.0,
+      "result": "fail"
+    },
+    {
+      "metric": "net_return_spread",
+      "observed": 0.004994718298335962,
+      "operator": ">",
+      "required": 0.0,
+      "result": "pass"
+    }
+  ],
+  "mean_rank_ic_ci95": {
+    "assumption": "independent cross-sectional rows; ignores serial correlation and multiple testing",
+    "high": -0.0901170565,
+    "low": -0.1654816692,
+    "method": "Fisher z, SE=1/sqrt(n-3)"
+  },
+  "note": "Minimum numeric gate only; one holdout period with no confidence interval.",
+  "owner_selection_label": "IC>0 and spread>0",
+  "policy_id": "AP-P0-001",
+  "policy_version": "1.1.0",
+  "promotion_claim": false,
+  "rule_id": "C1-IC-NET-SPREAD-V1",
+  "schema": "dec003_threshold_result/v1",
+  "verdict": "fail"
+}

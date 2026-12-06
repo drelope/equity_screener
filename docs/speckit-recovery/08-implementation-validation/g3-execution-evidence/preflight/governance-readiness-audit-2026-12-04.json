@@ -1,0 +1,131 @@
+{
+  "approval_actions": [],
+  "audit_status": "completed",
+  "automated_failures": [],
+  "automated_gates": {
+    "evidence_closeout": {
+      "exit_code": 0,
+      "issues": [],
+      "passed": true,
+      "status": "pass_draft_not_promotion_grade"
+    },
+    "manifest_ledger_policy": {
+      "exit_code": 0,
+      "issues": [],
+      "passed": true,
+      "status": "pass"
+    },
+    "migration_candidates": {
+      "exit_code": 0,
+      "issues": [],
+      "passed": true,
+      "status": "pass"
+    }
+  },
+  "blockers": [],
+  "g3_candidate_hashes": {
+    "V0110": {
+      "actual": "89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935",
+      "authorized": "89901ceb3f6405ba1686a5edf47b0c529b61a3d4ad551aecb39074f4514e2935",
+      "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0110_rollback.sql",
+      "match": true
+    },
+    "V0111": {
+      "actual": "c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d",
+      "authorized": "c7ee03186a4d306ee2b330600ed747d38789d209e9f82a768225d089d889ff1d",
+      "file": "docs/speckit-recovery/08-implementation-validation/sql-candidates/rollback/V0111_rollback.sql",
+      "match": true
+    }
+  },
+  "g3_execution_record": {
+    "apply": "pass",
+    "cost_benchmark_evidence": "complete",
+    "holdout_evaluation": "recorded_descriptive",
+    "outcome": "pass",
+    "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/g3-execution-evidence-record.json",
+    "preflight": "pass",
+    "promotion_claim": false,
+    "verification": "pass"
+  },
+  "gap_artifacts": {
+    "A1_access_policy_approved": true,
+    "A1_access_policy_exists": true,
+    "A2_cost_package_complete": true,
+    "A2_cost_package_exists": true,
+    "A3_clarification_available": true,
+    "A3_self_hash_mismatches": [],
+    "A4_snapshot_hash_pending": false,
+    "A5_holdout_candidate": {
+      "as_of": "2025-10-31",
+      "available": true,
+      "projected_snapshot_hash": "sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d",
+      "record_count": 2618
+    },
+    "A5_holdout_dir_exists": true,
+    "A6_stale_record_templates": [],
+    "evaluation_scripts_exist": true,
+    "local_substitute_backup_restore_proof": true,
+    "methodology_inputs": {
+      "available": true,
+      "benchmark_is_total_return": false,
+      "benchmark_price_index_observed": true,
+      "fed_funds_observed": true,
+      "leverage_owner_gated": true
+    },
+    "staging_amendment_available": true
+  },
+  "gate_status": "ready_for_owner_execution",
+  "generated_at_utc": "2026-12-05T23:52:06Z",
+  "promotion_claim": false,
+  "records": {
+    "DEC-002": {
+      "decision_date_utc": "2026-12-02T00:34:47Z",
+      "path": "docs/speckit-recovery/08-implementation-validation/dec-002-holdout-freeze-record-v1.0.0.json",
+      "status": "approved"
+    },
+    "DEC-003": {
+      "decision_date_utc": "2026-12-01T00:00:00Z",
+      "path": "docs/speckit-recovery/08-implementation-validation/dec-003-acceptance-policy-ap-p0-001-v1.0.0.json",
+      "status": "approved"
+    },
+    "DEC-004": {
+      "decision_date_utc": "2026-12-02T00:34:47Z",
+      "path": "docs/speckit-recovery/08-implementation-validation/dec-004-cost-benchmark-methodology-v1.0.0.json",
+      "status": "approved"
+    },
+    "DEC-005": {
+      "decision_date_utc": "2026-12-01T00:00:00Z",
+      "path": "docs/speckit-recovery/08-implementation-validation/dec-005-promotion-decision.json",
+      "status": "approved"
+    },
+    "G1": {
+      "decision_date_utc": "2026-12-02T00:34:47Z",
+      "path": "docs/speckit-recovery/08-implementation-validation/g1-implementation-readiness-approval-v1.0.0.json",
+      "status": "approved"
+    },
+    "G2": {
+      "decision_date_utc": null,
+      "path": "docs/speckit-recovery/08-implementation-validation/g2-approved-policy-authorization.json",
+      "status": "approved"
+    },
+    "G3": {
+      "decision_date_utc": "2026-12-02T00:54:09Z",
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json",
+      "status": "approved"
+    }
+  },
+  "root": "/mnt/d/dividend_equity_crispdm_implementation/dividend_equity_crispdm",
+  "schema": "governance_readiness_audit/v1",
+  "staging_target": {
+    "backup_restore_evidence_found": true,
+    "database": "equity_screener_staging",
+    "environment_class": "staging",
+    "host": "127.0.0.1",
+    "host_resolved": true,
+    "tools": {
+      "pg_dump": true,
+      "pg_restore": true,
+      "psql": true
+    }
+  }
+}

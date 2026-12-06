@@ -17,10 +17,13 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.crispdm import g3_holdout as g3  # noqa: E402
+from src.crispdm.portfolio import LONG_COUNT  # noqa: E402
 from src.crispdm.run_manifest import get_git_state  # noqa: E402
 
 VAL = ROOT / "docs/speckit-recovery/08-implementation-validation"
@@ -32,6 +35,11 @@ def run(a) -> dict:
     dec002 = json.loads(a.dec002.read_text())
     dec004 = json.loads(a.dec004.read_text())
     blockers: list[str] = []
+    top_n_rule = None
+    top_n = a.top_n
+    if getattr(a, "top_n_rule", None):
+        top_n_rule = g3.derive_top_n(LONG_COUNT)
+        top_n = top_n_rule["top_n"]
     if dec004.get("status") != "approved":
         blockers.append("dec004_not_approved")
     directory = a.holdout_dir or (ROOT / dec002["holdout_dataset"]["storage_location"])
@@ -42,7 +50,8 @@ def run(a) -> dict:
         "cost_model": {k: dec004["cost_model"][k] for k in ("id", "version")},
         "benchmark": {k: dec004["benchmark"][k] for k in ("id", "version")},
         "parameters": {
-            "top_n": a.top_n,
+            "top_n": top_n,
+            "top_n_rule": top_n_rule,
             "window_days": a.window_days,
             "fed_funds_rate": a.fed_funds_rate,
             "leverage": a.leverage,
@@ -57,8 +66,25 @@ def run(a) -> dict:
     a.out.mkdir(parents=True, exist_ok=True)
     if not blockers:
         df = g3.load_holdout(directory)
+        benchmark_csv = getattr(a, "benchmark_csv", None)
+        if benchmark_csv:
+            bench = pd.read_csv(benchmark_csv)
+            missing = [c for c in ("as_of_date", "benchmark_return") if c not in bench.columns]
+            if missing:
+                blockers.append(f"benchmark_csv_missing_columns:{','.join(missing)}")
+            else:
+                df = df.drop(columns=["benchmark_return"], errors="ignore").merge(
+                    bench[["as_of_date", "benchmark_return"]],
+                    on="as_of_date",
+                    how="left",
+                    validate="many_to_one",
+                )
+                record["benchmark_input"] = {
+                    "path": str(benchmark_csv),
+                    "sha256": g3.sha256_file(benchmark_csv),
+                }
         kw = dict(
-            top_n=a.top_n,
+            top_n=top_n,
             window_days=a.window_days,
             fed_funds_rate=a.fed_funds_rate,
             leverage=a.leverage,
@@ -75,6 +101,12 @@ def run(a) -> dict:
         tbl[gross_cols].to_csv(a.out / "gross-return-analysis-v1.csv", index=False)
         tbl.to_csv(a.out / "net-return-analysis-v1.csv", index=False)
         exposure = g3.exposure_match_report(df)
+        exposure_policy = dec004.get("benchmark", {}).get("exposure_match", {})
+        automated = exposure_policy.get("exposure_match_requirement", True) is True
+        exposure["automated_matching"] = automated
+        if not automated:
+            exposure["status"] = "manual_monthly_report_required"
+            exposure["manual_report_policy"] = exposure_policy.get("validation_method")
         (a.out / "exposure-match-report.json").write_text(json.dumps(exposure, indent=2) + "\n")
         record["summary"] = econ["summary"]
         record["exposure_match"] = exposure
@@ -83,8 +115,8 @@ def run(a) -> dict:
             blockers.append("reproducibility_mismatch")
         if econ["summary"]["benchmark_status"] != "computed":
             blockers.append("benchmark_not_computed")
-        # Fail closed: exposure matching is never computed here, so it always blocks.
-        blockers.append("exposure_match_blocked")
+        if automated:
+            blockers.append("exposure_match_blocked")
     record["blockers"] = blockers
     record["status"] = "blocked" if blockers else "complete"
     (a.out / "cost-benchmark-evidence-record.json").write_text(
@@ -99,7 +131,10 @@ def main() -> int:
     ap.add_argument("--dec004", type=Path, default=DEC004)
     ap.add_argument("--holdout-dir", type=Path)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--top-n", type=int, required=True)
+    top = ap.add_mutually_exclusive_group(required=True)
+    top.add_argument("--top-n", type=int)
+    top.add_argument("--top-n-rule", choices=[g3.TOP_N_RULE_ID])
+    ap.add_argument("--benchmark-csv", type=Path)
     ap.add_argument("--window-days", type=int, required=True)
     ap.add_argument("--fed-funds-rate", type=float, required=True, help="decimal, e.g. 0.0533")
     ap.add_argument("--leverage", type=float, required=True, help="0.0 = unlevered long-only")

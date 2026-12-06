@@ -1,0 +1,22 @@
+{
+  "benchmark_csv": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/benchmark-return-holdout-window.csv",
+  "database_written": false,
+  "holdout_modified": false,
+  "owner_rulings_pending": [
+    "accept the benchmark source as licensed/usable",
+    "exposure-match disposition (inputs or amend DEC-004)"
+  ],
+  "promotion_claim": false,
+  "row": {
+    "as_of_date": "2025-10-31",
+    "benchmark_end_date": "2026-11-03",
+    "benchmark_end_level": 16987.150390625,
+    "benchmark_return": 0.1194942762,
+    "benchmark_start_date": "2025-10-31",
+    "benchmark_start_level": 15173.9501953125,
+    "fetched_at_utc": "2026-12-05T06:16:31Z",
+    "source": "yfinance provider adapter (Yahoo Finance)",
+    "symbol": "^SP500TR"
+  },
+  "schema": "g3_benchmark_series_report/v1"
+}

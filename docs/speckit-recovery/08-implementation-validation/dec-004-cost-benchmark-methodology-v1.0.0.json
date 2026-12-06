@@ -22,7 +22,7 @@
       "market_impact": {
         "value": 1.5,
         "unit": "bps",
-        "range": "1–2 bps per round-turn trade"
+        "range": "1\u20132 bps per round-turn trade"
       },
       "commissions": {
         "value": 0.0,
@@ -34,7 +34,7 @@
         "unit": "bps",
         "note": "Negligible; < 1 bps"
       },
-      "market_hours": "US equities 09:30–16:00 ET (252 trading days/year)",
+      "market_hours": "US equities 09:30\u201316:00 ET (252 trading days/year)",
       "intraday_holding": true
     },
     "financing_assumptions": {
@@ -63,17 +63,17 @@
       "bid_ask_spread": {
         "value": 1.5,
         "unit": "cents",
-        "range": "1–2 cents (liquid large-cap equity average)"
+        "range": "1\u20132 cents (liquid large-cap equity average)"
       },
       "temporary_impact": {
         "value": 0.75,
         "unit": "bps",
-        "range": "0.5–1 bps (order-dependent)"
+        "range": "0.5\u20131 bps (order-dependent)"
       },
       "permanent_impact": {
         "value": 0.375,
         "unit": "bps",
-        "range": "0.25–0.5 bps"
+        "range": "0.25\u20130.5 bps"
       },
       "slippage_varies_by": "Average daily volume (ADV) quartile"
     },
@@ -81,12 +81,12 @@
       "quoted_spreads_sp500": {
         "value": 1.5,
         "unit": "cents",
-        "range": "1–2 cents (S&P 500 average)"
+        "range": "1\u20132 cents (S&P 500 average)"
       },
       "effective_spreads_realized": {
         "value": 1.0,
         "unit": "cents",
-        "range": "0.5–1.5 cents (market-dependent)"
+        "range": "0.5\u20131.5 cents (market-dependent)"
       },
       "half_spread_cost_per_round_turn": {
         "value": 0.75,
@@ -136,7 +136,11 @@
       },
       "validation_frequency": "Monthly (at portfolio rebalance)",
       "validation_method": "Monthly exposure report comparing screener portfolio vs. SPX benchmark",
-      "exposure_match_requirement": true
+      "exposure_match_requirement": false,
+      "automated_matching": false,
+      "manual_monthly_report": true,
+      "amendment_ref": "docs/speckit-recovery/08-implementation-validation/g3-methodology-decision-2026-12-04.md",
+      "amendment_sentence": "I, drelope, project owner, amend DEC-004 to drop automated exposure matching and rely on a manual monthly exposure report on 2026-12-04."
     },
     "comparison_metrics": [
       {
@@ -153,7 +157,7 @@
         "calculation": "(Ending Value - Trading Costs - Financing Costs - Spreads - Market Impact - Dividends Paid Out) / Beginning Value - 1",
         "includes": "All transaction costs",
         "reflects": "Realized portfolio performance to investor",
-        "cost_model_applied": "VWAP execution, 1–2 bps trading, 50 bps financing"
+        "cost_model_applied": "VWAP execution, 1\u20132 bps trading, 50 bps financing"
       },
       {
         "metric_id": "RETURN_SPREAD",
@@ -186,7 +190,15 @@
         "calculation": "% of months outperforming benchmark",
         "unit": "percentage"
       }
-    ]
+    ],
+    "accepted_source": {
+      "symbol": "^SP500TR",
+      "description": "S&P 500 Total Return index via Yahoo Finance (yfinance provider adapter)",
+      "provenance": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/benchmark-return-holdout-window.json",
+      "benchmark_return_2025_10_31_to_2026_11_03": 0.1194942762,
+      "approval_sentence": "I, drelope, project owner, accept the Yahoo Finance ^SP500TR total-return series as the DEC-004 benchmark source with the recorded provenance.",
+      "approval_date": "2026-12-04"
+    }
   },
   "metrics_definitions": {
     "gross_metrics": {
@@ -211,7 +223,7 @@
       "notes": [
         "Includes all transaction costs",
         "Reflects realized portfolio performance to investor",
-        "Cost model applied: VWAP execution, 1–2 bps trading, 50 bps financing",
+        "Cost model applied: VWAP execution, 1\u20132 bps trading, 50 bps financing",
         "Baseline: S&P 500 net return (with equivalent costs applied)"
       ],
       "cost_breakdown_included": true,
@@ -226,15 +238,17 @@
   "artifact_tracking": {
     "evidence_path": "docs/speckit-recovery/08-implementation-validation/cost-benchmark-evidence-package-v1.0.0.md",
     "evidence_description": "Approval artifact with cost/benchmark evidence summary",
-    "artifact_sha256": "41d30253c5d02fdf80e478b1f3e0912e86643cd1d46e5a4f406e38b866814949",
+    "artifact_sha256": "6c02446f59785d57b527e8a2a92e76aff3974296f88d0e51f4c42aa84376ba0b",
     "artifact_version": "1.0.0",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "amendment_ref": "docs/speckit-recovery/08-implementation-validation/dec-artifact-hash-amendment-2026-12-04.md",
+    "amendment_date": "2026-12-04"
   },
   "residual_risk_disposition": {
     "critical_risks": 0,
     "high_risks": 0,
     "medium_risks": 3,
-    "risk_tolerance": "Critical=0, High=0, Medium≤3",
+    "risk_tolerance": "Critical=0, High=0, Medium\u22643",
     "identified_risks": [
       {
         "risk_id": "MR-COST-ASSUMPTIONS-STALENESS",
@@ -248,7 +262,7 @@
         "risk_id": "MR-BENCHMARK-INACCURACY",
         "severity": "Medium",
         "description": "Benchmark may not accurately reflect portfolio exposures or market conditions",
-        "mitigation": "Monthly exposure-match validation (sector ±5%, market-cap ±2%, factors ±3%)",
+        "mitigation": "Monthly exposure-match validation (sector \u00b15%, market-cap \u00b12%, factors \u00b13%)",
         "monitoring": "Monthly exposure report; alert if tolerance breached",
         "review_point": "G3, G6, quarterly compliance audit"
       },
@@ -290,7 +304,9 @@
     "status_changed_to_approved_at": "2026-12-02T00:34:47Z",
     "status_changed_by": "drelope",
     "approval_method": "explicit_owner_confirmation",
-    "approval_session": "governance_decision_recording_v1"
+    "approval_session": "governance_decision_recording_v1",
+    "exposure_and_benchmark_amended_at": "2026-12-04",
+    "exposure_and_benchmark_amended_by": "drelope"
   },
   "change_control_reference": "docs/speckit-recovery/change-log.md; GitHub Issue #118; Implementation Packet V0110-V0111",
   "next_review_date": "2026-12-16",

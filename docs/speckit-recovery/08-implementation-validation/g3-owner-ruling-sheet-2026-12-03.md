@@ -53,6 +53,36 @@ Rulings marked **Blocking** must be settled before the holdout is frozen, becaus
 | E | Staging backup and restore proof | `pg_dump -Fc` plus a restore test into a scratch DB; save outputs under `preflight/` | |
 | - | Contract typo `--run_id` | Change to `--run-id` in the G3 contract and tasks | |
 
-## 4. Non-claims
+## 4. Programmatic status (2026-12-04, not a ruling)
+
+**Resolved**
+- A1: access policy approved 2026-12-04; sign-off hash `08fd3d6e…`.
+- A3: owner-directed re-point; DEC-002/DEC-004 hashes now verify against their referenced artifacts.
+- A6: markdown templates marked superseded by the approved JSON records.
+- E (target only): owner ratified local `stage_postgres`; preflight PASS and backup/restore proof recorded.
+- Contract typo: `--run_id` corrected to `--run-id` in the contract, plan, quickstart, and tasks.
+
+**Owner decisions recorded 2026-12-04** (`g3-methodology-decision-2026-12-04.md`)
+- B2: adopt `g3_holdout.compute_directory_hash`; C2: uptime/latency/alert checks not applicable to the one-shot G3 evaluation.
+- D2: `window_days = 1` (daily); D3: keep impact components summed; D6: `leverage = 0.0` (unlevered).
+- D5: `fed_funds_rate = 0.0389` (DFF 3.89%, 2026-12-03).
+- D7: gross measure is total return including dividends; D9: report per period and annualised with `sqrt(periods per year)`.
+- D8: FRED `SP500` price index NOT accepted; a licensed SPX total-return series is required.
+
+**Holdout freeze (B1/B3)** recorded 2026-12-05T06:04:09Z: 2025-10-31, 2,618 rows,
+snapshot hash `sha256:61d368bc…`, in `dec-002-holdout-freeze-amendment-2026-12-04.md`.
+
+**Rulings recorded 2026-12-05**
+- D1: adopt `top-n-derivation-v1` (`top_n = portfolio.LONG_COUNT` = 15).
+- D8: accept Yahoo `^SP500TR` as the total-return benchmark source; automated exposure matching dropped in favour of the manual monthly report.
+
+**Still pending**
+- C1 numeric model threshold; C3 definition of two independent clean executions.
+- The manual monthly exposure report itself.
+- G3 apply/verification and manifest-ledger correlation on the ratified staging target.
+
+**Current readiness**: cost/benchmark evidence generated (`status=complete`, `blockers=[]`); governance readiness auditor reports 0 blockers. `promotion_claim=false`; no G3 apply yet.
+
+## 5. Non-claims
 
 Recommendations only. No approval, DEC closure, G3 execution, promotion, or AC closure is created by this sheet.

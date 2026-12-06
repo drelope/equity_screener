@@ -1,0 +1,19 @@
+{
+  "status": "manual_monthly_report_required",
+  "missing_inputs": [
+    "sector",
+    "benchmark_sector_weight",
+    "market_cap",
+    "factor_value",
+    "factor_growth",
+    "factor_momentum",
+    "factor_quality"
+  ],
+  "tolerances": {
+    "sector_pct_rel": 5,
+    "market_cap_pct_rel": 2,
+    "factor_pct_rel": 3
+  },
+  "automated_matching": false,
+  "manual_report_policy": "Monthly exposure report comparing screener portfolio vs. SPX benchmark"
+}

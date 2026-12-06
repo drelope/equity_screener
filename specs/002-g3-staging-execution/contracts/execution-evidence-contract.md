@@ -57,7 +57,7 @@ Required evidence:
 - `information_schema.triggers` results confirming V0111 triggers.
 - UPDATE probe and DELETE probe outputs on protected tables, each expected to fail with `SQLSTATE 23000`.
 - `python3 scripts/check_manifest_ledger_integrity.py --dsn <STAGING_DSN>` output.
-- `python3 scripts/show_run_ledger.py --run_id <RUN_ID> --dsn <STAGING_DSN> --json-out evidence/manifest-ledger-readback.json`.
+- `python3 scripts/show_run_ledger.py --run-id <RUN_ID> --dsn <STAGING_DSN> --json-out evidence/manifest-ledger-readback.json`.
 - Manifest read-back hash equals stored manifest hash.
 
 Any failed verification stops execution and invokes rollback review.

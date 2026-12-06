@@ -1,0 +1,24 @@
+[
+  {
+    "output_kind": "holdout_evaluation_record",
+    "entity_type": "g3_evidence",
+    "entity_id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
+    "storage_ref": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/holdout-evaluation-record.json",
+    "content_hash": null,
+    "metadata": {
+      "holdout_id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
+      "promotion_claim": false
+    }
+  },
+  {
+    "output_kind": "cost_benchmark_record",
+    "entity_type": "g3_evidence",
+    "entity_id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
+    "storage_ref": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/cost-benchmark-evidence-record.json",
+    "content_hash": null,
+    "metadata": {
+      "holdout_id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
+      "promotion_claim": false
+    }
+  }
+]

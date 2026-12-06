@@ -1,0 +1,83 @@
+{
+  "schema": "g3_cost_benchmark_evidence/v1",
+  "cost_model": {
+    "id": "COST-MODEL-EQUITY-SCREENER-V1",
+    "version": "1.0.0"
+  },
+  "benchmark": {
+    "id": "BENCHMARK-SPX-MATCHED-V1",
+    "version": "1.0.0"
+  },
+  "parameters": {
+    "top_n": 15,
+    "top_n_rule": {
+      "rule_id": "top-n-derivation-v1",
+      "top_n": 15,
+      "inputs": {
+        "long_count": 15
+      }
+    },
+    "window_days": 1,
+    "fed_funds_rate": 0.0389,
+    "leverage": 0.0,
+    "turnover_assumption": "full_rebalance_each_period"
+  },
+  "dec004_file_sha256": "8e75f80980e144758dc36b0176227e32274a11a848739297525fdcf2f3fe4c9f",
+  "integrity": {
+    "holdout_id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
+    "directory": "/mnt/d/dividend_equity_crispdm_implementation/dividend_equity_crispdm/data/holdouts/frozen/holdout-eval-v1-final-2026-12-02",
+    "expected_snapshot_hash": "sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d",
+    "computed_snapshot_hash": "sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d",
+    "read_only_enforced": true,
+    "blockers": []
+  },
+  "git": {
+    "sha": "b67e1a561d7c9ade5745cfc3ca96f83c20b8b621",
+    "dirty": true
+  },
+  "created_at_utc": "2026-12-05T19:16:21Z",
+  "promotion_claim": false,
+  "benchmark_input": {
+    "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/benchmark-return-holdout-window.csv",
+    "sha256": "1c0153ca00ce2d68e6008da32b867685ffb88b971ffccbd5f7b37a1f2aa8cb4f"
+  },
+  "summary": {
+    "periods": 1,
+    "mean_gross": 0.12448899449833596,
+    "mean_net": 0.12386199523474534,
+    "max_drawdown_net": 0.0,
+    "sharpe_net_per_period": null,
+    "benchmark_status": "computed",
+    "return_spread_net_mean": 0.004994718298335962,
+    "information_ratio_per_period": null,
+    "consistency_pct_outperforming": 100.0,
+    "annualisation": {
+      "periods_per_year": 252.0,
+      "method": "sqrt(periods_per_year)"
+    }
+  },
+  "exposure_match": {
+    "status": "manual_monthly_report_required",
+    "missing_inputs": [
+      "sector",
+      "benchmark_sector_weight",
+      "market_cap",
+      "factor_value",
+      "factor_growth",
+      "factor_momentum",
+      "factor_quality"
+    ],
+    "tolerances": {
+      "sector_pct_rel": 5,
+      "market_cap_pct_rel": 2,
+      "factor_pct_rel": 3
+    },
+    "automated_matching": false,
+    "manual_report_policy": "Monthly exposure report comparing screener portfolio vs. SPX benchmark"
+  },
+  "reproducibility": {
+    "equivalent": true
+  },
+  "blockers": [],
+  "status": "complete"
+}

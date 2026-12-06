@@ -55,3 +55,16 @@ Staging DNS/DSN for `staging-postgres-db.internal`; staging backup and restore p
 ## F. Behaviour against the real repository (2026-12-03)
 
 Both scripts exit 2 with `dec002_snapshot_hash_pending` and `holdout_directory_missing`: the same blockers the G3 preflight recorded.
+
+## G. Programmatic preparation (2026-12-04, non-normative)
+
+| Gap | Prepared artifact | Still required from owner |
+|---|---|---|
+| A1 | RESOLVED: `holdout-access-policy-v1.0.0.md` approved 2026-12-04; sign-off `holdout-access-policy-signoff-2026-12-04.md` (sha256 `08fd3d6e…`) | A3: record signed path/hash in DEC-002 by owner amendment |
+| A2 | RESOLVED: cost/benchmark evidence run complete (`status=complete`, `blockers=[]`) with `top-n-derivation-v1`, `^SP500TR` benchmark, daily window, 0.0 leverage; package updated | C1 threshold and C3 two-clean-execution definitions remain later rulings |
+| A3 | RESOLVED: owner directed re-point; `dec-artifact-hash-amendment-2026-12-04.md`, corrected DEC-002/DEC-004 `artifact_tracking` | DEC-004 hash refresh after A2 evidence generation remains an owner action |
+| A4/A5 | RESOLVED: holdout frozen 2026-12-05T06:04:09Z, 2,618 rows, `sha256:61d368bc…`, recorded in DEC-002 by owner direction | None; data/holdouts remains git-ignored |
+| D8 | FRED `SP500` price index observed but rejected by owner; exposure inputs remain absent | Licensed SPX total-return series and exposure inputs (or amended DEC-004) |
+| E | RESOLVED (target only): owner ratified local substitute 2026-12-04; preflight rerun PASS | Holdout and artifact gaps A1/A2/A3/A4/A5 remain; original staging host never used |
+
+No item in this section closes a gap; all Ruling fields remain blank until the owner signs.

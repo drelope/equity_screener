@@ -20,14 +20,19 @@
     "separation_of_duties_acknowledgement": "Single-signer waiver documented; authorization still requires explicit scope, residual-risk acceptance, and recorded commands"
   },
   "deployment_target": {
-    "authorization_date_utc": "2026-12-02T00:54:09Z",
+    "authorization_date_utc": "2026-12-04T00:00:00Z",
     "environment_class": "staging",
-    "target_host_sanitized": "staging-postgres-db.internal",
+    "target_host_sanitized": "127.0.0.1",
+    "target_port": 55432,
     "target_database": "equity_screener_staging",
-    "target_dsn_format": "postgresql://<USER>@staging-postgres-db.internal:5432/equity_screener_staging",
+    "target_dsn_format": "postgresql://<USER>@127.0.0.1:55432/equity_screener_staging",
     "dsn_secrets_included": false,
+    "isolation": "local Docker container stage_postgres; loopback-only; not production, not shared, not the project warehouse",
     "backup_evidence_required": true,
-    "restore_tested": true
+    "restore_tested": true,
+    "amendment_ref": "docs/speckit-recovery/08-implementation-validation/g3-target-amendment-2026-12-04.md",
+    "amendment_owner_sentence": "I, drelope, project owner, ratify the local stage_postgres substitute as the G3 target on 2026-12-04.",
+    "amendment_date": "2026-12-04"
   },
   "authorized_implementation": {
     "packet_id": "V0110-V0111-GATED-IMPLEMENTATION-PACKET-2026-11-29",
@@ -86,7 +91,7 @@
     "critical_risks": 0,
     "high_risks": 0,
     "medium_risks": 5,
-    "risk_acceptance_statement": "Executor and approver accept residual risks inherited from G1, DEC-002, DEC-003, DEC-004, DEC-005: Critical=0, High=0, Medium≤5",
+    "risk_acceptance_statement": "Executor and approver accept residual risks inherited from G1, DEC-002, DEC-003, DEC-004, DEC-005: Critical=0, High=0, Medium\u22645",
     "identified_risks": [
       {
         "risk_id": "G3-ER-001",
@@ -144,7 +149,7 @@
         "sequence": 2,
         "action": "Apply V0111 (append-only triggers)",
         "command": "psql -h staging-postgres-db.internal -U <USER> -d equity_screener_staging < docs/speckit-recovery/08-implementation-validation/sql-candidates/V0111_rm04_manifest_immutability.sql",
-        "verify": "Query `information_schema.triggers` for trigger installation; test UPDATE/DELETE probe → expect SQLSTATE 23000"
+        "verify": "Query `information_schema.triggers` for trigger installation; test UPDATE/DELETE probe \u2192 expect SQLSTATE 23000"
       },
       {
         "sequence": 3,
@@ -216,7 +221,10 @@
     "status_changed_to_approved_at": "2026-12-02T00:54:09Z",
     "status_changed_by": "drelope",
     "approval_method": "explicit_owner_confirmation",
-    "approval_session": "governance_decision_recording_v1"
+    "approval_session": "governance_decision_recording_v1",
+    "target_amended_at": "2026-12-04",
+    "target_amended_by": "drelope",
+    "target_amendment_ref": "docs/speckit-recovery/08-implementation-validation/g3-target-amendment-2026-12-04.md"
   },
   "change_control_reference": "docs/speckit-recovery/change-log.md; GitHub Issue #118; Implementation Packet V0110-V0111",
   "next_review_date": "2026-12-16",

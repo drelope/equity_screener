@@ -1,5 +1,7 @@
 # DEC-002 Holdout Governance Record
 
+> Superseded by approved JSON record: `../08-implementation-validation/dec-002-holdout-freeze-record-v1.0.0.json` (status approved, 2026-12-02). This markdown template is retained for field reference only and is non-normative.
+
 | Field | Value |
 |---|---|
 | Record | DEC-002 Holdout Governance Record |

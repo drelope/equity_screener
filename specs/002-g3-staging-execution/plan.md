@@ -126,7 +126,7 @@ If any check fails, stop before apply.
 4. Verify triggers via `information_schema.triggers`; run UPDATE/DELETE probes expecting `SQLSTATE 23000`.
 5. Run `python3 scripts/check_manifest_ledger_integrity.py --dsn <STAGING_DSN>`.
 6. Run holdout evaluation and cost/benchmark evidence generation (see blockers below).
-7. Run `python3 scripts/show_run_ledger.py --run_id <RUN_ID> --dsn <STAGING_DSN> --json-out evidence/manifest-ledger-readback.json`.
+7. Run `python3 scripts/show_run_ledger.py --run-id <RUN_ID> --dsn <STAGING_DSN> --json-out evidence/manifest-ledger-readback.json`.
 8. Verify manifest hash/read-back and DEC-002 correlation.
 9. Assemble evidence record and mark `promotion_claim=false`.
 

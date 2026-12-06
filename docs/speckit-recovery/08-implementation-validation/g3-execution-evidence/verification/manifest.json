@@ -1,0 +1,30 @@
+{
+  "run_id": "g3-verify-2026-12-05",
+  "run_type": "g3_verification",
+  "created_at_utc": "2026-12-05T13:24:00+00:00",
+  "resolved_as_of": null,
+  "status": "success",
+  "code": {
+    "sha": "working-tree",
+    "dirty": true,
+    "branch": "main"
+  },
+  "parameters": {
+    "gate": "G3",
+    "authorized_versions": ["V0110", "V0111"],
+    "target": "127.0.0.1:55432/equity_screener_staging"
+  },
+  "inputs": {
+    "candidate_V0110_sha256": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+    "candidate_V0111_sha256": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51"
+  },
+  "outputs": {
+    "verification_record": "g3-execution-evidence/verification/g3-apply-verify-record.json"
+  },
+  "environment": {
+    "python": "3.12.11",
+    "database": "equity_screener_staging",
+    "isolation": "local Docker stage_postgres, loopback only"
+  },
+  "promotion_claim": false
+}

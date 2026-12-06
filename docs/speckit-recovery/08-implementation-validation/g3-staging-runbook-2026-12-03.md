@@ -47,7 +47,7 @@ Apply V0110, then V0111. Nothing else. Non-zero exit means stop and go to sectio
 - UPDATE and DELETE probes on `audit.run_manifests` and `audit.run_outputs`; each must fail with `SQLSTATE 23000`.
 - `python3 scripts/persist_run_manifest.py --manifest <manifest.json> --dsn "$STAGING_DSN"` (dry run by default; then add `--persist --i-understand-ledger-write --allow-nonlocal --allow-shared-name`), then:
 
-Note: these CLIs refuse non-local or shared-looking targets by default. The two `--allow-*` flags are needed for the staging host and must be recorded as a deliberate deviation from the default guard. The G3 contract writes `--run_id`; the real flag is `--run-id`.
+Note: these CLIs refuse non-local or shared-looking targets by default. The two `--allow-*` flags are needed for the staging host and must be recorded as a deliberate deviation from the default guard. The G3 contract originally wrote `--run_id`; it is corrected to the real flag `--run-id`.
 
 ```bash
 python3 scripts/check_manifest_ledger_integrity.py --dsn "$STAGING_DSN" --allow-nonlocal --allow-shared-name

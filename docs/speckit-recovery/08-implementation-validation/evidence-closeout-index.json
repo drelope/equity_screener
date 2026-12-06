@@ -32,7 +32,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "9721b6a199a9be59a3a5d54bcdde5e5cca027a71c54ea180116d47cf3ff4f488",
+      "sha256": "bfd1ace26ef310b937c0385639fef945864fe9aaa1d7669b03eb0a931e19623d",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
@@ -552,7 +552,7 @@
     {
       "id": "p0-acceptance-tracker",
       "path": "docs/speckit-recovery/08-implementation-validation/p0-acceptance-evidence-tracker.md",
-      "sha256": "515d78ef4bcca35c695d44b2d6e635346abf227dfda72011b1f8b865331b94c0",
+      "sha256": "dee5fd0edc327653aaa56693b1561adcf0a42b04405eff6d0e145881eddc0881",
       "kind": "policy_draft",
       "claim_scope": "draft_policy",
       "purpose": "P0 acceptance evidence status and external gates",
@@ -852,7 +852,7 @@
     {
       "id": "g3-implementation-execution-authorization-v1-0-0",
       "path": "docs/speckit-recovery/08-implementation-validation/g3-implementation-execution-authorization-v1.0.0.json",
-      "sha256": "d25bbc731ae7b91310b1d8ba4a48db1f047464f8c6f6d9e03a41c480732a903d",
+      "sha256": "844902df2b415f8a04f52a5d85b42ed755385f608d33b8e0dbac10412bc46174",
       "kind": "governance_policy",
       "claim_scope": "draft_policy",
       "purpose": "Approved G3 execution authorization limited to staging-only V0110/V0111 with named executor/approver, hashes, scope, and stop conditions",
