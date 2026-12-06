@@ -140,7 +140,11 @@
       "automated_matching": false,
       "manual_monthly_report": true,
       "amendment_ref": "docs/speckit-recovery/08-implementation-validation/g3-methodology-decision-2026-12-04.md",
-      "amendment_sentence": "I, drelope, project owner, amend DEC-004 to drop automated exposure matching and rely on a manual monthly exposure report on 2026-12-04."
+      "amendment_sentence": "I, drelope, project owner, amend DEC-004 to drop automated exposure matching and rely on a manual monthly exposure report on 2026-12-04.",
+      "owner_accepted_partial_report": true,
+      "partial_report_disposition_ref": "docs/speckit-recovery/08-implementation-validation/dec-004-exposure-disposition-2026-12-05.md",
+      "partial_report_accepted_scope": "sector complete; market-cap portfolio-only; factor benchmark blocked",
+      "full_exposure_match_claimed": false
     },
     "comparison_metrics": [
       {

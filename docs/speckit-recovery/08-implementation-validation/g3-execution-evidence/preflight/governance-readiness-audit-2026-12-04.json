@@ -41,7 +41,7 @@
     "apply": "pass",
     "cost_benchmark_evidence": "complete",
     "holdout_evaluation": "recorded_descriptive",
-    "outcome": "pass",
+    "outcome": "fail",
     "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/g3-execution-evidence-record.json",
     "preflight": "pass",
     "promotion_claim": false,
@@ -75,7 +75,7 @@
     "staging_amendment_available": true
   },
   "gate_status": "ready_for_owner_execution",
-  "generated_at_utc": "2026-12-05T23:52:06Z",
+  "generated_at_utc": "2026-12-06T05:58:50Z",
   "promotion_claim": false,
   "records": {
     "DEC-002": {
