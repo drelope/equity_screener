@@ -1,0 +1,15 @@
+{
+  "dry_run": false,
+  "manifest_hash": "8fc11e3f654b8372aad1d90b8c315e7d7d11a2850c7ffab08e3a35be02b38b4a",
+  "manifest_inserted": true,
+  "mode": "persist",
+  "outputs_inserted": 2,
+  "outputs_requested": 2,
+  "read_only": false,
+  "run_id": "g3-holdout-eval-2026-12-05",
+  "target": {
+    "database": "equity_screener_staging",
+    "driver": "postgresql+psycopg",
+    "host": "127.0.0.1"
+  }
+}

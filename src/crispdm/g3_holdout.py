@@ -31,6 +31,18 @@ PENDING_HASH_MARKERS = ("pending", "PENDING")
 REQUIRED_COLUMNS = ("security_id", "as_of_date", "composite_score", "forward_return", "price")
 HOLDOUT_FILE = "holdout.csv"
 TRADING_DAYS = 252
+TOP_N_RULE_ID = "top-n-derivation-v1"
+
+
+def derive_top_n(long_count: int) -> dict:
+    """Versioned, deterministic top_n rule: use the documented long-book size."""
+    if not isinstance(long_count, int) or long_count < 1:
+        raise ValueError("long_count must be a positive integer")
+    return {
+        "rule_id": TOP_N_RULE_ID,
+        "top_n": long_count,
+        "inputs": {"long_count": long_count},
+    }
 
 
 def sha256_file(path: Path) -> str:
@@ -244,6 +256,19 @@ def build_economics(
         summary["return_spread_net_mean"] = float(active.mean())
         summary["information_ratio_per_period"] = _ratio(active)
         summary["consistency_pct_outperforming"] = float((active > 0).mean() * 100)
+    periods_per_year = TRADING_DAYS / max(window_days, 1)
+    summary["annualisation"] = {
+        "periods_per_year": periods_per_year,
+        "method": "sqrt(periods_per_year)",
+    }
+    if summary["sharpe_net_per_period"] is not None:
+        summary["sharpe_net_annualized"] = summary["sharpe_net_per_period"] * math.sqrt(
+            periods_per_year
+        )
+    if summary.get("information_ratio_per_period") is not None:
+        summary["information_ratio_annualized"] = summary["information_ratio_per_period"] * math.sqrt(
+            periods_per_year
+        )
     return {"table": tbl, "summary": summary, "financing_rate_used": fin_rate}
 
 

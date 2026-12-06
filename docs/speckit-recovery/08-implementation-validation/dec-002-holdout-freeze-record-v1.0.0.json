@@ -12,18 +12,24 @@
   },
   "holdout_dataset": {
     "id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
-    "snapshot_hash": "sha256:pending_initial_freeze_computation",
+    "snapshot_hash": "sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d",
     "hash_algorithm": "SHA-256",
-    "freeze_date_utc": "2026-12-02T00:34:47Z",
+    "freeze_date_utc": "2026-12-05T06:04:09Z",
     "owner": "drelope",
     "storage_location": "data/holdouts/frozen/holdout-eval-v1-final-2026-12-02/",
-    "size_bytes": "PENDING_FREEZE_CONFIRMATION",
-    "record_count": "PENDING_FREEZE_CONFIRMATION",
+    "size_bytes": 240675,
+    "record_count": 2618,
     "data_quality_snapshot": {
-      "missing_rate": "PENDING_FREEZE_CONFIRMATION",
-      "duplicate_count": "PENDING_FREEZE_CONFIRMATION",
-      "schema_validation": "PENDING_FREEZE_CONFIRMATION"
-    }
+      "missing_rate": 0.0,
+      "duplicate_count": 0,
+      "schema_validation": "passed"
+    },
+    "as_of_dates": [
+      "2025-10-31"
+    ],
+    "evaluation_periods": 1,
+    "freeze_report": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/holdout-freeze-report-2026-12-04.json",
+    "amendment_ref": "docs/speckit-recovery/08-implementation-validation/dec-002-holdout-freeze-amendment-2026-12-04.md"
   },
   "access_control": {
     "access_policy_ref": "docs/speckit-recovery/08-implementation-validation/holdout-access-policy-v1.0.0.md",
@@ -172,19 +178,21 @@
   "artifact_tracking": {
     "run_ledger_field": "manifest_ledger.evaluations[*].holdout_id",
     "manifest_field": "manifest_ledger.frozen_holdout",
-    "artifact_path": "docs/speckit-recovery/08-implementation-validation/dec-002-holdout-freeze-record-v1.0.0.json",
-    "artifact_sha256": "3732dc727bf31f924f4c406d9a9bb004a047dd662ccff4d21094df732d9481af",
+    "artifact_path": "docs/speckit-recovery/08-implementation-validation/holdout-access-policy-signoff-2026-12-04.md",
+    "artifact_sha256": "e88fa30509deadb9b5e37a8230067087ce01404557c51e0cc1fd4e57e25d0f61",
     "version": "1.0.0",
     "parent_decision": "DEC-003",
     "child_gates": [
       "G3"
-    ]
+    ],
+    "amendment_ref": "docs/speckit-recovery/08-implementation-validation/dec-artifact-hash-amendment-2026-12-04.md",
+    "amendment_date": "2026-12-04"
   },
   "residual_risk_disposition": {
     "critical_risks": 0,
     "high_risks": 0,
     "medium_risks": 2,
-    "risk_tolerance": "Critical=0, High=0, Medium≤2",
+    "risk_tolerance": "Critical=0, High=0, Medium\u22642",
     "identified_risks": [
       {
         "risk_id": "HR-DATA-LOSS",

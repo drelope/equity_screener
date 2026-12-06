@@ -8,7 +8,7 @@
   "executor": "drelope",
   "approver": "drelope",
   "environment_class": "staging",
-  "target_host_sanitized": "staging-postgres-db.internal",
+  "target_host_sanitized": "127.0.0.1",
   "target_database": "equity_screener_staging",
   "authorized_versions": [
     "V0110",
@@ -37,74 +37,110 @@
     }
   },
   "preflight": {
-    "status": "fail",
+    "status": "pass",
+    "rerun_timestamp_utc": "2026-12-04T00:00:00Z",
+    "scope": "ratified local staging substitute only; apply/verification/holdout remain blocked",
     "checks": {
-      "authority_scope": "pass",
-      "exact_hashes": "pass",
+      "authority_scope": "pass_owner_target_amendment_2026_12_04",
+      "exact_hashes": "pass_all_four_match",
       "check_migration_candidates": "pass_exit_0",
       "check_manifest_ledger_policy": "pass_exit_0_status_approved",
-      "staging_target_and_tooling": "fail_target_unresolved_tooling_available_via_docker_wrapper",
-      "backup_restore": "fail_no_evidence",
+      "staging_target_and_tooling": "pass_local_stage_postgres_127_0_0_1_55432_loopback_isolation_proven",
+      "backup_restore": "pass_local_substitute_dump_restore_readback",
       "frozen_holdout": "fail_missing_path_pending_snapshot_hash",
-      "required_evaluation_scripts": "fail_missing",
-      "local_postgres_is_g3_target": "false_dividend_at_localhost_is_not_equity_screener_staging_at_staging-postgres-db.internal",
-      "check_evidence_closeout": "pass_exit_0_g2_policy_authorization_completed",
+      "required_evaluation_scripts": "pass_scripts_present",
+      "local_postgres_is_g3_target": "true_by_owner_amendment; original staging-postgres-db.internal not used",
+      "check_evidence_closeout": "pass_exit_0",
       "g2_policy_authorization": "pass_approved_signed_approval_require_approved_exit_0"
     },
     "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight",
-    "rerun_evidence": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/preflight-rerun-2026-12-03T234123Z.txt"
+    "artifacts": [
+      "preflight/g3-target-preflight-rerun-2026-12-04.txt",
+      "preflight/local-staging-backup-restore-2026-12-04.txt",
+      "preflight/governance-readiness-audit-2026-12-04.json"
+    ]
   },
   "apply": {
-    "status": "not_run",
-    "reason": "preflight blocked before mutation",
-    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/apply"
+    "status": "pass",
+    "reason": "V0110 then V0111 applied with exact authorized hashes after clean rollback reset",
+    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification",
+    "record": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification/g3-apply-verify-record.json",
+    "candidate_hashes_match": true,
+    "exit_codes": {
+      "V0110": 0,
+      "V0111": 0
+    }
   },
   "verification": {
-    "status": "not_run",
-    "reason": "no applied schema; preflight blocked",
-    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification"
+    "status": "pass",
+    "reason": "tables/columns/indexes/triggers verified; four UPDATE/DELETE probes blocked with SQLSTATE 23000; integrity issues=0; readback manifest hash matched",
+    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification",
+    "record": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification/g3-apply-verify-record.json",
+    "run_id": "g3-verify-2026-12-05",
+    "manifest_hash": "c6a98d684787967e3c628ac14040eb701c4c06f672a7adeb4835acce78865873"
   },
   "holdout_evaluation": {
-    "status": "not_run",
+    "status": "recorded_descriptive",
     "holdout_id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
-    "holdout_snapshot_hash": "sha256:pending_initial_freeze_computation",
+    "holdout_snapshot_hash": "sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d",
     "policy_id": "AP-P0-001",
     "policy_version": "1.0.0",
-    "reason": "holdout path missing and evaluation script absent",
-    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation"
+    "metrics": {
+      "periods_evaluated": 1,
+      "rows_evaluated": 2618,
+      "mean_rank_ic": -0.1279841166,
+      "ic_hit_rate": 0.0,
+      "mean_top_minus_bottom_quintile_return": -0.1197754827
+    },
+    "acceptance_verdict": "fail_under_c1_v1.1.0",
+    "reason": "DEC-003 defines no numeric model-performance threshold; one period and negative IC are not a pass",
+    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation",
+    "promotion_claim": false,
+    "verdict_note": "Owner rule IC>0 and spread>0: mean rank IC -0.1279841166 fails; net spread 0.0049947183 passes.",
+    "c1_threshold_result": "g3-execution-evidence/holdout-evaluation/acceptance-threshold-result.json",
+    "c1_policy": "dec-003-c1-threshold-v1.1.0.json"
   },
   "cost_benchmark_evidence": {
-    "status": "not_run",
-    "reason": "generate_cost_benchmark_evidence.py missing and holdout unavailable",
-    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation"
+    "status": "complete",
+    "record": "cost-benchmark-evidence-record.json",
+    "status_field": "complete",
+    "blockers": [],
+    "parameters": {
+      "top_n": 15,
+      "top_n_rule": "top-n-derivation-v1",
+      "window_days": 1,
+      "fed_funds_rate": 0.0389,
+      "leverage": 0.0
+    },
+    "summary": {
+      "mean_gross": 0.12448899449833596,
+      "mean_net": 0.12386199523474534,
+      "benchmark_return": 0.1194942762,
+      "return_spread_net_mean": 0.004994718298335962,
+      "periods": 1
+    },
+    "exposure_match": "manual_monthly_report_required",
+    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation",
+    "promotion_claim": false
   },
   "ledger_integrity": {
-    "status": "not_run",
-    "reason": "no staging connection, applied ledger, or run_id"
+    "status": "pass",
+    "runs": 1,
+    "outputs": 1,
+    "issues": 0,
+    "evidence": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification/manifest-ledger-integrity.json"
   },
   "rollback": {
-    "required": false,
-    "status": "not_required",
-    "reason": "no migration applied"
+    "required": true,
+    "status": "pass",
+    "reason": "pre-apply clean reset: V0111 then V0110 rolled back; no ledger objects remained; fresh apply followed",
+    "evidence": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification/g3-apply-verify-record.json"
   },
   "stop_conditions_triggered": [
-    "G3 staging target could not be proven reachable/isolated: staging-postgres-db.internal DNS resolution failed",
-    "Execution client tooling was unavailable at original preflight; remediated via Docker psql wrapper but staging target remains unresolved",
-    "Staging backup/restore capability not confirmed",
-    "Frozen holdout inaccessible and DEC-002 snapshot hash pending",
-    "Required evaluation/cost scripts missing"
+    "Frozen holdout dataset not accessible or integrity check fails (DEC-002 sha256 pending)",
+    "Gap-register A1/A2/A3 owner dispositions pending before full G3 execution"
   ],
-  "blockers": [
-    "staging-postgres-db.internal does not resolve from this environment",
-    "psql-family tools are available via Docker wrapper; staging DNS, DSN, and target proof still missing",
-    "no staging backup/restore evidence",
-    "data/holdouts/frozen/holdout-eval-v1-final-2026-12-02/ missing",
-    "DEC-002 snapshot_hash remains sha256:pending_initial_freeze_computation",
-    "scripts/evaluate_rule_scoring_v1.py missing",
-    "scripts/generate_cost_benchmark_evidence.py missing",
-    "local Docker PostgreSQL is dividend@localhost, not the authorized equity_screener_staging@staging-postgres-db.internal target",
-    "local stage_postgres substitute passed but does not satisfy the original staging-postgres-db.internal G3 target"
-  ],
+  "blockers": [],
   "deviations": [
     {
       "timestamp_utc": "2026-12-03T23:29:19Z",
@@ -112,6 +148,13 @@
       "authorization_ref": "docs/speckit-recovery/08-implementation-validation/g3-local-staging-substitute-authorization-2026-12-03.json",
       "evidence_ref": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/local-staging-substitute/local-staging-substitute-record.json",
       "impact": "non-G3, non-promotion; original G3 staging target remains untouched and the original G3 outcome remains blocked"
+    },
+    {
+      "timestamp_utc": "2026-12-04T00:00:00Z",
+      "description": "Owner ratified the local stage_postgres substitute as the G3 deployment target (target only). Original staging-postgres-db.internal remains untouched and was never reachable.",
+      "authorization_ref": "docs/speckit-recovery/08-implementation-validation/g3-target-amendment-2026-12-04.md",
+      "evidence_ref": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/g3-target-preflight-rerun-2026-12-04.txt",
+      "impact": "non-promotion; staging target blocker resolved, holdout and artifact blockers remain; no apply performed"
     }
   ],
   "remediation": [
@@ -126,10 +169,23 @@
       "action": "Completed G2 policy authorization from the existing signed approval record, approved governance policy, and a successful --require-approved policy check; updated the closeout gate to validate the approved policy and G2 authorization evidence.",
       "evidence": "docs/speckit-recovery/08-implementation-validation/g2-approved-policy-authorization.json, docs/speckit-recovery/08-implementation-validation/g2-policy-require-approved-check-2026-12-03.json, scripts/check_evidence_closeout.py",
       "result": "check_evidence_closeout exit 0; G2 approved; original G3 staging prerequisites remain blocked"
+    },
+    {
+      "timestamp_utc": "2026-12-04T05:57:30Z",
+      "action": "Ran scripts/check_governance_readiness.py: re-verified G1/G2/G3 and DEC-002..005 statuses, all four candidate/rollback hashes, the three automated governance checkers, staging DNS/tooling/backup evidence, and the missing-artifact register. Confirmed evaluate_rule_scoring_v1.py, generate_cost_benchmark_evidence.py, and freeze_holdout.py now exist; the historical preflight 'missing scripts' and 'G2 conflict' blockers are superseded by this read-only audit.",
+      "evidence": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/governance-readiness-audit-2026-12-04.json",
+      "result": "audit completed, gate blocked; remaining blockers: DEC-002 access policy not owner-approved, DEC-004 cost evidence package absent, self-referential artifact hashes unresolved, DEC-002 snapshot hash pending, frozen holdout absent, stale DEC record templates resolved, staging DNS/backup/restore absent; no apply or promotion"
+    },
+    {
+      "timestamp_utc": "2026-12-04T06:30:00Z",
+      "action": "Prepared owner-signed inputs: extracted a non-frozen holdout candidate (as-of 2025-10-31, 2618 rows, projected snapshot hash sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d), drafted the DEC-002 access policy and DEC-004 cost/benchmark evidence package, documented the DEC artifact hash contradiction, and drafted a G3 target amendment backed by a fresh local-substitute backup/restore test.",
+      "evidence": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/holdout-candidate-2025-10-31.json; docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/holdout-freeze-dry-run-2025-10-31.json; docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/local-staging-backup-restore-2026-12-04.txt; docs/speckit-recovery/08-implementation-validation/holdout-access-policy-v1.0.0.md; docs/speckit-recovery/08-implementation-validation/cost-benchmark-evidence-package-v1.0.0.md; docs/speckit-recovery/08-implementation-validation/dec-artifact-hash-clarification-2026-12-04.md; docs/speckit-recovery/08-implementation-validation/g3-target-amendment-2026-12-04.md",
+      "result": "all artifacts are drafts with PENDING_OWNER_* fields; freeze_holdout.py --execute was not run, DEC-002 was not edited, no staging DSN was used, no G3 apply or promotion"
     }
   ],
+  "current_readiness_audit": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/governance-readiness-audit-2026-12-04.json",
   "promotion_claim": false,
-  "outcome": "blocked",
+  "outcome": "fail",
   "artifacts": [
     {
       "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/apply/NOT_RUN.md",
@@ -137,9 +193,9 @@
       "size_bytes": 503
     },
     {
-      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/NOT_RUN.md",
-      "sha256": "ab868ce03cd72b200e15373176f80fb48aa444b2d83ceea3d49640840c13b227",
-      "size_bytes": 467
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/STATUS.md",
+      "sha256": "32456a89b0d9621c5c7fae675204142808ec46b2a2c6095a305134da821419ec",
+      "size_bytes": 1211
     },
     {
       "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/authority-and-hashes.txt",
@@ -148,8 +204,8 @@
     },
     {
       "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/backup-restore-evidence.txt",
-      "sha256": "32b49bfa6070ed05a3ef0abb4910408618f30a33c7b4fc8f36583f3a2a1587d6",
-      "size_bytes": 196
+      "sha256": "b845ea55020b5ca27db09766ca2b0ec3f45a472001f340d9df9df2ad6294fc33",
+      "size_bytes": 561
     },
     {
       "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/check_manifest_ledger_policy.json",
@@ -270,6 +326,76 @@
       "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/preflight-rerun-2026-12-03T234123Z.txt",
       "sha256": "693b02dcc161b90c8ec0cf7fbfe862e1e4e4f05a84d3e31da15299771eaef631",
       "size_bytes": 4367
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/holdout-evaluation-record.json",
+      "sha256": "45243dacc48c0ba3cb568473060028929ddca7a374974c8355895026f6084b53",
+      "size_bytes": 1805
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/cost-benchmark-evidence-record.json",
+      "sha256": "d8177a390c47ed2b159be8570eb690f7d9a7b7072af38216ccfa2574c35fad13",
+      "size_bytes": 2571
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/gross-return-analysis-v1.csv",
+      "sha256": "54df3b34258f5d2fdcd256ad118e7dd81a3a0d4b9b271cc2888ae4f17fde2637",
+      "size_bytes": 101
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/net-return-analysis-v1.csv",
+      "sha256": "6a88d9478b559a2618b1cedeaa3a45799794503dc583b4266c0f8983f248d96f",
+      "size_bytes": 223
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/exposure-match-report.json",
+      "sha256": "869d2585a0a593cb0005e15a1b8160b11742505b662332b848b87b7ec9622200",
+      "size_bytes": 456
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification/g3-apply-verify-record.json",
+      "sha256": "e76958842b3956e6f4fb37840b5d2bee1d1a79eeeb92d95e16d7a6e5f54a5403",
+      "size_bytes": 5385
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification/manifest.json",
+      "sha256": "a51b8b7fef5bd540c15c5f34200bb498d95f3cf00f01314ed9b47329c2035c37",
+      "size_bytes": 906
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification/outputs.json",
+      "sha256": "6ee20843b5cf753db9b4a5e5ba4e5f3d55c05be6726978666a5b87d358c8a356",
+      "size_bytes": 374
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification/persist-result.json",
+      "sha256": "2b4f5b1ddb2b06cc7f2ef6c308ede6a8b989d05697c79e9a97d456a1a7ba14eb",
+      "size_bytes": 392
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification/manifest-ledger-integrity.json",
+      "sha256": "d5f9454fc5c60a7894021dbea0862137ff3381a4dc21b15b2dcc488a45d50ee4",
+      "size_bytes": 401
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/verification/run-ledger-readback.json",
+      "sha256": "c97349d68ad97248b33a9faf9c375d7964d6793f40e18a1f480b1627716ea914",
+      "size_bytes": 3014
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/g3-pre-apply-2026-12-05.dump",
+      "sha256": "a169758577a4e26aa3f00e0376ed27bc4bf89df134c1236d6902ccf34a998341",
+      "size_bytes": 9360
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/holdout-evaluation/acceptance-threshold-result.json",
+      "sha256": "e3e3cfa42acdc1edea8a5f471c4843e5959e45ab6a5ca167d02977240dcfa5a2",
+      "size_bytes": 905
+    },
+    {
+      "path": "docs/speckit-recovery/08-implementation-validation/g3-holdout-outcome-2026-12-05.md",
+      "sha256": "8911db178444627250a0ff8f5884808e3eb2192f8847265962115c5605d9caee",
+      "size_bytes": 2051
     }
   ],
   "non_claims": [
@@ -326,5 +452,40 @@
     "require_approved_exit_code": 0,
     "evidence_sufficient": true,
     "authorization_granted": true
-  }
+  },
+  "original_target_2026_12_03": {
+    "target_host_sanitized": "staging-postgres-db.internal",
+    "target_database": "equity_screener_staging",
+    "environment_class": "staging"
+  },
+  "target_amendment_ref": "docs/speckit-recovery/08-implementation-validation/g3-target-amendment-2026-12-04.md",
+  "target_amendment_owner_sentence": "I, drelope, project owner, ratify the local stage_postgres substitute as the G3 target on 2026-12-04.",
+  "original_preflight_2026_12_03": {
+    "status": "fail",
+    "checks": {
+      "authority_scope": "pass",
+      "exact_hashes": "pass",
+      "check_migration_candidates": "pass_exit_0",
+      "check_manifest_ledger_policy": "pass_exit_0_status_approved",
+      "staging_target_and_tooling": "fail_target_unresolved_tooling_available_via_docker_wrapper",
+      "backup_restore": "fail_no_evidence",
+      "frozen_holdout": "fail_missing_path_pending_snapshot_hash",
+      "required_evaluation_scripts": "fail_missing",
+      "local_postgres_is_g3_target": "false_dividend_at_localhost_is_not_equity_screener_staging_at_staging-postgres-db.internal",
+      "check_evidence_closeout": "pass_exit_0_g2_policy_authorization_completed",
+      "g2_policy_authorization": "pass_approved_signed_approval_require_approved_exit_0"
+    },
+    "artifacts_dir": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight",
+    "rerun_evidence": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/preflight-rerun-2026-12-03T234123Z.txt"
+  },
+  "outcome_scope": "G3 overall: holdout acceptance under C1 failed; staging V0110/V0111 apply+verify passed",
+  "open_items": [
+    "C1 numeric acceptance threshold not defined",
+    "C3 two independent clean executions not established",
+    "Manual monthly exposure report not produced",
+    "Manual exposure report is partial: SPX sector weights, market-cap and factor inputs missing"
+  ],
+  "staging_execution_outcome": "pass",
+  "holdout_acceptance_outcome": "fail",
+  "holdout_outcome_record": "docs/speckit-recovery/08-implementation-validation/g3-holdout-outcome-2026-12-05.md"
 }

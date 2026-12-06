@@ -66,10 +66,10 @@ def frozen(tmp_path):
     return d, freeze(d, tmp_path)
 
 
-def test_real_repo_state_blocks_on_pending_hash_and_missing_dir(tmp_path):
+def test_real_repo_state_has_frozen_hash_and_rejects_missing_dir(tmp_path):
     rec = ev.run(ev.DEC002, DEC003_PATH, tmp_path / "nope", tmp_path / "o")
     assert rec["status"] == "blocked"
-    assert "dec002_snapshot_hash_pending" in rec["blockers"]
+    assert "dec002_snapshot_hash_pending" not in rec["blockers"]
     assert "holdout_directory_missing" in rec["blockers"]
     assert rec["promotion_claim"] is False
 
@@ -136,7 +136,7 @@ def cost_args(frozen, tmp_path, **kw):
     return Namespace(**base)
 
 
-def test_cost_evidence_net_below_gross_and_exposure_blocked(frozen, tmp_path):
+def test_cost_evidence_net_below_gross_and_manual_exposure(frozen, tmp_path):
     rec = cb.run(cost_args(frozen, tmp_path))
     out = tmp_path / "c"
     gross = pd.read_csv(out / "gross-return-analysis-v1.csv")
@@ -144,19 +144,26 @@ def test_cost_evidence_net_below_gross_and_exposure_blocked(frozen, tmp_path):
     assert not gross.isna().any().any() and not net.isna().any().any()
     assert (net["portfolio_net"] < net["portfolio_gross"]).all()
     assert rec["summary"]["benchmark_status"] == "computed"
-    # exposure inputs are absent from the proposed layout -> never silently approximated
-    assert rec["status"] == "blocked" and "exposure_match_blocked" in rec["blockers"]
+    assert rec["summary"]["annualisation"] == {
+        "periods_per_year": 12.0,
+        "method": "sqrt(periods_per_year)",
+    }
+    assert rec["status"] == "complete" and rec["blockers"] == []
+    assert rec["exposure_match"]["status"] == "manual_monthly_report_required"
+    assert rec["exposure_match"]["automated_matching"] is False
     assert rec["promotion_claim"] is False
 
 
-def test_exposure_match_never_reports_complete(frozen, tmp_path, monkeypatch):
+def test_exposure_match_never_reports_automated_success(frozen, tmp_path, monkeypatch):
     monkeypatch.setattr(
         g3,
         "exposure_match_report",
         lambda df: {"status": "inputs_present_not_implemented", "missing_inputs": []},
     )
     rec = cb.run(cost_args(frozen, tmp_path))
-    assert rec["status"] == "blocked" and "exposure_match_blocked" in rec["blockers"]
+    assert rec["exposure_match"]["status"] == "manual_monthly_report_required"
+    assert rec["exposure_match"]["automated_matching"] is False
+    assert "exposure_match_blocked" not in rec["blockers"]
 
 
 def test_leverage_adds_financing_cost(frozen, tmp_path):

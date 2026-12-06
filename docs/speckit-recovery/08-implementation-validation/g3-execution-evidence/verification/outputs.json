@@ -1,0 +1,14 @@
+[
+  {
+    "output_kind": "verification_record",
+    "entity_type": "g3_evidence",
+    "entity_id": "g3-verify-2026-12-05",
+    "storage_ref": "g3-execution-evidence/verification/g3-apply-verify-record.json",
+    "content_hash": null,
+    "metadata": {
+      "gate": "G3",
+      "target": "127.0.0.1:55432/equity_screener_staging",
+      "promotion_claim": false
+    }
+  }
+]

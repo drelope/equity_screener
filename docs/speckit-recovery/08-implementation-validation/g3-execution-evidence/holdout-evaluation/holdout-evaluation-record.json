@@ -1,0 +1,49 @@
+{
+  "schema": "g3_holdout_evaluation/v1",
+  "model_version": "rule_scoring_v1",
+  "holdout_id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
+  "policy": {
+    "id": "AP-P0-001",
+    "version": "1.0.0",
+    "file_sha256": "dcc866286a5527af59bee732bd48ca5151b2b6f35d1f0f003a5432be1dd3bbd8"
+  },
+  "dec002_file_sha256": "b9985247ea85f4aca3fac7233c8560adfcdb24989316e0ae9e518636cc889ba6",
+  "integrity": {
+    "holdout_id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
+    "directory": "/mnt/d/dividend_equity_crispdm_implementation/dividend_equity_crispdm/data/holdouts/frozen/holdout-eval-v1-final-2026-12-02",
+    "expected_snapshot_hash": "sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d",
+    "computed_snapshot_hash": "sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d",
+    "read_only_enforced": true,
+    "blockers": []
+  },
+  "git": {
+    "sha": "b67e1a561d7c9ade5745cfc3ca96f83c20b8b621",
+    "dirty": true
+  },
+  "created_at_utc": "2026-12-05T06:10:10Z",
+  "acceptance_verdict": "not_determinable",
+  "verdict_note": "DEC-003 defines no numeric model-performance threshold.",
+  "promotion_claim": false,
+  "metrics": {
+    "status": "computed",
+    "periods_evaluated": 1,
+    "rows_evaluated": 2618,
+    "mean_rank_ic": -0.1279841166,
+    "ic_hit_rate": 0.0,
+    "mean_top_minus_bottom_quintile_return": -0.1197754827,
+    "per_period": [
+      {
+        "as_of_date": "2025-10-31",
+        "rank_ic": -0.1279841166,
+        "quintile_spread": -0.1197754827
+      }
+    ]
+  },
+  "reproducibility": {
+    "run1_hash": "sha256:a23c0cde2c4e21641bd0140eb2d75bbf09fec55233cdf0052968d4c5b4234d69",
+    "run2_hash": "sha256:a23c0cde2c4e21641bd0140eb2d75bbf09fec55233cdf0052968d4c5b4234d69",
+    "equivalent": true
+  },
+  "blockers": [],
+  "status": "complete"
+}

@@ -1,3 +1,5 @@
 backup_restore_evidence_candidates:
 docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/backup-restore-evidence.txt
-result: no staging backup/restore evidence found
+docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/local-staging-backup-restore-2026-12-04.txt
+result: PASS for the ratified local staging substitute (127.0.0.1:55432 / equity_screener_staging); original staging-postgres-db.internal target was never provided and remains out of scope under the owner amendment dated 2026-12-04.
+evidence: local-staging-backup-restore-2026-12-04.txt

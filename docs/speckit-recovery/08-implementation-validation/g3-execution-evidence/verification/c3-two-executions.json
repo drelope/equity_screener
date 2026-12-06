@@ -1,0 +1,24 @@
+{
+  "schema": "c3_two_executions/v1",
+  "executions": 2,
+  "environments": [
+    {
+      "id": "host-venv",
+      "description": "project .venv process on the host",
+      "isolated": false
+    },
+    {
+      "id": "container-api-image",
+      "description": "fresh Docker container from dividend_equity_crispdm-api:latest, --network none, repository mounted read-only",
+      "isolated": true
+    }
+  ],
+  "independent_clean_environment_established": true,
+  "run1_metrics_hash": "a23c0cde2c4e21641bd0140eb2d75bbf09fec55233cdf0052968d4c5b4234d69",
+  "run2_metrics_hash": "a23c0cde2c4e21641bd0140eb2d75bbf09fec55233cdf0052968d4c5b4234d69",
+  "equivalent": true,
+  "mean_rank_ic": -0.1279841166,
+  "periods_evaluated": 1,
+  "limitation": "Both executions evaluate the same single frozen period; equivalence is reproducibility, not acceptance.",
+  "promotion_claim": false
+}

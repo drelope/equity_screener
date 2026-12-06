@@ -1,5 +1,7 @@
 # DEC-004 Cost And Benchmark Methodology Record
 
+> Superseded by approved JSON record: `../08-implementation-validation/dec-004-cost-benchmark-methodology-v1.0.0.json` (status approved, 2026-12-02). This markdown template is retained for field reference only and is non-normative.
+
 | Field | Value |
 |---|---|
 | Record | DEC-004 Cost and Benchmark Methodology Record |

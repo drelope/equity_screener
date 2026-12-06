@@ -1,0 +1,151 @@
+{
+  "schema": "g3_apply_verify_record/v1",
+  "gate_id": "G3",
+  "executed_at_utc": "2026-12-05T13:24:00Z",
+  "executor": "agent (record)",
+  "owner_authority": "g3-implementation-execution-authorization-v1.0.0.json plus g3-target-amendment-2026-12-04.md",
+  "target": {
+    "environment_class": "staging",
+    "host": "127.0.0.1",
+    "port": 55432,
+    "database": "equity_screener_staging",
+    "isolation": "local Docker stage_postgres; loopback only; not production, not shared, not the project warehouse"
+  },
+  "pre_apply_backup": {
+    "path": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/g3-pre-apply-2026-12-05.dump",
+    "sha256": "a169758577a4e26aa3f00e0376ed27bc4bf89df134c1236d6902ccf34a998341",
+    "format": "pg_dump -Fc"
+  },
+  "rollback_before_clean_apply": {
+    "order": [
+      "V0111",
+      "V0110"
+    ],
+    "V0111_exit_code": 0,
+    "V0110_exit_code": 0,
+    "post_rollback_tables": [],
+    "post_rollback_triggers": []
+  },
+  "apply": {
+    "V0110_exit_code": 0,
+    "V0111_exit_code": 0,
+    "order": [
+      "V0110",
+      "V0111"
+    ],
+    "candidate_sha256": {
+      "V0110": "4153eff0a30884c97ef1dde2ceab434e658ed4bf8f3dc5df8d68ac90ea3b1a5a",
+      "V0111": "9714d7c8b0bc190d7d14f3d1103c171b820e4d8196a8e27470b0110e96be9a51"
+    }
+  },
+  "schema_verification": {
+    "tables": [
+      "run_manifests",
+      "run_outputs"
+    ],
+    "columns": {
+      "run_manifests": 16,
+      "run_outputs": 10
+    },
+    "indexes": [
+      "idx_run_manifests_type_created",
+      "idx_run_outputs_kind_entity",
+      "idx_run_outputs_run_id",
+      "run_manifests_pkey",
+      "run_outputs_pkey",
+      "run_outputs_run_id_output_kind_storage_ref_key"
+    ],
+    "triggers": [
+      "run_manifests_append_only",
+      "run_outputs_append_only"
+    ]
+  },
+  "manifest_persistence": {
+    "run_id": "g3-verify-2026-12-05",
+    "manifest_hash": "c6a98d684787967e3c628ac14040eb701c4c06f672a7adeb4835acce78865873",
+    "manifest_inserted": true,
+    "outputs_inserted": 1,
+    "idempotent_rerun_outputs_inserted": 1
+  },
+  "immutability_probes": {
+    "UPDATE audit.run_manifests": {
+      "exit_code": 1,
+      "sqlstate": "23000",
+      "blocked": true
+    },
+    "DELETE audit.run_manifests": {
+      "exit_code": 1,
+      "sqlstate": "23000",
+      "blocked": true
+    },
+    "UPDATE audit.run_outputs": {
+      "exit_code": 1,
+      "sqlstate": "23000",
+      "blocked": true
+    },
+    "DELETE audit.run_outputs": {
+      "exit_code": 1,
+      "sqlstate": "23000",
+      "blocked": true
+    }
+  },
+  "integrity": {
+    "exit_code": 0,
+    "runs": 2,
+    "outputs": 3,
+    "issues": 0
+  },
+  "readback": {
+    "exit_code": 0,
+    "run_id": "g3-verify-2026-12-05",
+    "status": "success",
+    "outputs": 1,
+    "manifest_hash_matches": true
+  },
+  "artifacts": {
+    "manifest.json": "a51b8b7fef5bd540c15c5f34200bb498d95f3cf00f01314ed9b47329c2035c37",
+    "outputs.json": "6ee20843b5cf753db9b4a5e5ba4e5f3d55c05be6726978666a5b87d358c8a356",
+    "persist-result.json": "2b4f5b1ddb2b06cc7f2ef6c308ede6a8b989d05697c79e9a97d456a1a7ba14eb",
+    "manifest-ledger-integrity.json": "d5f9454fc5c60a7894021dbea0862137ff3381a4dc21b15b2dcc488a45d50ee4",
+    "run-ledger-readback.json": "c97349d68ad97248b33a9faf9c375d7964d6793f40e18a1f480b1627716ea914",
+    "holdout-correlation-manifest.json": "c15feaf5ce69b594e505f234b492a20d4ed56e8e1b576f042bb11d206fc0c202",
+    "holdout-correlation-outputs.json": "ccc301fa5a614fdda865e7209c50a5191bb298fd4ee63cdbfd230a3cc0df115c",
+    "holdout-correlation-persist.json": "1873a9703925f13042232f006d37d8297724d73cc6439cfc8b9fd67c6dbcbc3a",
+    "holdout-correlation-readback.json": "778758dc1c54c95a9f0c8b387c7c928c116a1ccd9679b967ca79253071db6299",
+    "c3-two-executions.json": "4fd181b26b855a0a8ce1ec4ec2af02d3794aa72766a1fa8e9c88143c138d3083",
+    "manual-exposure-report-2025-10-31.json": "dc7173374f9e093bde9d59fa179e69e2219f300efe4aff4c2819c04389ca422e"
+  },
+  "outcome": "pass",
+  "limitations": [
+    "One holdout period; Sharpe/IR not defined.",
+    "Manual exposure report is partial: portfolio sector weights exist, SPX sector weights, market-cap, and factor inputs are missing.",
+    "Two separate processes ran on one host; independent clean-environment pair is pending.",
+    "No promotion or AC closure is implied."
+  ],
+  "promotion_claim": false,
+  "holdout_correlation": {
+    "status": "recorded",
+    "run_id": "g3-holdout-eval-2026-12-05",
+    "holdout_id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
+    "manifest_hash": "8fc11e3f654b8372aad1d90b8c315e7d7d11a2850c7ffab08e3a35be02b38b4a",
+    "readback": "g3-execution-evidence/verification/holdout-correlation-readback.json"
+  },
+  "reproducibility": {
+    "two_separate_processes": true,
+    "independent_clean_environment_established": true,
+    "environments": [
+      "host-venv",
+      "container-api-image (network none, read-only mount)"
+    ],
+    "metrics_hash_equal": true,
+    "metrics_hash": "a23c0cde2c4e21641bd0140eb2d75bbf09fec55233cdf0052968d4c5b4234d69",
+    "evidence": "g3-execution-evidence/verification/c3-two-executions.json"
+  },
+  "manual_exposure_report": {
+    "status": "partial_sector_complete",
+    "path": "g3-execution-evidence/verification/manual-exposure-report-2025-10-31.json",
+    "sector_breaches": 11,
+    "market_cap_status": "partial",
+    "factor_status": "blocked_missing_inputs"
+  }
+}

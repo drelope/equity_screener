@@ -1,0 +1,27 @@
+{
+  "schema": "holdout_freeze_report/v1",
+  "mode": "execute",
+  "plan": {
+    "source": "data/holdouts/candidates/holdout-candidate-2025-10-31.csv",
+    "source_sha256": "e21b58957a598ee916e728f1794155d5d4c1649cdd5a79395d2966eab72db53a",
+    "record_count": 2618,
+    "size_bytes": 240675,
+    "periods": 1,
+    "as_of_min": "2025-10-31",
+    "as_of_max": "2025-10-31",
+    "has_benchmark_return": false,
+    "data_quality_snapshot": {
+      "missing_rate": 0.0,
+      "duplicate_count": 0,
+      "schema_validation": "passed"
+    }
+  },
+  "blockers": [],
+  "dec002_edited": false,
+  "owner_action_required": "Record snapshot_hash, freeze_date, size, count in DEC-002 and its artifact record",
+  "frozen": {
+    "snapshot_hash": "sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d",
+    "freeze_date_utc": "2026-12-05T06:04:09Z",
+    "storage_location": "data/holdouts/frozen/holdout-eval-v1-final-2026-12-02"
+  }
+}

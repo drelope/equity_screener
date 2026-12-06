@@ -1,0 +1,32 @@
+{
+  "schema": "dec003_numeric_threshold/v1",
+  "policy_id": "AP-P0-001",
+  "policy_version": "1.1.0",
+  "effective_date": "2026-12-04",
+  "status": "approved",
+  "approver": "drelope",
+  "approver_role": "project owner",
+  "approval_date": "2026-12-04",
+  "owner_selection_label": "IC>0 and spread>0",
+  "supersedes_numeric_gap": "DEC-003 v1.0.0 defined no numeric model-performance threshold",
+  "rule": {
+    "rule_id": "C1-IC-NET-SPREAD-V1",
+    "conditions": [
+      {
+        "metric": "mean_rank_ic",
+        "operator": ">",
+        "value": 0.0,
+        "source": "holdout-evaluation-record.json metrics.mean_rank_ic"
+      },
+      {
+        "metric": "net_return_spread",
+        "operator": ">",
+        "value": 0.0,
+        "source": "cost-benchmark-evidence-record.json summary.return_spread_net_mean"
+      }
+    ],
+    "combination": "all"
+  },
+  "known_limitation": "One holdout period; no confidence interval or multiple-testing control.",
+  "promotion_claim": false
+}

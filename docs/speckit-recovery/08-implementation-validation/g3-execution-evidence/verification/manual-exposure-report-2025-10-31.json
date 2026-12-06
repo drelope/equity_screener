@@ -1,0 +1,138 @@
+{
+  "as_of_date": "2025-10-31",
+  "factor_exposures": {
+    "benchmark": "blocked_missing_spx_factor_exposures",
+    "portfolio_proxies_available": [
+      "price_to_book",
+      "earnings_yield",
+      "momentum_252d",
+      "momentum_63d",
+      "gross_margin",
+      "fcf_margin",
+      "data_quality_score"
+    ],
+    "status": "blocked_missing_inputs"
+  },
+  "generated_at_utc": "2026-12-05T22:43:26Z",
+  "holdout_id": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02",
+  "holdout_snapshot_hash": "sha256:61d368bcdd48d3c4a98d08b6c25abf37699e890f87cd501bc7f45b7c5c643d3d",
+  "market_cap_exposure": {
+    "benchmark": "blocked_missing_spx_constituent_market_caps",
+    "per_ticker": {
+      "ASR": 8219278336,
+      "ASRMF": 8111432192,
+      "HAFN": 4887573504,
+      "TIGO": 13524133888,
+      "WES": 17491650560
+    },
+    "portfolio_equal_weight_mean": 10446813696,
+    "status": "partial"
+  },
+  "promotion_claim": false,
+  "schema": "manual_exposure_report/v1",
+  "sector_exposure": {
+    "benchmark_source": "SPY sector weights via yfinance funds_data (SPX proxy)",
+    "breach_count": 11,
+    "portfolio_source": "clean.ticker_profile.sector",
+    "rows": [
+      {
+        "benchmark_weight": 0.0162,
+        "breach": true,
+        "portfolio_weight": 0.0,
+        "relative_diff_pct": -100.0,
+        "sector": "basic_materials",
+        "tolerance_rel_pct": 5.0
+      },
+      {
+        "benchmark_weight": 0.0921,
+        "breach": true,
+        "portfolio_weight": 0.333333,
+        "relative_diff_pct": 261.9251,
+        "sector": "communication_services",
+        "tolerance_rel_pct": 5.0
+      },
+      {
+        "benchmark_weight": 0.0995,
+        "breach": true,
+        "portfolio_weight": 0.0,
+        "relative_diff_pct": -100.0,
+        "sector": "consumer_cyclical",
+        "tolerance_rel_pct": 5.0
+      },
+      {
+        "benchmark_weight": 0.0513,
+        "breach": true,
+        "portfolio_weight": 0.0,
+        "relative_diff_pct": -100.0,
+        "sector": "consumer_defensive",
+        "tolerance_rel_pct": 5.0
+      },
+      {
+        "benchmark_weight": 0.0356,
+        "breach": true,
+        "portfolio_weight": 0.066667,
+        "relative_diff_pct": 87.2669,
+        "sector": "energy",
+        "tolerance_rel_pct": 5.0
+      },
+      {
+        "benchmark_weight": 0.1245,
+        "breach": true,
+        "portfolio_weight": 0.333333,
+        "relative_diff_pct": 167.7373,
+        "sector": "financial_services",
+        "tolerance_rel_pct": 5.0
+      },
+      {
+        "benchmark_weight": 0.1047,
+        "breach": true,
+        "portfolio_weight": 0.0,
+        "relative_diff_pct": -100.0,
+        "sector": "healthcare",
+        "tolerance_rel_pct": 5.0
+      },
+      {
+        "benchmark_weight": 0.0779,
+        "breach": true,
+        "portfolio_weight": 0.2,
+        "relative_diff_pct": 156.7394,
+        "sector": "industrials",
+        "tolerance_rel_pct": 5.0
+      },
+      {
+        "benchmark_weight": 0.0187,
+        "breach": true,
+        "portfolio_weight": 0.0,
+        "relative_diff_pct": -100.0,
+        "sector": "realestate",
+        "tolerance_rel_pct": 5.0
+      },
+      {
+        "benchmark_weight": 0.3579,
+        "breach": true,
+        "portfolio_weight": 0.0,
+        "relative_diff_pct": -100.0,
+        "sector": "technology",
+        "tolerance_rel_pct": 5.0
+      },
+      {
+        "benchmark_weight": 0.0215,
+        "breach": true,
+        "portfolio_weight": 0.066667,
+        "relative_diff_pct": 210.0791,
+        "sector": "utilities",
+        "tolerance_rel_pct": 5.0
+      }
+    ],
+    "status": "computed",
+    "tolerance_rel_pct": 5.0
+  },
+  "selected_count": 15,
+  "top_n_rule": {
+    "inputs": {
+      "long_count": 15
+    },
+    "rule_id": "top-n-derivation-v1",
+    "top_n": 15
+  }
+}
