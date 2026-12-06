@@ -266,9 +266,9 @@ def build_economics(
             periods_per_year
         )
     if summary.get("information_ratio_per_period") is not None:
-        summary["information_ratio_annualized"] = summary["information_ratio_per_period"] * math.sqrt(
-            periods_per_year
-        )
+        summary["information_ratio_annualized"] = summary[
+            "information_ratio_per_period"
+        ] * math.sqrt(periods_per_year)
     return {"table": tbl, "summary": summary, "financing_rate_used": fin_rate}
 
 

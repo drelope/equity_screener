@@ -92,7 +92,9 @@ def main() -> int:
         "as_of": args.as_of,
         "source": "read-only extraction from model.scores/model.features/model.forward_returns",
         "sql": " ".join(QUERY.split()),
-        "candidate_csv": str(args.out.relative_to(ROOT)) if args.out.is_relative_to(ROOT) else str(args.out),
+        "candidate_csv": str(args.out.relative_to(ROOT))
+        if args.out.is_relative_to(ROOT)
+        else str(args.out),
         "candidate_sha256": g3.sha256_file(args.out),
         "projected_snapshot_hash": projected_snapshot_hash(args.out),
         "projected_hash_note": "Provisional: valid only if the owner freezes this exact CSV as holdout.csv; DEC-002 is not edited.",

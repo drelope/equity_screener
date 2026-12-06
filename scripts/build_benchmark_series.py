@@ -26,7 +26,9 @@ def forward_return(close: pd.Series, as_of: str, window_days: int) -> dict:
     start = eligible.index[0]
     position = series.index.get_loc(start)
     if position + window_days >= len(series):
-        raise ValueError(f"benchmark history does not cover {window_days} trading days after {as_of}")
+        raise ValueError(
+            f"benchmark history does not cover {window_days} trading days after {as_of}"
+        )
     end = series.index[position + window_days]
     start_level = float(series.iloc[position])
     end_level = float(series.iloc[position + window_days])
@@ -86,7 +88,9 @@ def main(argv: list[str] | None = None) -> int:
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"benchmark_return={row['benchmark_return']} {row['benchmark_start_date']}->{row['benchmark_end_date']}")
+    print(
+        f"benchmark_return={row['benchmark_return']} {row['benchmark_start_date']}->{row['benchmark_end_date']}"
+    )
     return 0
 
 

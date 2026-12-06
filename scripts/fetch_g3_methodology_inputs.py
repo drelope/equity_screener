@@ -93,7 +93,13 @@ def run() -> dict[str, Any]:
             "proposed_from_gap_register": 0.0,
             "owner_ruling_required": True,
         },
-        "still_owner_gated": ["top_n", "window_days", "fed_funds_rate_adoption", "leverage", "benchmark_total_return"],
+        "still_owner_gated": [
+            "top_n",
+            "window_days",
+            "fed_funds_rate_adoption",
+            "leverage",
+            "benchmark_total_return",
+        ],
         "promotion_claim": False,
     }
 

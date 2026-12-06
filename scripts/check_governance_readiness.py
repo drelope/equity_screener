@@ -232,7 +232,8 @@ def check_staging() -> dict[str, Any]:
         "database": target.get("target_database"),
         "host_resolved": resolved,
         "tools": tools,
-        "backup_restore_evidence_found": "no staging backup/restore evidence found" not in backup_text,
+        "backup_restore_evidence_found": "no staging backup/restore evidence found"
+        not in backup_text,
     }
 
 
@@ -279,7 +280,9 @@ def build_blockers(
     if gaps["A6_stale_record_templates"]:
         blockers.append("A6: DEC record markdown templates still marked draft_not_approved")
     if not staging["host_resolved"]:
-        blockers.append("E: staging host does not resolve; local stage_postgres is not the authorized target")
+        blockers.append(
+            "E: staging host does not resolve; local stage_postgres is not the authorized target"
+        )
     if not all(staging["tools"].values()):
         blockers.append("E: psql/pg_dump/pg_restore tooling unavailable on PATH")
     if not staging["backup_restore_evidence_found"]:
@@ -306,9 +309,9 @@ def run(root: Path = PROJECT_ROOT) -> dict[str, Any]:
     staging = check_staging()
     execution = check_execution_record()
     blockers = build_blockers(records, hashes, gates, gaps, staging, execution)
-    automated_failures = [
-        name for name, result in gates.items() if not result["passed"]
-    ] + [f"hash:{name}" for name, result in hashes.items() if not result.get("match")]
+    automated_failures = [name for name, result in gates.items() if not result["passed"]] + [
+        f"hash:{name}" for name, result in hashes.items() if not result.get("match")
+    ]
     return {
         "schema": "governance_readiness_audit/v1",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

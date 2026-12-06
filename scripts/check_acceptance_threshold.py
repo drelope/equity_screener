@@ -17,12 +17,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 VAL = ROOT / "docs/speckit-recovery/08-implementation-validation"
 DEFAULT_RULE = VAL / "dec-003-c1-threshold-v1.1.0.json"
-DEFAULT_EVALUATION = (
-    VAL / "g3-execution-evidence/holdout-evaluation/holdout-evaluation-record.json"
-)
-DEFAULT_COST = (
-    VAL / "g3-execution-evidence/holdout-evaluation/cost-benchmark-evidence-record.json"
-)
+DEFAULT_EVALUATION = VAL / "g3-execution-evidence/holdout-evaluation/holdout-evaluation-record.json"
+DEFAULT_COST = VAL / "g3-execution-evidence/holdout-evaluation/cost-benchmark-evidence-record.json"
 
 OPERATORS = {
     ">": operator.gt,
@@ -115,7 +111,9 @@ def main(argv: list[str] | None = None) -> int:
     result = evaluate_rule(rule, metric_values(evaluation, cost))
     if args.json_out:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)
-        args.json_out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        args.json_out.write_text(
+            json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
     print(f"verdict={result['verdict']} promotion_claim=false")
     return 0 if result["verdict"] == "pass" else 1
 

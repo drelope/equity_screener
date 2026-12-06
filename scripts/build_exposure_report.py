@@ -26,7 +26,8 @@ from src.crispdm import g3_holdout as g3  # noqa: E402
 from src.crispdm.portfolio import LONG_COUNT  # noqa: E402
 
 DEC002 = (
-    ROOT / "docs/speckit-recovery/08-implementation-validation/dec-002-holdout-freeze-record-v1.0.0.json"
+    ROOT
+    / "docs/speckit-recovery/08-implementation-validation/dec-002-holdout-freeze-record-v1.0.0.json"
 )
 SECTOR_ALIASES = {
     "financial services": "financial_services",
@@ -131,9 +132,9 @@ def main(argv: list[str] | None = None) -> int:
     holdout_dir = ROOT / dec002["holdout_dataset"]["storage_location"]
     frame = g3.load_holdout(holdout_dir)
     rule = g3.derive_top_n(LONG_COUNT)
-    selected = frame.sort_values(
-        ["composite_score", "security_id"], ascending=[False, True]
-    ).head(rule["top_n"])
+    selected = frame.sort_values(["composite_score", "security_id"], ascending=[False, True]).head(
+        rule["top_n"]
+    )
     ids = selected["security_id"].tolist()
     metadata = portfolio_metadata(ids)
     sectors = pd.Series(
@@ -162,9 +163,7 @@ def main(argv: list[str] | None = None) -> int:
             "breach_count": sum(1 for row in sector_rows if row["breach"]),
         },
         "market_cap_exposure": (
-            {"status": "skipped_by_flag"}
-            if args.skip_market_cap
-            else market_cap_block(tickers)
+            {"status": "skipped_by_flag"} if args.skip_market_cap else market_cap_block(tickers)
         ),
         "factor_exposures": {
             "status": "blocked_missing_inputs",
