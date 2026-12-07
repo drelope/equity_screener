@@ -1,0 +1,237 @@
+{
+  "schema": "dev_component_ic_diagnostics/v1",
+  "status": "dev_only_not_holdout",
+  "excluded": [
+    "2025-09-30",
+    "2025-10-31"
+  ],
+  "dates": [
+    "2025-08-29",
+    "2025-07-31",
+    "2025-06-30",
+    "2025-05-30",
+    "2025-04-30"
+  ],
+  "per_date": [
+    {
+      "as_of": "2025-08-29",
+      "component": "composite_score",
+      "rank_ic": 0.039021,
+      "n": 3190
+    },
+    {
+      "as_of": "2025-08-29",
+      "component": "dividend_income_score",
+      "rank_ic": -0.028668,
+      "n": 3142
+    },
+    {
+      "as_of": "2025-08-29",
+      "component": "sustainability_score",
+      "rank_ic": 0.038908,
+      "n": 2935
+    },
+    {
+      "as_of": "2025-08-29",
+      "component": "appreciation_score",
+      "rank_ic": 0.148252,
+      "n": 5668
+    },
+    {
+      "as_of": "2025-08-29",
+      "component": "risk_score",
+      "rank_ic": 0.285267,
+      "n": 5461
+    },
+    {
+      "as_of": "2025-08-29",
+      "component": "valuation_score",
+      "rank_ic": 0.189514,
+      "n": 4697
+    },
+    {
+      "as_of": "2025-07-31",
+      "component": "composite_score",
+      "rank_ic": -0.001415,
+      "n": 3169
+    },
+    {
+      "as_of": "2025-07-31",
+      "component": "dividend_income_score",
+      "rank_ic": -0.060237,
+      "n": 3124
+    },
+    {
+      "as_of": "2025-07-31",
+      "component": "sustainability_score",
+      "rank_ic": 0.065303,
+      "n": 2926
+    },
+    {
+      "as_of": "2025-07-31",
+      "component": "appreciation_score",
+      "rank_ic": 0.11058,
+      "n": 5653
+    },
+    {
+      "as_of": "2025-07-31",
+      "component": "risk_score",
+      "rank_ic": 0.257437,
+      "n": 5452
+    },
+    {
+      "as_of": "2025-07-31",
+      "component": "valuation_score",
+      "rank_ic": 0.209061,
+      "n": 4684
+    },
+    {
+      "as_of": "2025-06-30",
+      "component": "composite_score",
+      "rank_ic": -0.001897,
+      "n": 3163
+    },
+    {
+      "as_of": "2025-06-30",
+      "component": "dividend_income_score",
+      "rank_ic": -0.023587,
+      "n": 3113
+    },
+    {
+      "as_of": "2025-06-30",
+      "component": "sustainability_score",
+      "rank_ic": 0.011402,
+      "n": 2919
+    },
+    {
+      "as_of": "2025-06-30",
+      "component": "appreciation_score",
+      "rank_ic": 0.104967,
+      "n": 5635
+    },
+    {
+      "as_of": "2025-06-30",
+      "component": "risk_score",
+      "rank_ic": 0.19912,
+      "n": 5417
+    },
+    {
+      "as_of": "2025-06-30",
+      "component": "valuation_score",
+      "rank_ic": 0.166093,
+      "n": 4666
+    },
+    {
+      "as_of": "2025-05-30",
+      "component": "composite_score",
+      "rank_ic": -0.025455,
+      "n": 3145
+    },
+    {
+      "as_of": "2025-05-30",
+      "component": "dividend_income_score",
+      "rank_ic": 0.010212,
+      "n": 3087
+    },
+    {
+      "as_of": "2025-05-30",
+      "component": "sustainability_score",
+      "rank_ic": 0.013372,
+      "n": 2918
+    },
+    {
+      "as_of": "2025-05-30",
+      "component": "appreciation_score",
+      "rank_ic": 0.037984,
+      "n": 5616
+    },
+    {
+      "as_of": "2025-05-30",
+      "component": "risk_score",
+      "rank_ic": 0.150367,
+      "n": 5398
+    },
+    {
+      "as_of": "2025-05-30",
+      "component": "valuation_score",
+      "rank_ic": 0.152472,
+      "n": 4657
+    },
+    {
+      "as_of": "2025-04-30",
+      "component": "composite_score",
+      "rank_ic": -0.063163,
+      "n": 3128
+    },
+    {
+      "as_of": "2025-04-30",
+      "component": "dividend_income_score",
+      "rank_ic": -0.013958,
+      "n": 3066
+    },
+    {
+      "as_of": "2025-04-30",
+      "component": "sustainability_score",
+      "rank_ic": 0.054577,
+      "n": 2912
+    },
+    {
+      "as_of": "2025-04-30",
+      "component": "appreciation_score",
+      "rank_ic": 0.023926,
+      "n": 5586
+    },
+    {
+      "as_of": "2025-04-30",
+      "component": "risk_score",
+      "rank_ic": 0.121163,
+      "n": 5380
+    },
+    {
+      "as_of": "2025-04-30",
+      "component": "valuation_score",
+      "rank_ic": 0.175575,
+      "n": 4620
+    }
+  ],
+  "aggregate": {
+    "composite_score": {
+      "mean_rank_ic": -0.010582,
+      "min": -0.063163,
+      "max": 0.039021,
+      "n_dates": 5
+    },
+    "dividend_income_score": {
+      "mean_rank_ic": -0.023248,
+      "min": -0.060237,
+      "max": 0.010212,
+      "n_dates": 5
+    },
+    "sustainability_score": {
+      "mean_rank_ic": 0.036712,
+      "min": 0.011402,
+      "max": 0.065303,
+      "n_dates": 5
+    },
+    "appreciation_score": {
+      "mean_rank_ic": 0.085142,
+      "min": 0.023926,
+      "max": 0.148252,
+      "n_dates": 5
+    },
+    "risk_score": {
+      "mean_rank_ic": 0.202671,
+      "min": 0.121163,
+      "max": 0.285267,
+      "n_dates": 5
+    },
+    "valuation_score": {
+      "mean_rank_ic": 0.178543,
+      "min": 0.152472,
+      "max": 0.209061,
+      "n_dates": 5
+    }
+  },
+  "promotion_claim": false,
+  "note": "Dev-only diagnostics; excludes closed holdout 2025-10-31 and candidate freeze window 2025-09-30. Not promotion evidence."
+}
