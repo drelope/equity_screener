@@ -1,0 +1,328 @@
+{
+  "schema": "h6_ablation_diagnostic/v1",
+  "status": "dev_only_not_holdout",
+  "dates": [
+    "2024-08-30",
+    "2024-06-28",
+    "2024-03-28",
+    "2024-01-31"
+  ],
+  "excluded": [
+    "2024-09-30",
+    "2024-11-29",
+    "2025-01-31",
+    "2025-03-31",
+    "2025-04-30",
+    "2025-05-30",
+    "2025-06-30",
+    "2025-07-31",
+    "2025-08-29",
+    "2025-09-30",
+    "2025-10-31"
+  ],
+  "per_date": [
+    {
+      "as_of": "2024-08-30",
+      "n_rows": 5476,
+      "baseline_composite": {
+        "rank_ic": 0.131443,
+        "n": 3017
+      },
+      "components": {
+        "dividend_income_score": {
+          "rank_ic": 0.064649,
+          "n": 2948,
+          "weight": 0.3333333333333333
+        },
+        "sustainability_score": {
+          "rank_ic": 0.030124,
+          "n": 2822,
+          "weight": 0.26666666666666666
+        },
+        "appreciation_score": {
+          "rank_ic": 0.159456,
+          "n": 5403,
+          "weight": 0.19999999999999998
+        },
+        "risk_score": {
+          "rank_ic": 0.131561,
+          "n": 5243,
+          "weight": 0.13333333333333333
+        },
+        "valuation_score": {
+          "rank_ic": 0.126791,
+          "n": 4474,
+          "weight": 0.06666666666666667
+        }
+      },
+      "leave_one_out": {
+        "drop_dividend_income_score": {
+          "rank_ic": 0.095838,
+          "n": 3017
+        },
+        "drop_sustainability_score": {
+          "rank_ic": 0.094313,
+          "n": 3017
+        },
+        "drop_appreciation_score": {
+          "rank_ic": 0.090068,
+          "n": 3017
+        },
+        "drop_risk_score": {
+          "rank_ic": 0.13692,
+          "n": 3017
+        },
+        "drop_valuation_score": {
+          "rank_ic": 0.130309,
+          "n": 3017
+        }
+      }
+    },
+    {
+      "as_of": "2024-06-28",
+      "n_rows": 5420,
+      "baseline_composite": {
+        "rank_ic": 0.124545,
+        "n": 2988
+      },
+      "components": {
+        "dividend_income_score": {
+          "rank_ic": 0.026716,
+          "n": 2929,
+          "weight": 0.3333333333333333
+        },
+        "sustainability_score": {
+          "rank_ic": 0.039413,
+          "n": 2790,
+          "weight": 0.26666666666666666
+        },
+        "appreciation_score": {
+          "rank_ic": 0.218579,
+          "n": 5361,
+          "weight": 0.19999999999999998
+        },
+        "risk_score": {
+          "rank_ic": 0.197603,
+          "n": 5196,
+          "weight": 0.13333333333333333
+        },
+        "valuation_score": {
+          "rank_ic": 0.185191,
+          "n": 4429,
+          "weight": 0.06666666666666667
+        }
+      },
+      "leave_one_out": {
+        "drop_dividend_income_score": {
+          "rank_ic": 0.13153,
+          "n": 2988
+        },
+        "drop_sustainability_score": {
+          "rank_ic": 0.09289,
+          "n": 2988
+        },
+        "drop_appreciation_score": {
+          "rank_ic": 0.07563,
+          "n": 2988
+        },
+        "drop_risk_score": {
+          "rank_ic": 0.118514,
+          "n": 2988
+        },
+        "drop_valuation_score": {
+          "rank_ic": 0.12233,
+          "n": 2988
+        }
+      }
+    },
+    {
+      "as_of": "2024-03-28",
+      "n_rows": 5360,
+      "baseline_composite": {
+        "rank_ic": 0.175565,
+        "n": 2943
+      },
+      "components": {
+        "dividend_income_score": {
+          "rank_ic": 0.143611,
+          "n": 2887,
+          "weight": 0.3333333333333333
+        },
+        "sustainability_score": {
+          "rank_ic": -0.011019,
+          "n": 2747,
+          "weight": 0.26666666666666666
+        },
+        "appreciation_score": {
+          "rank_ic": 0.161143,
+          "n": 5298,
+          "weight": 0.19999999999999998
+        },
+        "risk_score": {
+          "rank_ic": 0.288249,
+          "n": 5162,
+          "weight": 0.13333333333333333
+        },
+        "valuation_score": {
+          "rank_ic": 0.219835,
+          "n": 4354,
+          "weight": 0.06666666666666667
+        }
+      },
+      "leave_one_out": {
+        "drop_dividend_income_score": {
+          "rank_ic": 0.081874,
+          "n": 2943
+        },
+        "drop_sustainability_score": {
+          "rank_ic": 0.177426,
+          "n": 2943
+        },
+        "drop_appreciation_score": {
+          "rank_ic": 0.17918,
+          "n": 2943
+        },
+        "drop_risk_score": {
+          "rank_ic": 0.141985,
+          "n": 2943
+        },
+        "drop_valuation_score": {
+          "rank_ic": 0.169875,
+          "n": 2943
+        }
+      }
+    },
+    {
+      "as_of": "2024-01-31",
+      "n_rows": 5326,
+      "baseline_composite": {
+        "rank_ic": 0.091447,
+        "n": 2919
+      },
+      "components": {
+        "dividend_income_score": {
+          "rank_ic": 0.023057,
+          "n": 2843,
+          "weight": 0.3333333333333333
+        },
+        "sustainability_score": {
+          "rank_ic": 0.039861,
+          "n": 2721,
+          "weight": 0.26666666666666666
+        },
+        "appreciation_score": {
+          "rank_ic": 0.188911,
+          "n": 5279,
+          "weight": 0.19999999999999998
+        },
+        "risk_score": {
+          "rank_ic": 0.173899,
+          "n": 5133,
+          "weight": 0.13333333333333333
+        },
+        "valuation_score": {
+          "rank_ic": 0.150244,
+          "n": 4292,
+          "weight": 0.06666666666666667
+        }
+      },
+      "leave_one_out": {
+        "drop_dividend_income_score": {
+          "rank_ic": 0.101677,
+          "n": 2919
+        },
+        "drop_sustainability_score": {
+          "rank_ic": 0.056079,
+          "n": 2919
+        },
+        "drop_appreciation_score": {
+          "rank_ic": 0.058733,
+          "n": 2919
+        },
+        "drop_risk_score": {
+          "rank_ic": 0.082879,
+          "n": 2919
+        },
+        "drop_valuation_score": {
+          "rank_ic": 0.088932,
+          "n": 2919
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "baseline_composite": {
+      "mean_rank_ic": 0.13075,
+      "min": 0.091447,
+      "max": 0.175565
+    },
+    "components": {
+      "dividend_income_score": {
+        "mean_rank_ic": 0.064508,
+        "min": 0.023057,
+        "max": 0.143611,
+        "weight": 0.3333333333333333
+      },
+      "sustainability_score": {
+        "mean_rank_ic": 0.024595,
+        "min": -0.011019,
+        "max": 0.039861,
+        "weight": 0.26666666666666666
+      },
+      "appreciation_score": {
+        "mean_rank_ic": 0.182022,
+        "min": 0.159456,
+        "max": 0.218579,
+        "weight": 0.19999999999999998
+      },
+      "risk_score": {
+        "mean_rank_ic": 0.197828,
+        "min": 0.131561,
+        "max": 0.288249,
+        "weight": 0.13333333333333333
+      },
+      "valuation_score": {
+        "mean_rank_ic": 0.170515,
+        "min": 0.126791,
+        "max": 0.219835,
+        "weight": 0.06666666666666667
+      }
+    },
+    "leave_one_out": {
+      "drop_dividend_income_score": {
+        "mean_rank_ic": 0.10273,
+        "min": 0.081874,
+        "max": 0.13153
+      },
+      "drop_sustainability_score": {
+        "mean_rank_ic": 0.105177,
+        "min": 0.056079,
+        "max": 0.177426
+      },
+      "drop_appreciation_score": {
+        "mean_rank_ic": 0.100903,
+        "min": 0.058733,
+        "max": 0.17918
+      },
+      "drop_risk_score": {
+        "mean_rank_ic": 0.120074,
+        "min": 0.082879,
+        "max": 0.141985
+      },
+      "drop_valuation_score": {
+        "mean_rank_ic": 0.127861,
+        "min": 0.088932,
+        "max": 0.169875
+      }
+    },
+    "best_leave_one_out": {
+      "name": "drop_valuation_score",
+      "mean_rank_ic": 0.127861,
+      "min": 0.088932,
+      "max": 0.169875,
+      "delta_vs_baseline": -0.002889
+    }
+  },
+  "promotion_claim": false,
+  "note": "Dev-only ablation diagnostic. Excludes closed holdout and all previously used diagnostic/eval windows. No promotion/freeze/evaluation."
+}
