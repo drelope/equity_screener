@@ -1,0 +1,43 @@
+{
+  "schema": "successor_dev_sanity/v1",
+  "status": "dev_only_not_holdout",
+  "as_of": "2025-08-29",
+  "excluded_closed_holdout": "2025-10-31",
+  "excluded_candidate_freeze_window": "2025-09-30",
+  "promotion_claim": false,
+  "results": {
+    "rule_scoring_v1": {
+      "rows_scored": 3190,
+      "status": "computed",
+      "periods_evaluated": 1,
+      "rows_evaluated": 3190,
+      "mean_rank_ic": 0.0390207196,
+      "ic_hit_rate": 1.0,
+      "mean_top_minus_bottom_quintile_return": -0.0805067796,
+      "per_period": [
+        {
+          "as_of_date": "2025-08-29",
+          "rank_ic": 0.0390207196,
+          "quintile_spread": -0.0805067796
+        }
+      ]
+    },
+    "rule_scoring_v2_candidate": {
+      "rows_scored": 3190,
+      "status": "computed",
+      "periods_evaluated": 1,
+      "rows_evaluated": 3190,
+      "mean_rank_ic": -0.031331178,
+      "ic_hit_rate": 0.0,
+      "mean_top_minus_bottom_quintile_return": -0.0633546507,
+      "per_period": [
+        {
+          "as_of_date": "2025-08-29",
+          "rank_ic": -0.031331178,
+          "quintile_spread": -0.0633546507
+        }
+      ]
+    }
+  },
+  "note": "Dev-only sanity on non-holdout, non-candidate-freeze window. Not used for tuning the closed holdout. Not a promotion/acceptance gate."
+}

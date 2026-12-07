@@ -64,7 +64,11 @@ def database_url() -> str:
 def extract(as_of: str) -> pd.DataFrame:
     engine = create_engine(database_url())
     with engine.connect() as connection:
-        return pd.read_sql_query(text(QUERY), connection, params={"as_of": as_of})
+        df = pd.read_sql_query(text(QUERY), connection, params={"as_of": as_of})
+    for col in ("composite_score", "forward_return", "price"):
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+    return df
 
 
 def projected_snapshot_hash(csv_path: Path) -> str:

@@ -1,0 +1,27 @@
+{
+  "as_of": "2025-09-30",
+  "candidate_csv": "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/holdout-candidate-2025-09-30.csv",
+  "candidate_sha256": "b087441c6e155e87065db2b0e0f8f42fe4137d73ab022656c04ef656c47792e0",
+  "dec002_edited": false,
+  "generated_at_utc": "2026-12-07T02:55:07Z",
+  "has_benchmark_return": false,
+  "max_price": 81129.6015625,
+  "mean_composite_score": 0.5161096450081285,
+  "mean_forward_return": 0.13761294682433736,
+  "min_price": 0.0309999994933605,
+  "not_frozen": true,
+  "owner_rulings_pending": [
+    "B1",
+    "B3",
+    "D8"
+  ],
+  "periods": 1,
+  "projected_hash_note": "Provisional: valid only if the owner freezes this exact CSV as holdout.csv; DEC-002 is not edited.",
+  "projected_snapshot_hash": "sha256:8ca49802046c4bbb9334d8e48b6954e3135350397c1afcea84ec721fbbeac7a5",
+  "promotion_claim": false,
+  "record_count": 3040,
+  "schema": "holdout_candidate_report/v1",
+  "size_bytes": 283295,
+  "source": "read-only extraction from model.scores/model.features/model.forward_returns",
+  "sql": "SELECT s.security_id::text AS security_id, s.as_of_date::text AS as_of_date, s.composite_score, fr.total_return AS forward_return, f.current_price AS price FROM model.scores s JOIN model.features f ON f.security_id = s.security_id AND f.as_of_date = s.as_of_date JOIN model.forward_returns fr ON fr.security_id = s.security_id AND fr.as_of_date = s.as_of_date AND fr.window_days = 252 WHERE s.as_of_date = :as_of AND s.composite_score IS NOT NULL AND f.current_price IS NOT NULL AND f.current_price > 0 AND fr.total_return IS NOT NULL ORDER BY s.security_id"
+}

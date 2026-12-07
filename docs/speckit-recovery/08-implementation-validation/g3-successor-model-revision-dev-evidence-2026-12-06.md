@@ -30,3 +30,14 @@ promotion_claim: false
 2. Freeze new DEC-002 holdout (`HOLDOUT-EVAL-V2-CANDIDATE-<date>`), new hash/window, no 2025-10-31 reuse.
 3. Run readiness audit + authorized evaluation + full evidence package (C1, cost/benchmark, exposure, C3 two-clean-env hash).
 4. Only after reproducible C1 pass revisit AC-P0-08 production integration and AI-IOS-AMEND-001 ratification.
+
+## Dev-only sanity (non-holdout, non-candidate-freeze window)
+
+Window: 2025-08-29 (excluded: closed holdout 2025-10-31; candidate freeze window 2025-09-30). Not used for tuning closed holdout.
+
+| model | rows | mean_rank_ic | top-bottom quintile spread |
+|---|---:|---:|---:|
+| rule_scoring_v1 (default) | 3190 | 0.0390207196 | -0.0805067796 |
+| rule_scoring_v2_candidate | 3190 | -0.031331178 | -0.0633546507 |
+
+Result: v2 candidate did **not** improve IC on this dev slice (worse). Candidate remains non-default/unpromoted; no holdout used. Further revision work needed before owner freeze/evaluation.
