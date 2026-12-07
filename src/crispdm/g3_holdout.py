@@ -131,6 +131,11 @@ def load_holdout_file(path: Path) -> pd.DataFrame:
     return df.sort_values(["as_of_date", "security_id"]).reset_index(drop=True)
 
 
+def _winsorize_series(s: pd.Series, lower_q: float = 0.01, upper_q: float = 0.99) -> pd.Series:
+    lo, hi = s.quantile(lower_q), s.quantile(upper_q)
+    return s.clip(lower=lo, upper=hi)
+
+
 def evaluate_scores(df: pd.DataFrame) -> dict:
     """Descriptive ranking metrics only; no pass/fail threshold exists in DEC-003."""
     rows = []
@@ -140,12 +145,30 @@ def evaluate_scores(df: pd.DataFrame) -> dict:
         ic = g["composite_score"].rank().corr(g["forward_return"].rank())
         q = max(len(g) // 5, 1)
         s = g.sort_values(["composite_score", "security_id"], ascending=[False, True])
-        spread = s.head(q)["forward_return"].mean() - s.tail(q)["forward_return"].mean()
-        rows.append((str(as_of), float(ic), float(spread), len(g)))
+        top = s.head(q)["forward_return"]
+        bot = s.tail(q)["forward_return"]
+        spread = top.mean() - bot.mean()
+        median_spread = top.median() - bot.median()
+        wr = _winsorize_series(g["forward_return"])
+        top_w = s.head(q).assign(_wr=wr.loc[s.head(q).index])["_wr"]
+        bot_w = s.tail(q).assign(_wr=wr.loc[s.tail(q).index])["_wr"]
+        winsorized_spread = top_w.mean() - bot_w.mean()
+        rows.append(
+            (
+                str(as_of),
+                float(ic),
+                float(spread),
+                len(g),
+                float(median_spread),
+                float(winsorized_spread),
+            )
+        )
     if not rows:
         return {"periods_evaluated": 0, "status": "insufficient_data"}
     ics = np.array([r[1] for r in rows])
     spreads = np.array([r[2] for r in rows])
+    median_spreads = np.array([r[4] for r in rows])
+    winsorized_spreads = np.array([r[5] for r in rows])
     return {
         "status": "computed",
         "periods_evaluated": len(rows),
@@ -153,8 +176,19 @@ def evaluate_scores(df: pd.DataFrame) -> dict:
         "mean_rank_ic": round(float(ics.mean()), 10),
         "ic_hit_rate": round(float((ics > 0).mean()), 10),
         "mean_top_minus_bottom_quintile_return": round(float(spreads.mean()), 10),
+        "median_top_minus_bottom_quintile_return": round(float(median_spreads.mean()), 10),
+        "winsorized_mean_top_minus_bottom_quintile_return_p1_p99": round(
+            float(winsorized_spreads.mean()), 10
+        ),
+        "spread_robustness_note": "Diagnostic only; DEC-003 C1 uses mean net spread. Winsorized/median fields are not approved policy.",
         "per_period": [
-            {"as_of_date": r[0], "rank_ic": round(r[1], 10), "quintile_spread": round(r[2], 10)}
+            {
+                "as_of_date": r[0],
+                "rank_ic": round(r[1], 10),
+                "quintile_spread": round(r[2], 10),
+                "quintile_spread_median": round(r[4], 10),
+                "quintile_spread_winsorized_p1_p99": round(r[5], 10),
+            }
             for r in rows
         ],
     }

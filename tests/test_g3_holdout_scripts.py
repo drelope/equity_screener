@@ -80,6 +80,8 @@ def test_evaluation_completes_and_is_reproducible(frozen, tmp_path):
     assert rec["status"] == "complete", rec["blockers"]
     assert rec["reproducibility"]["equivalent"] is True
     assert rec["metrics"]["mean_rank_ic"] > 0
+    assert rec["metrics"]["median_top_minus_bottom_quintile_return"] is not None
+    assert rec["metrics"]["winsorized_mean_top_minus_bottom_quintile_return_p1_p99"] is not None
     assert rec["acceptance_verdict"] == "not_determinable"
     assert rec["promotion_claim"] is False
 
