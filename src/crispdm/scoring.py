@@ -234,6 +234,9 @@ def score(df, regime=None, model_version="rule_scoring_v1"):
         # dev evidence shows negative IC. Baseline v1 remains unchanged.
         if model_version == "rule_scoring_v2_candidate" and name == "appreciation_score":
             series = 1 - series
+        # H5 candidate (pre-registered, dev-only): invert dividend income.
+        if model_version == "rule_scoring_v3_candidate" and name == "dividend_income_score":
+            series = 1 - series
         value = value + series.where(available[name], 0.0) * weight
         total_present = total_present + available[name].astype(float) * weight
 

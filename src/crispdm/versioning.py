@@ -43,3 +43,6 @@ MODEL_VERSION = "rule_scoring_v1"
 # hypotheses from g3-successor-validation-package-v0.1.0.md on dev data only.
 # The closed G3 holdout MUST NOT be used for tuning or selection.
 MODEL_VERSION_V2_CANDIDATE = "rule_scoring_v2_candidate"
+# H5 candidate (dev-only, not default/promoted): invert dividend_income_score
+# per preregistered dev evaluation (excludes closed holdout and diagnostic windows).
+MODEL_VERSION_V3_CANDIDATE = "rule_scoring_v3_candidate"

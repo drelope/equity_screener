@@ -1,0 +1,91 @@
+{
+  "schema": "h5_preregistered_dev_evaluation/v1",
+  "status": "dev_only_not_holdout",
+  "preregistered_windows": [
+    "2025-03-31",
+    "2025-01-31",
+    "2024-11-29",
+    "2024-09-30"
+  ],
+  "excluded": [
+    "2025-04-30",
+    "2025-05-30",
+    "2025-06-30",
+    "2025-07-31",
+    "2025-08-29",
+    "2025-09-30",
+    "2025-10-31"
+  ],
+  "aggregate": {
+    "rule_scoring_v1": {
+      "mean_rank_ic": 0.083214,
+      "mean_spread": -0.011725
+    },
+    "rule_scoring_v3_candidate": {
+      "mean_rank_ic": 0.016515,
+      "mean_spread": -0.046301
+    }
+  },
+  "pass": false,
+  "pass_rule": "candidate mean_rank_ic > baseline mean_rank_ic AND candidate mean_rank_ic > 0",
+  "per_date": [
+    {
+      "as_of": "2025-03-31",
+      "rows": 5640,
+      "rule_scoring_v1": {
+        "mean_rank_ic": -0.0041982313,
+        "mean_top_minus_bottom_quintile_return": -0.213099393,
+        "rows_scored": 3122
+      },
+      "rule_scoring_v3_candidate": {
+        "mean_rank_ic": 0.0569690446,
+        "mean_top_minus_bottom_quintile_return": -0.0400258863,
+        "rows_scored": 3122
+      }
+    },
+    {
+      "as_of": "2025-01-31",
+      "rows": 5595,
+      "rule_scoring_v1": {
+        "mean_rank_ic": 0.0624583142,
+        "mean_top_minus_bottom_quintile_return": -0.0072545237,
+        "rows_scored": 3069
+      },
+      "rule_scoring_v3_candidate": {
+        "mean_rank_ic": 0.0192750484,
+        "mean_top_minus_bottom_quintile_return": 0.0274563307,
+        "rows_scored": 3069
+      }
+    },
+    {
+      "as_of": "2024-11-29",
+      "rows": 5542,
+      "rule_scoring_v1": {
+        "mean_rank_ic": 0.1608171653,
+        "mean_top_minus_bottom_quintile_return": 0.0691289389,
+        "rows_scored": 3028
+      },
+      "rule_scoring_v3_candidate": {
+        "mean_rank_ic": -0.032554776,
+        "mean_top_minus_bottom_quintile_return": -0.0533500491,
+        "rows_scored": 3028
+      }
+    },
+    {
+      "as_of": "2024-09-30",
+      "rows": 5501,
+      "rule_scoring_v1": {
+        "mean_rank_ic": 0.1137768753,
+        "mean_top_minus_bottom_quintile_return": 0.1043260266,
+        "rows_scored": 3029
+      },
+      "rule_scoring_v3_candidate": {
+        "mean_rank_ic": 0.0223724628,
+        "mean_top_minus_bottom_quintile_return": -0.1192860253,
+        "rows_scored": 3029
+      }
+    }
+  ],
+  "promotion_claim": false,
+  "note": "Pre-registered dev-only evaluation. No closed holdout used. Not C1 gate, not promotion evidence."
+}

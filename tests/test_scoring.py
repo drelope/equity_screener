@@ -174,6 +174,24 @@ def test_v2_candidate_inverts_appreciation_for_h1_h2_dev_signal():
     assert not v1.equals(v2)
 
 
+def test_v3_candidate_inverts_dividend_income_for_h5_dev_signal():
+    """H5: v3 candidate inverts dividend income; v1 baseline unchanged."""
+    frame = pd.DataFrame(
+        [
+            _row(dividend_yield=0.09, momentum_252d=0.10, momentum_63d=0.10),
+            _row(dividend_yield=0.01, momentum_252d=0.10, momentum_63d=0.10),
+            _row(dividend_yield=0.05, momentum_252d=0.10, momentum_63d=0.10),
+            _row(dividend_yield=0.07, momentum_252d=0.10, momentum_63d=0.10),
+            _row(dividend_yield=0.03, momentum_252d=0.10, momentum_63d=0.10),
+        ]
+    )
+    v1 = score(frame, model_version="rule_scoring_v1")["composite_score"]
+    v3 = score(frame, model_version="rule_scoring_v3_candidate")["composite_score"]
+    assert v1.iloc[0] > v1.iloc[1]  # v1 rewards higher yield when others equal
+    assert v3.iloc[0] < v3.iloc[1]  # v3 candidate inverts dividend income
+    assert not v1.equals(v3)
+
+
 def _row(**overrides):
     base = {
         "dividend_yield": 0.05,
