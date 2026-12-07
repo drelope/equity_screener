@@ -32,7 +32,7 @@
     {
       "id": "execution-log",
       "path": "docs/speckit-recovery/08-implementation-validation/execution-log.md",
-      "sha256": "989e94fd1b3133f944911cc9d73e4cf858cd6d87dad7a014baedb78cc47c0602",
+      "sha256": "48827ca57446621dcbe47707171760d82b514a5686e462fc04a483480e322fd9",
       "kind": "execution_log",
       "claim_scope": "execution_record",
       "purpose": "Command-level execution and validation record",
