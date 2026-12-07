@@ -156,6 +156,23 @@ def test_a_regime_actually_moves_the_composite():
     )
 
 
+def test_v2_candidate_inverts_appreciation_for_h1_h2_dev_signal():
+    """H1/H2: candidate v2 inverts appreciation direction; v1 baseline unchanged."""
+    frame = pd.DataFrame([
+        _row(momentum_252d=0.90, momentum_63d=0.90, dividend_yield=0.05),
+        _row(momentum_252d=0.10, momentum_63d=0.10, dividend_yield=0.05),
+        _row(momentum_252d=0.50, momentum_63d=0.50, dividend_yield=0.05),
+        _row(momentum_252d=0.70, momentum_63d=0.70, dividend_yield=0.05),
+        _row(momentum_252d=0.30, momentum_63d=0.30, dividend_yield=0.05),
+    ])
+    v1 = score(frame, model_version="rule_scoring_v1")["composite_score"]
+    v2 = score(frame, model_version="rule_scoring_v2_candidate")["composite_score"]
+    assert v1.iloc[0] > v1.iloc[1]  # v1 rewards high momentum when others equal
+    assert v2.iloc[0] < v2.iloc[1]  # v2 candidate inverts appreciation
+    assert not v1.equals(v2)
+
+
+
 def _row(**overrides):
     base = {
         "dividend_yield": 0.05,

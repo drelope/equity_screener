@@ -39,3 +39,7 @@ FEATURE_SET_V1 = FEATURES
 FEATURE_VERSION = "features_v5"
 DATA_VERSION = "sec_xbrl_v3"
 MODEL_VERSION = "rule_scoring_v1"
+# Candidate successor revision (not default, not promoted). Addresses H1/H2
+# hypotheses from g3-successor-validation-package-v0.1.0.md on dev data only.
+# The closed G3 holdout MUST NOT be used for tuning or selection.
+MODEL_VERSION_V2_CANDIDATE = "rule_scoring_v2_candidate"

@@ -159,7 +159,7 @@ def regime_weights(regime):
     return {name: w / total for name, w in weights.items()}
 
 
-def score(df, regime=None):
+def score(df, regime=None, model_version="rule_scoring_v1"):
     """Score each security, publishing how much of the result is evidence.
 
     The composite is renormalised over whichever components are present, so it
@@ -229,6 +229,11 @@ def score(df, regime=None):
     total_present = pd.Series(0.0, index=x.index, dtype=float)
     for name, weight in weights.items():
         series = x[name]
+        # H1/H2 candidate: invert appreciation so momentum aligns with the
+        # evaluation convention (higher score => better forward outcome) when
+        # dev evidence shows negative IC. Baseline v1 remains unchanged.
+        if model_version == "rule_scoring_v2_candidate" and name == "appreciation_score":
+            series = 1 - series
         value = value + series.where(available[name], 0.0) * weight
         total_present = total_present + available[name].astype(float) * weight
 
