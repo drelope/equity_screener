@@ -1,13 +1,15 @@
-# DEC-003 Amendment (Draft): Spread Robustness Rule
+# DEC-003 Amendment: Spread Robustness Rule
 
 | Field | Value |
 |---|---|
-| Amendment | `DEC-003-SPREAD-ROBUSTNESS-AMENDMENT-DRAFT-2026-12-07` |
+| Amendment | `DEC-003-SPREAD-ROBUSTNESS-AMENDMENT-2026-12-07` |
 | Parent decision | `DEC-003` / AP-P0-001 (`dec-003-acceptance-policy-ap-p0-001-v1.0.0.json`) |
 | Related C1 rule | `dec-003-c1-threshold-v1.1.0.json` (`IC>0 and spread>0`) |
-| Status | **Draft / Owner Approval Required** |
+| Status | **Approved** |
 | Date | 2026-12-07 |
-| Owner / approver | drelope (pending) |
+| Owner / approver | drelope (project owner) |
+| Approval date | 2026-12-07 |
+| Approval basis | Owner review of Options A-D in `dec-003-spread-robustness-policy-v0.1.0-draft.md`; no strong evidence favored B-D over A given current schema and outlier evidence. Option A approved to unblock implementation. |
 | Promotion claim | false |
 
 ## Purpose
@@ -20,9 +22,9 @@ Define a versioned spread-robustness rule for successor evaluation after dev-onl
 - `g3-successor-spread-robustness-audit-2026-12-07.md` / `.json`: diagnostic winsorized(p1/p99) mean spread `-0.021521` (55.84% positive), median `0.013740`; rank IC remains weakly positive but unstable (`0.022883`, 59.74% positive).
 - Closed 2025-10-31 C1 result is unchanged by this draft.
 
-## Versioned Spread Robustness Rule v1 (proposed)
+## Versioned Spread Robustness Rule v1 (approved)
 
-Rule ID (proposed): `SPREAD-ROBUSTNESS-WINSOR-P1P99-V1`
+Rule ID: `SPREAD-ROBUSTNESS-WINSOR-P1P99-V1`
 
 Before computing mean quintile spread:
 
@@ -38,12 +40,8 @@ Notes (for implementation when approved):
 - Raw (non-winsorized) mean spread and diagnostic median/winsorized fields remain recorded for transparency; they are not the approved C1 gate metric unless separately approved.
 - The gated spread metric name/version must be explicit in code, tests, and evidence records.
 
-## Required before effect
+## Implementation status
 
-1. Owner approves this amendment (named approval + date) or selects a different option (A-D in `dec-003-spread-robustness-policy-v0.1.0-draft.md`).
-2. Approved rule is versioned in code/tests (metric id + deterministic calculation) and reflected in DEC-003/C1 acceptance artifacts.
-3. Evidence closeout and governance records updated for the approved version.
-
-## Explicit block
-
-Do not freeze a successor model, start formal evaluation, or pursue promotion until the spread-robustness policy is versioned and approved.
+- Owner approval recorded (2026-12-07, drelope). Policy versioned/approved.
+- Rule implemented as versioned gated spread metric in code/tests (`SPREAD-ROBUSTNESS-WINSOR-P1P99-V1`); raw metrics preserved for diagnostics only.
+- Successor freeze, formal evaluation, and promotion remain blocked until a successor candidate passes pre-registered dev criteria and owner authorizes freeze/evaluation.

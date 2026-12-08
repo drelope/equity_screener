@@ -147,7 +147,7 @@ def evaluate_scores(df: pd.DataFrame) -> dict:
         s = g.sort_values(["composite_score", "security_id"], ascending=[False, True])
         top = s.head(q)["forward_return"]
         bot = s.tail(q)["forward_return"]
-        spread = top.mean() - bot.mean()
+        spread_raw = top.mean() - bot.mean()
         median_spread = top.median() - bot.median()
         wr = _winsorize_series(g["forward_return"])
         top_w = s.head(q).assign(_wr=wr.loc[s.head(q).index])["_wr"]
@@ -157,7 +157,7 @@ def evaluate_scores(df: pd.DataFrame) -> dict:
             (
                 str(as_of),
                 float(ic),
-                float(spread),
+                float(spread_raw),
                 len(g),
                 float(median_spread),
                 float(winsorized_spread),
@@ -166,7 +166,7 @@ def evaluate_scores(df: pd.DataFrame) -> dict:
     if not rows:
         return {"periods_evaluated": 0, "status": "insufficient_data"}
     ics = np.array([r[1] for r in rows])
-    spreads = np.array([r[2] for r in rows])
+    spreads_raw = np.array([r[2] for r in rows])
     median_spreads = np.array([r[4] for r in rows])
     winsorized_spreads = np.array([r[5] for r in rows])
     return {
@@ -175,17 +175,22 @@ def evaluate_scores(df: pd.DataFrame) -> dict:
         "rows_evaluated": int(sum(r[3] for r in rows)),
         "mean_rank_ic": round(float(ics.mean()), 10),
         "ic_hit_rate": round(float((ics > 0).mean()), 10),
-        "mean_top_minus_bottom_quintile_return": round(float(spreads.mean()), 10),
+        # Gated spread metric (DEC-003 spread robustness amendment, approved 2026-12-07).
+        "mean_top_minus_bottom_quintile_return": round(float(winsorized_spreads.mean()), 10),
+        "spread_metric_id": "SPREAD-ROBUSTNESS-WINSOR-P1P99-V1",
+        "spread_metric_policy_ref": "docs/speckit-recovery/08-implementation-validation/dec-003-spread-robustness-policy-v1.0.0.json",
+        "mean_top_minus_bottom_quintile_return_raw": round(float(spreads_raw.mean()), 10),
         "median_top_minus_bottom_quintile_return": round(float(median_spreads.mean()), 10),
         "winsorized_mean_top_minus_bottom_quintile_return_p1_p99": round(
             float(winsorized_spreads.mean()), 10
         ),
-        "spread_robustness_note": "Diagnostic only; DEC-003 C1 uses mean net spread. Winsorized/median fields are not approved policy.",
+        "spread_robustness_note": "Gated spread uses winsorized p1/p99 mean (SPREAD-ROBUSTNESS-WINSOR-P1P99-V1). Raw/median retained for diagnostics only.",
         "per_period": [
             {
                 "as_of_date": r[0],
                 "rank_ic": round(r[1], 10),
-                "quintile_spread": round(r[2], 10),
+                "quintile_spread": round(r[5], 10),
+                "quintile_spread_raw": round(r[2], 10),
                 "quintile_spread_median": round(r[4], 10),
                 "quintile_spread_winsorized_p1_p99": round(r[5], 10),
             }
@@ -253,7 +258,9 @@ def build_economics(
         if len(g) < top_n:
             raise ValueError(f"{as_of}: fewer than top_n={top_n} names")
         sel = g.sort_values(["composite_score", "security_id"], ascending=[False, True]).head(top_n)
-        gross = float(sel["forward_return"].mean())
+        gross_raw = float(sel["forward_return"].mean())
+        wr = _winsorize_series(g["forward_return"])
+        gross = float(wr.loc[sel.index].mean())
         # Conservative: full portfolio turnover every period (one round-turn per name).
         trade_cost = float(sel["cost_bps"].mean()) / 1e4
         financing = leverage * fin_rate * window_days / TRADING_DAYS
@@ -261,9 +268,11 @@ def build_economics(
             "as_of_date": str(as_of),
             "n_selected": int(len(sel)),
             "portfolio_gross": gross,
+            "portfolio_gross_raw": gross_raw,
             "trading_cost": trade_cost,
             "financing_cost": financing,
             "portfolio_net": gross - trade_cost - financing,
+            "portfolio_net_raw": gross_raw - trade_cost - financing,
         }
         if has_bench:
             b = g["benchmark_return"].unique()
@@ -281,13 +290,19 @@ def build_economics(
         "periods": len(tbl),
         "mean_gross": float(tbl["portfolio_gross"].mean()),
         "mean_net": float(tbl["portfolio_net"].mean()),
+        "mean_gross_raw": float(tbl["portfolio_gross_raw"].mean()),
+        "mean_net_raw": float(tbl["portfolio_net_raw"].mean()),
         "max_drawdown_net": _max_drawdown(tbl["portfolio_net"]),
         "sharpe_net_per_period": _ratio(tbl["portfolio_net"] - rf),
         "benchmark_status": "computed" if has_bench else "blocked_missing_benchmark_return",
+        "spread_metric_id": "SPREAD-ROBUSTNESS-WINSOR-P1P99-V1",
+        "spread_metric_policy_ref": "docs/speckit-recovery/08-implementation-validation/dec-003-spread-robustness-policy-v1.0.0.json",
     }
     if has_bench:
         active = tbl["portfolio_net"] - tbl["benchmark_net"]
+        active_raw = tbl["portfolio_net_raw"] - tbl["benchmark_net"]
         summary["return_spread_net_mean"] = float(active.mean())
+        summary["return_spread_net_mean_raw"] = float(active_raw.mean())
         summary["information_ratio_per_period"] = _ratio(active)
         summary["consistency_pct_outperforming"] = float((active > 0).mean() * 100)
     periods_per_year = TRADING_DAYS / max(window_days, 1)

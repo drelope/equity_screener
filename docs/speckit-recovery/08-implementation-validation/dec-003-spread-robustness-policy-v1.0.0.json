@@ -1,0 +1,29 @@
+{
+  "schema": "decision_record/v1",
+  "decision_id": "DEC-003-SPREAD-ROBUSTNESS",
+  "status": "approved",
+  "date": "2026-12-07",
+  "approval_date": "2026-12-07",
+  "approver": "drelope",
+  "approver_role": "project owner",
+  "title": "Spread Robustness Rule v1 (winsorized p1/p99)",
+  "selected_option": "A",
+  "rule_id": "SPREAD-ROBUSTNESS-WINSOR-P1P99-V1",
+  "rule": {
+    "steps": [
+      "Calculate forward returns.",
+      "Winsorize forward returns at p1/p99 per evaluation window.",
+      "Compute quintile assignments by composite score.",
+      "Calculate mean quintile spread using winsorized values.",
+      "Preserve raw metrics for diagnostics only."
+    ],
+    "winsor_quantiles": {"lower": 0.01, "upper": 0.99},
+    "scope": "per_as_of_window"
+  },
+  "evidence": [
+    "docs/speckit-recovery/08-implementation-validation/g3-successor-spread-outlier-anomaly-2026-12-07.md",
+    "docs/speckit-recovery/08-implementation-validation/g3-successor-spread-robustness-audit-2026-12-07.json"
+  ],
+  "promotion_claim": false,
+  "notes": "Policy versioned/approved; successor freeze/formal evaluation/promotion still require separate owner authorization and passing evidence."
+}

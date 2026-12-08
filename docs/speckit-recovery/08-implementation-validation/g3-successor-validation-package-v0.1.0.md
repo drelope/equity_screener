@@ -107,7 +107,7 @@ The successor evaluation is incomplete without:
 - AC-P0-08 production-integration evidence: deferred until successor holdout demonstrates readiness improvements.
 - AI-IOS-AMEND-001 ratification preparation: deferred until successor holdout demonstrates readiness improvements.
 - AI-IOS scope remains reference-only / blocked per `ai-ios-scope-disposition-2026-12-05.md`.
-- Spread-robustness policy is unresolved (mean spread is outlier-fragile per `g3-successor-spread-outlier-anomaly-2026-12-07.md`). Do not freeze a successor model, start formal evaluation, or pursue promotion until the spread-robustness policy is versioned and approved (`dec-003-spread-robustness-policy-v0.1.0-draft.md`).
+- Spread-robustness policy is versioned/approved (`dec-003-spread-robustness-policy-v1.0.0.json`, `SPREAD-ROBUSTNESS-WINSOR-P1P99-V1`) and implemented as diagnostic/gated metric in code+tests. Successor freeze, formal evaluation, and promotion remain blocked until a successor candidate passes pre-registered dev criteria and owner authorizes freeze/evaluation.
 
 ## 9. Exit criteria for this planning package
 

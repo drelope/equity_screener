@@ -80,10 +80,40 @@ def test_evaluation_completes_and_is_reproducible(frozen, tmp_path):
     assert rec["status"] == "complete", rec["blockers"]
     assert rec["reproducibility"]["equivalent"] is True
     assert rec["metrics"]["mean_rank_ic"] > 0
+    assert rec["metrics"]["spread_metric_id"] == "SPREAD-ROBUSTNESS-WINSOR-P1P99-V1"
+    assert (
+        rec["metrics"]["mean_top_minus_bottom_quintile_return"]
+        == rec["metrics"]["winsorized_mean_top_minus_bottom_quintile_return_p1_p99"]
+    )
+    assert rec["metrics"]["mean_top_minus_bottom_quintile_return_raw"] is not None
     assert rec["metrics"]["median_top_minus_bottom_quintile_return"] is not None
-    assert rec["metrics"]["winsorized_mean_top_minus_bottom_quintile_return_p1_p99"] is not None
     assert rec["acceptance_verdict"] == "not_determinable"
     assert rec["promotion_claim"] is False
+
+
+def test_winsorized_spread_limits_penny_outlier(frozen, tmp_path):
+    d, dec002 = frozen
+    csv = d / "holdout.csv"
+    df = pd.read_csv(csv)
+    df.loc[df.index[-1], "forward_return"] = 1000.0
+    csv.chmod(0o644)
+    df.to_csv(csv, index=False)
+    rec2 = json.loads(dec002.read_text())
+    rec2["holdout_dataset"]["snapshot_hash"] = g3.compute_directory_hash(d)
+    dec002.write_text(json.dumps(rec2))
+    for p in d.rglob("*"):
+        if p.is_file():
+            p.chmod(0o444)
+    rec = ev.run(dec002, DEC003_PATH, d, tmp_path / "o")
+    assert rec["status"] == "complete", rec["blockers"]
+    m = rec["metrics"]
+    assert (
+        m["mean_top_minus_bottom_quintile_return_raw"] > m["mean_top_minus_bottom_quintile_return"]
+    )
+    assert (
+        m["mean_top_minus_bottom_quintile_return"]
+        == m["winsorized_mean_top_minus_bottom_quintile_return_p1_p99"]
+    )
 
 
 def test_hash_mismatch_blocks(frozen, tmp_path):
@@ -150,6 +180,8 @@ def test_cost_evidence_net_below_gross_and_manual_exposure(frozen, tmp_path):
         "periods_per_year": 12.0,
         "method": "sqrt(periods_per_year)",
     }
+    assert rec["summary"]["spread_metric_id"] == "SPREAD-ROBUSTNESS-WINSOR-P1P99-V1"
+    assert "return_spread_net_mean_raw" in rec["summary"]
     assert rec["status"] == "complete" and rec["blockers"] == []
     assert rec["exposure_match"]["status"] == "manual_monthly_report_required"
     assert rec["exposure_match"]["automated_matching"] is False
