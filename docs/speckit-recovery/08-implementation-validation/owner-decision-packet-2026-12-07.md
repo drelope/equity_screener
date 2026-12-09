@@ -100,3 +100,12 @@ Signature / Approval Record: User instruction "option 1" in session (recorded by
 - No successor model freeze, no formal evaluation, no promotion, no DEC/G3/AC closure.
 - `rule_scoring_v1` remains default; failed/closed holdout `HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02` not reused.
 - Evidence/audit artifacts preserved. Revisit only on future reprioritization or a newly authorized, pre-registered revision hypothesis.
+
+## Gate 0 limited supersession (2026-12-08)
+
+The Option 1 pause above is superseded **only for AI-IOS Section 7 planning,
+specification, governance ratification, and requirements clarification** by
+`../06-execution-prep/ai-ios-gate0-planning-authorization-2026-12-08.md`
+(`status: approved`). That record does not reverse the no-promotion outcome and
+continues to prohibit model development, holdout evaluation, promotion
+decisions, successor-model work, and agent implementation.
