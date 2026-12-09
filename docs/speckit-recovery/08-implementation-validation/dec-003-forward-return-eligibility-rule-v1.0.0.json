@@ -1,0 +1,34 @@
+{
+  "schema": "decision_record/v1",
+  "decision_id": "DEC-003-FORWARD-RETURN-ELIGIBILITY",
+  "status": "approved",
+  "date": "2026-12-08",
+  "approval_date": "2026-12-08",
+  "approver": "drelope",
+  "approver_role": "project owner",
+  "title": "Forward Return Eligibility / Outlier Rule v1",
+  "selected_option": "A",
+  "rule_id": "FORWARD-RETURN-ELIGIBILITY-V1",
+  "rule": {
+    "steps": [
+      "Require current_price >= 1.00 USD at as-of for candidate evaluation rows.",
+      "Exclude forward_return > 10.0 unless validated as corporate-action-adjusted.",
+      "Exclude forward_return <= -0.99 as implausible without validation.",
+      "Keep finite/non-null/positive-price checks and require unique (security_id, as_of_date).",
+      "Preserve raw rows; record exclusion counts by reason."
+    ],
+    "min_price": 1.0,
+    "max_forward_return": 10.0,
+    "min_forward_return_exclusive": -0.99,
+    "scope": "candidate_dev_and_holdout_windows_only",
+    "closed_holdout_excluded": "HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02"
+  },
+  "approval_basis": "Owner instruction to proceed with Gate 1 on 2026-12-08 (recorded by agent; no cryptographic signature).",
+  "evidence": [
+    "docs/speckit-recovery/08-implementation-validation/forward-return-eligibility-rule-draft-2026-12-07.md",
+    "docs/speckit-recovery/08-implementation-validation/g3-successor-spread-outlier-anomaly-2026-12-07.md",
+    "docs/speckit-recovery/08-implementation-validation/g3-execution-evidence/preflight/fresh-window-availability-2026-12-08.json"
+  ],
+  "promotion_claim": false,
+  "notes": "Rule approved for future pre-registered candidate windows only. It does not authorize a freeze, formal evaluation, successor-model work, or promotion. The closed v1 holdout must never be reprocessed with this rule."
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "g3_fresh_window_availability/v1",
+  "generated_at_utc": "2026-12-09T04:52:08+00:00",
+  "promotion_claim": false,
+  "rule": {
+    "rule_id": "FORWARD-RETURN-ELIGIBILITY-V1",
+    "min_price": 1.0,
+    "max_forward_return": 10.0,
+    "min_forward_return_exclusive": -0.99,
+    "min_window_rows": 2000,
+    "excluded_as_of": {
+      "closed_holdout": "2025-10-31",
+      "candidate_freeze": "2025-09-30"
+    }
+  },
+  "database": {
+    "market_data_max_observation_date": "2026-11-09",
+    "forward_returns_max_as_of": "2025-11-06",
+    "scores_max_as_of": "2026-11-06"
+  },
+  "post_closed_holdout_windows": [],
+  "next_scored_dates_missing_forward_returns": [
+    {
+      "as_of_date": "2025-11-28",
+      "scored_rows": 3067,
+      "forward_rows": 0
+    },
+    {
+      "as_of_date": "2025-12-31",
+      "scored_rows": 3079,
+      "forward_rows": 0
+    },
+    {
+      "as_of_date": "2026-01-30",
+      "scored_rows": 3089,
+      "forward_rows": 0
+    },
+    {
+      "as_of_date": "2026-02-27",
+      "scored_rows": 3110,
+      "forward_rows": 0
+    },
+    {
+      "as_of_date": "2026-03-31",
+      "scored_rows": 3120,
+      "forward_rows": 0
+    },
+    {
+      "as_of_date": "2026-04-30",
+      "scored_rows": 3121,
+      "forward_rows": 0
+    }
+  ],
+  "eligible_fresh_windows": [],
+  "status": "blocked"
+}
