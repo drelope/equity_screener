@@ -60,9 +60,10 @@
 - It does not change the active SpecKit spec, constitution, plan, or tasks.
 - It does not verify that any AI-IOS capability exists in the repository.
 
-## Pending adoption drafts (2026-12-03)
+## Adoption status (2026-12-08)
 
 - [AI-IOS scope decision record](../06-execution-prep/ai-ios-scope-decision-record-draft.md): proposes promoting only section 7 (Macro State Engine) to candidate. `draft_not_approved`.
-- [Constitution amendment draft](../06-execution-prep/ai-ios-constitution-amendment-draft.md): proposed AI-01..AI-05 and execution-authority ladder. `draft_not_approved`.
-- No section classification above has changed. Both drafts are gated on P0/G3 closure.
+- [Constitution amendment](../06-execution-prep/ai-ios-constitution-amendment-2026-12-08.md): `AI-IOS-AMEND-001` principles AI-01..AI-05 and execution-authority ladder **ratified** 2026-12-08, capped at rung 1. The old draft path is a superseded stub.
+- [Gate 0 planning authorization](../06-execution-prep/ai-ios-gate0-planning-authorization-2026-12-08.md): `approved`; permits Section 7 planning/specification/governance/requirements clarification only.
+- No section classification above has changed. Section 7 promotion and all implementation remain blocked pending owner approval and P0/G3 evidence gates.
 

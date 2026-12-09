@@ -14,7 +14,7 @@ promotion_claim: false
 
 - No AI-IOS section is promoted to candidate.
 - `ai-ios-scope-decision-record-draft.md` remains `draft_not_approved`.
-- `AI-IOS-AMEND-001` remains a draft; no constitution rule changed.
+- `AI-IOS-AMEND-001` was a draft at record time; it was ratified separately on 2026-12-08 (see post-decision updates). This disposition changed no constitution rule.
 - Execution authority stays at rung 1 (recommendations only); rungs 2-5 remain blocked.
 
 ## Reason
@@ -27,3 +27,15 @@ G3 holdout acceptance failed the owner C1 rule (mean rank IC -0.128, net spread
 
 No implementation, agent, integration, execution, promotion, release, or AC
 closure is authorized.
+
+## Post-decision updates
+
+- **2026-12-08:** `AI-IOS-AMEND-001` was ratified by the owner with the
+  AI-01..AI-05 rule mapping and rung 1 execution ceiling
+  (`ai-ios-constitution-amendment-2026-12-08.md`). This changes no scope
+  classification: no AI-IOS section is promoted, and this disposition's
+  no-promotion outcome remains in force.
+- **2026-12-08:** Gate 0 planning authorization
+  (`ai-ios-gate0-planning-authorization-2026-12-08.md`) permits Section 7
+  planning/specification/governance/requirements clarification only; it does
+  not promote Section 7 or authorize implementation.

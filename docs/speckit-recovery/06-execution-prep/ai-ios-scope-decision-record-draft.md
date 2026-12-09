@@ -29,7 +29,7 @@ Promote **one** AI-IOS section from "reference" to "candidate": **Section 7, Mac
 |---|---|---|---|
 | 1 | P0 closed; G3 executed with real evidence | G3 staging apply+verify passed, but the holdout **failed** the owner C1 rule (IC -0.128, spread +0.005) | NOT MET |
 | 2 | G6-G11 and AC-P0-08 dispositioned | G6-G11 recorded; AC-P0-08 Partial | NOT MET |
-| 3 | Amendment `AI-IOS-AMEND-001` approved | Draft only | NOT MET |
+| 3 | Amendment `AI-IOS-AMEND-001` approved | Ratified 2026-12-08 (`ai-ios-constitution-amendment-2026-12-08.md`), rung 1 cap | MET |
 | 4 | Owner rulings on the G3 register | Most recorded; D8 exposure disposition open | PARTIAL |
 
 Approval packet: `ai-ios-migration-approval-packet-2026-12-05.md`. Migration is

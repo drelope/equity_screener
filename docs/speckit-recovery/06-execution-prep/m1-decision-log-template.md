@@ -103,3 +103,17 @@
 | DEC-004 | Specify gross/net/cost and exposure-matched benchmark in spec before comparable backtest claims | `FR-BT-03/04/05` gaps | Quant Research Lead |
 | DEC-008 | Adopt explicit lock/hash strategy enforced in CI/Docker/local workflow | `NFR-REPRO-01/02` Partial | Platform/DevOps Lead |
 | UNK-005 | Approve deterministic in-batch pre-dedupe precedence + `COALESCE`/date-preservation + feed-evidence strategy; validate in isolated project test DB | Isolated tests show CardinalityViolation (multi-values same-key) and NULL overwrite (`unk005-isolated-batch-test-2026-11-15.md`) | Data Engineering Lead |
+
+## 8. AI-IOS constitution amendment ratification
+
+| Field | Entry |
+|---|---|
+| Amendment | AI-IOS-AMEND-001 |
+| Decision | Ratified AI-01..AI-05 with execution authority capped at rung 1 |
+| Named authority | drelope / project owner |
+| Date | 2026-12-08 |
+| Affected rule IDs (confirmed) | AI-01 -> AU-01..AU-05, AU-11, RP-07..RP-09, GP-03, ES-06; AI-02 -> DC-01, GP-03, Governance 1/3/10; AI-03 -> CM-07, CM-09, ES-10, Governance 10; AI-04 -> CM-01, CM-02, DG-06, DEC-002; AI-05 -> AU-06, AU-07, DC-11, GP-05 |
+| Rationale | Preserve reproducible, human-approved, provenance-bearing behavior if non-deterministic AI-IOS components are ever adopted |
+| Migration plan | No existing artifact rewritten; principles apply only to new AI-IOS features; each feature spec must include an AI-01..AI-05 constitution check; main constitution-text incorporation deferred to a separate owner-authorized edit |
+| Record | `ai-ios-constitution-amendment-2026-12-08.md` (old draft path is a superseded stub) |
+| Non-claims | No AI-IOS section promotion, implementation, agent, integration, execution rung 2-5, promotion, release, or AC closure |

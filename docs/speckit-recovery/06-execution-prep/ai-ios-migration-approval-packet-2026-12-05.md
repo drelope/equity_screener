@@ -3,7 +3,7 @@
 status: draft_pending_owner_input
 date: 2026-12-05
 scope_record: ai-ios-scope-decision-record-draft.md
-constitution_amendment: ai-ios-constitution-amendment-draft.md
+constitution_amendment: ai-ios-constitution-amendment-2026-12-08.md
 traceability: ../09-future-vision/AI-IOS-traceability.md
 execution_authority_ceiling: rung 1 (recommendations only)
 promotion_claim: false
@@ -18,7 +18,7 @@ non-normative future reference.
 |---|---|---|---|
 | 1 | P0 closed; G3 executed with real evidence | G3 staging V0110/V0111 apply+verify PASS, but holdout acceptance under C1 is **FAIL** (mean rank IC -0.128, net spread +0.005) | **NOT MET** |
 | 2 | G6-G11 and AC-P0-08 dispositioned | G6-G11 authorizations recorded; AC-P0-08 remains Partial (production integration and final review pending) | **NOT MET** |
-| 3 | Constitution amendment `AI-IOS-AMEND-001` approved | Draft only; affected rule IDs and named authority are `PENDING_OWNER_INPUT` | **NOT MET** |
+| 3 | Constitution amendment `AI-IOS-AMEND-001` approved | Ratified 2026-12-08 by drelope / project owner; AI-01..AI-05 and rung 1 cap recorded in `ai-ios-constitution-amendment-2026-12-08.md` | **MET** |
 | 4 | Owner rulings on the G3 spec-gap register | Most rulings recorded; D8 exposure disposition (accept partial report vs require full SPX inputs) remains open | **PARTIAL** |
 
 **Result: AI-IOS migration is NOT READY for approval.**
@@ -50,6 +50,10 @@ Alternative override (only with explicit residual-risk acceptance):
 
 Before B can be recorded, the owner must map the affected GP-/CM- rule IDs and
 name the approving authority in the amendment record.
+
+**Recorded 2026-12-08:** Decision B completed. The owner ratified AI-01..AI-05
+with the proposed rule-ID mapping, named authority `drelope / project owner`,
+and rung 1 execution ceiling. See `ai-ios-constitution-amendment-2026-12-08.md`.
 
 ### Decision C — exposure disposition
 
