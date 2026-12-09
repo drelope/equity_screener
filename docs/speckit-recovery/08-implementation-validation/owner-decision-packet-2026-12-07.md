@@ -3,7 +3,7 @@
 ## Subject
 DEC-003 Spread Robustness Policy Approval Confirmation and Post-Implementation Development Audit Review
 
-**Status:** Owner decision required (no decision recorded)
+**Status:** Decision recorded
 **Date:** 2026-12-07
 **Promotion claim:** false
 
@@ -84,12 +84,19 @@ Please select one:
 
 ## Owner Decision
 
-☐ Option 1 – Pause / Accept No Promotion
+☑ Option 1 – Pause / Accept No Promotion
 
 ☐ Option 2 – Authorize a Narrowly Scoped Revision Hypothesis with Fresh Pre-Registered Development Windows
 
-Owner Decision: _______________________________
+Owner Decision: Option 1 — Pause / Accept No Promotion (recorded by user instruction, 2026-12-07)
 
-Date: _______________________________
+Date: 2026-12-07
 
-Signature / Approval Record: _______________________________
+Signature / Approval Record: User instruction "option 1" in session (recorded by agent; no cryptographic signature)
+
+## Effect
+
+- No-promotion decision recorded for current development cycle.
+- No successor model freeze, no formal evaluation, no promotion, no DEC/G3/AC closure.
+- `rule_scoring_v1` remains default; failed/closed holdout `HOLDOUT-EVAL-V1-FINAL-FREEZE-2026-12-02` not reused.
+- Evidence/audit artifacts preserved. Revisit only on future reprioritization or a newly authorized, pre-registered revision hypothesis.

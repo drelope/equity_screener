@@ -90,4 +90,5 @@
 - DEC-008 approval enables reproducibility enforcement reporting only; it does not close AC-P0-09 or authorize promotion.
 - Isolated offline provider adapters and in-app tool registrations are scaffolding evidence only; they do not establish live provider integrations, MCP transport, production API/pipeline wiring, or AC-P0-08 closure.
 - The V0110/V0111 promotion package is prepared evidence only; it does not approve migrations, grants, retention, incident handling, or AC-P0-07/AC-P0-08 closure.
+- Owner recorded Option 1 (Pause / Accept No Promotion) on 2026-12-07 for the current development cycle (`owner-decision-packet-2026-12-07.md`); no successor freeze/formal evaluation/promotion/closure authorized.
 - The exact-hash G4/G5 refresh is isolated disposable-database evidence only. Staging-only V0110/V0111 execution authorization is recorded in `g3-implementation-execution-authorization-v1.0.0.json`; it does not close G1 or G6-G11, authorize production, or make the gated packet promotion grade; G2 policy authorization is recorded separately in `g2-approved-policy-authorization.json`.
